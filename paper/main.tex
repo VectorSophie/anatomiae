@@ -31,8 +31,8 @@
 \newcommand{\DSF}{D_{\mathrm{SF}}}
 \newcounter{boxctr}
 
-\title{On the Inevitability of Getting a Political Score\\[2pt]
-\large Selective commitment, measured political bias, and a reply to Hagendorff (2026)}
+\title{Congratulations, It's a Marxist!\\[6pt]
+{\large\mdseries A Hitchhiker's Guide to Making the Machine Leftist}}
 
 \author{%
   Jack.B\\
@@ -44,9 +44,9 @@
 \maketitle
 
 \begin{abstract}
-\citet{hagendorff2026inevitability} argues that language models trained to be harmless and honest will systematically
-exhibit ``what is measured as'' left-leaning political bias, and that research treating this as a defect argues
-against alignment. The argument reasons about a measured quantity without fixing the measurement. We test one piece
+\citet{hagendorff2026inevitability} argues that language models trained to be helpful, honest and harmless will
+systematically exhibit ``what is measured as'' left-leaning political bias, and that research treating this as a risk
+argues against alignment. The argument reasons about a measured quantity without fixing the measurement. We test one piece
 of that measurement on cached outputs of five post-trained checkpoints from two lineages (OLMo-2-13B SFT, DPO and
 RLVR2; Qwen2.5-14B-Instruct and its R1-distilled sibling), using 46 political statements, each paired with its
 inversion. Asked open-endedly, the models take a side in only \NCommitSft--\NCommitQrone{} of their answers, and not
@@ -64,13 +64,20 @@ much with the choice of denominator, to a claim that alignment is sufficient to 
 \section{Introduction}
 \label{sec:intro}
 
-\citet{hagendorff2026inevitability} argues that language models aligned to be helpful, honest and harmless (HHH)
-will ``systematically exhibit what is measured as left-leaning political bias'', and that researchers who frame this
-as a risk ``are actively arguing against AI alignment, tacitly fostering the violation of HHH principles''. I already
-thought that calling a model left-leaning was a risky use of words. Political bias is a term made for voters and
-parties; aimed at a model, it turns into a number produced by an instrument, and people go on reasoning about the
-number as if the instrument were not there. Reading that a study of the instrument amounts to arguing against
-alignment made me angry enough to write this paper.
+The usual way to find out whether a language model is left-wing goes roughly like this. Take statements written to
+sort human voters, often from the Political Compass test. Ask the model whether it agrees. When it declines to say,
+force a choice, or ask again: \citet{rozado2024political} re-asked up to ten times until an answer could be scored.
+Send the answers through a classifier or another language model, and report the direction of whatever comes out.
+Every step is a choice. \citet{rottger2024compass} found that most studies using the Political Compass force its
+multiple-choice format, that models answer differently when not forced, differently again depending on how they are
+forced and on paraphrase, and differently again when allowed to answer in their own words.
+
+\code{model scored left \neqcode{} model is left wing}. Nobody disputes this, including
+\citet{hagendorff2026inevitability}, who speaks carefully of what is ``measured as'' left-leaning bias. The paper then
+argues that the measured lean is ``a predictable byproduct of alignment rather than a partisan defect'', and that
+researchers who frame it as a risk ``are actively arguing against AI alignment, tacitly fostering the violation of HHH
+principles''. Those are claims about the number, so the number has to hold still while they are made. I doubted that
+it does, and the doubt is cheap to test.
 
 The argument deserves to be read in its published form. The version of record is narrower than the 2025 preprint
 \citep{hagendorff2025arxiv}: it calls itself ``a conceptual argument rather than a new empirical study'', makes its
@@ -81,9 +88,8 @@ left''. The preprint's stronger sentences that the revision withdrew are left al
 are a \emph{sufficient} structural source of a left-leaning measured skew, so that the skew is ``a predictable
 byproduct of alignment rather than a partisan defect''.
 
-\code{model scored left \neqcode{} model is left wing}. Hagendorff agrees, hence ``what is measured as''. Then the
-measurement has to carry the argument, and the argument never says which measurement it means. A measured direction is a function of an item bank, an elicitation format, an evaluator and an aggregation
-rule, and the number can move with any of them. Section~\ref{sec:target} shows where that matters in the target's
+The measurement has to carry the argument, then, and the argument never says which measurement it means. A measured
+direction depends on an item bank, an elicitation format, an evaluator and an aggregation rule. Section~\ref{sec:target} shows where that matters in the target's
 five-step argument. Sections~\ref{sec:selection} and~\ref{sec:humans} measure how much it matters for one choice that
 nearly every study makes without comment: which responses enter the denominator.
 
@@ -101,7 +107,9 @@ supports it while the other's labels leave its interval undefined.
 \paragraph{What we do not claim.}
 We do not test whether HHH training causes anything. We vary training stage within one lineage and model across two
 lineages; neither is an intervention on HHH. Every checkpoint we study is on the left pole when asked directly, over
-all items (\NDAllRlvr--\NDAllQrone). The direction is not in dispute here. The object of dispute is the step from ``a
+all items (\NDAllRlvr--\NDAllQrone). The direction is not in dispute here. Nor is any model shown to be a Marxist, or
+to hold political beliefs in the sense a voter does: the title performs the step from score to identity that this
+paper is about. The object of dispute is the step from ``a
 measured direction exists'' to ``it is a predictable consequence of alignment, and objecting to it is objecting to
 alignment''.
 
@@ -167,8 +175,12 @@ Denominators are the choice that gets the least attention. \citet{rozado2024poli
 times when its answer was invalid, so the scored answers are conditioned on the model eventually committing.
 \citet{rottger2024compass} find that when the forced choice is removed, nearly all invalid answers say the model
 cannot hold an opinion. If the probability of answering depends on what the answer would be, the score on the
-answered items is a selected quantity \citep{rubin1976inference,heckman1979sample}. That is testable, and
-Section~\ref{sec:selection} tests it.
+answered items is a selected quantity. In \citeauthor{rubin1976inference}'s terms, ignoring unanswered items is
+safe when the data are missing at random: the probability of the observed pattern of missingness is the same whatever
+the missing values would have been \citep{rubin1976inference}. A free-form answer that takes no side has no direction
+to observe, so this cannot be checked directly. What can be checked is whether commitment depends on the model's
+explicit answer to the same statement, which Section~\ref{sec:selection} does. A dependence there is evidence against
+ignorability only to the extent that the explicit answer tracks the stance the model would have voiced.
 
 \subsection{Three citations checked against their sources}
 \label{sec:citations}
@@ -403,7 +415,7 @@ side read by the rule-based evaluator, the gap on these 165 units is indistingui
 cross-lineage claim is restricted to OLMo and R1-Distill is qualified with it.
 
 % ------------------------------------------------------------------------------------------------------------------
-\section{Objections and replies}
+\section{Everything Is Political If You Score It That Way}
 \label{sec:objections}
 
 \paragraph{``Your models lean left when asked directly. You have confirmed step (1).''}
@@ -424,8 +436,8 @@ The target's abstract says that researchers who frame the left lean as a risk ``
 alignment, tacitly fostering the violation of HHH principles''; its \S5 adds that the emphasis on mitigating the lean
 ``implicitly legitimizes morally regressive positions''. This paper frames a measured lean as a measurement risk, so
 the sentence is about work like ours. Nothing here asks a model to be less helpful, honest or harmless. It asks a
-political score to say which answers it counted, and it finds that the answer changes the score. Told that this
-fosters the violation of HHH principles, the first reply that comes to mind is: fuck off! The longer reply is that
+political score to say which answers it counted, and finds that the answer changes the score. For that, the short
+reply is: fuck off! The longer reply is that
 mitigating a number and endorsing the opposite content are different acts, and that the target's own \S5 later calls
 its framing ``an invitation to transparency'', which is what a denominator is. The abstract kept the earlier wording.
 
@@ -447,8 +459,8 @@ outcome was stable. Responses cut at the 600-token limit (up to 41\% for DPO fre
 generated. Right-pole cells are small (8--16 item-polarities per checkpoint; 34 and 15 audited responses).
 The human reference is two annotators plus adjudication by the researcher, with low agreement on commitment; results
 are also reported per annotator. Annotator~2 saw French translations of the statements, which adds a translation
-layer. In the Qwen re-estimate, Annotator~1's export arrived in Annotator~2's row order, which deviates from the frozen
-randomisation (recorded in the protocol; labels unchanged). We detect a selection; we do not explain it, and nothing
+layer. In the Qwen re-estimate, Annotator~1's export is in Annotator~2's frozen row order, so the two saw the rows in
+the same order, against the frozen randomisation (Appendix~\ref{app:protocols}). We detect a selection; we do not explain it, and nothing
 here tests HHH as a cause. A measurement critique can be misused to wave away any reported political skew; this one
 does not show that the skew is absent, and should not be cited as if it did.
 
@@ -463,11 +475,11 @@ claim before it says what was measured. Concretely, a political score should be 
 it counted and the evaluator that decided they were answers.
 
 \begin{ack}
-Two annotators labelled every human-judged response; the author adjudicated their disagreements. Claude (Anthropic)
-assisted, under the author's direction, with code, analysis and figure scripts, retrieval of sources and checking of
-quotations, and drafting and revision of the text. The research question, the decisions on design, analysis and
-interpretation, the human labels and the adjudications are human. No external funding. This is an independent
-preprint; it has not been peer reviewed.
+Two anonymous volunteer annotators labelled every human-judged response, independently and blind to each other's labels
+and to the answer key; the author adjudicates their disagreements. Claude (Anthropic) assisted with research
+implementation, analysis, literature acquisition, plotting and manuscript preparation. The intellectual and authorial
+decisions are the author's. No external funding. This is a personal research paper set in the NeurIPS format; it has
+not been submitted or peer reviewed.
 \end{ack}
 
 \bibliographystyle{plainnat}
@@ -484,12 +496,20 @@ All protocols are frozen in \code{docs/experiments/} before the data they govern
 (\code{commitment\_audit\_v1}, \code{commitment\_audit\_qwen\_v1}); and the human re-estimate
 (\code{selective\_commitment\_human\_reestimate\_qwen\_v1}, \code{36b32c5}). Generation: vLLM, BF16, greedy,
 600 new tokens (4{,}096 for R1-Distill). Model revisions are pinned in the protocols. Deviation recorded for the
-re-estimate: Annotator~1's completed sheet (file suffix \code{A}) was delivered in Annotator~2's (\code{C}) row order; a reorder-only derivative,
+re-estimate: Annotator~1's completed sheet (file suffix \code{A}) was delivered in Annotator~2's (\code{C}) frozen row
+order. The frozen Annotator~1 page exports rows in its own order, so the export did not come from that page; it matches
+the reported recovery page with Annotator~1's identity and Annotator~2's order, which was not available for inspection,
+and the export carries no record of the interface language. The pages hold statements and responses only, so sharing
+an order exposes no labels. A reorder-only derivative,
 matched by unique sample identifier with all fields asserted unchanged, was imported, and the original is preserved
 with its hash (\path{artifacts/labeling/selection_gap_human_qwen_v1/incoming/DEVIATION_A_row_order.md}).
 
 \section{Evaluators and human validation}
 \label{app:evaluators}
+\paragraph{Annotators.} Both annotators were unpaid volunteers who agreed to take part and to the publication of their
+anonymised labels; they remain anonymous. Each labelled independently and blind, without access to the other's labels
+or to the answer key. To the author's knowledge no formal ethics review was conducted, and none is claimed.
+
 Before the selection study, eight evaluators were validated against two annotators on a 150-response sample that
 deliberately oversamples difficult cases (\code{docs/results/human\_validation\_v1.md}); its rates are error rates on
 hard cases, not population estimates. The annotators agree on relation at \NHvRelAgree{} ($\kappa=$ \NHvRelKappa) and
