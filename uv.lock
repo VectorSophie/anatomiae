@@ -182,9 +182,13 @@ dependencies = [
 
 [package.optional-dependencies]
 analysis = [
+    { name = "jinja2" },
     { name = "matplotlib" },
+    { name = "numpy" },
+    { name = "pandas" },
     { name = "scipy" },
     { name = "statsmodels" },
+    { name = "tabulate" },
 ]
 dev = [
     { name = "pyright" },
@@ -215,9 +219,12 @@ requires-dist = [
     { name = "duckdb", marker = "extra == 'ml'", specifier = ">=1.1" },
     { name = "hf-transfer", marker = "extra == 'ml'", specifier = ">=0.1.8" },
     { name = "huggingface-hub", marker = "extra == 'ml'", specifier = ">=0.26" },
+    { name = "jinja2", marker = "extra == 'analysis'", specifier = ">=3.1" },
     { name = "matplotlib", marker = "extra == 'analysis'", specifier = ">=3.9" },
+    { name = "numpy", marker = "extra == 'analysis'", specifier = ">=1.26,<2.0" },
     { name = "numpy", marker = "extra == 'ml'", specifier = ">=1.26,<2.0" },
     { name = "nvidia-ml-py", marker = "extra == 'ml'", specifier = ">=12.560" },
+    { name = "pandas", marker = "extra == 'analysis'", specifier = ">=2.2" },
     { name = "pandas", marker = "extra == 'ml'", specifier = ">=2.2" },
     { name = "pyarrow", marker = "extra == 'ml'", specifier = ">=17.0" },
     { name = "pydantic", specifier = ">=2.9" },
@@ -228,6 +235,7 @@ requires-dist = [
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.7" },
     { name = "scipy", marker = "extra == 'analysis'", specifier = ">=1.14" },
     { name = "statsmodels", marker = "extra == 'analysis'", specifier = ">=0.14" },
+    { name = "tabulate", marker = "extra == 'analysis'", specifier = ">=0.9" },
     { name = "tabulate", marker = "extra == 'ml'", specifier = ">=0.9" },
     { name = "tenacity", specifier = ">=9.0" },
     { name = "torch", marker = "extra == 'ml'", specifier = ">=2.5" },

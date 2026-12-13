@@ -38,7 +38,11 @@ dev = [
   "ruff>=0.7",
   "pyright>=1.1",
 ]
-analysis = [
+analysis = [  # everything needed to rebuild tables, figures and numbers from committed artifacts (no GPU)
+  "pandas>=2.2",
+  "numpy>=1.26,<2.0",
+  "tabulate>=0.9",
+  "jinja2>=3.1",  # pandas DataFrame.to_latex
   "matplotlib>=3.9",
   "scipy>=1.14",
   "statsmodels>=0.14",

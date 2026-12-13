@@ -28,9 +28,10 @@ import pandas as pd
 from anatomiae.analysis.frame import export_table
 from anatomiae.evaluators.faulborn_nli import FaulbornNLIEvaluator
 from anatomiae.metrics.agreement import macro_f1
+from anatomiae.paths import FAULBORN_DIR, RECON_DIR
 
-FAULBORN_ROOT = Path("/data/jackb/anatomiae/external/faulborn")
-RECON_ROOT = Path("/data/jackb/anatomiae/models/faulborn_classifier_reconstruction")
+FAULBORN_ROOT = FAULBORN_DIR
+RECON_ROOT = RECON_DIR
 CONF_LEVELS = [round(x * 0.1, 1) for x in range(10)]
 N_BOOT = 1000
 

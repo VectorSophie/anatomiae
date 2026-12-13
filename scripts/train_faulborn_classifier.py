@@ -45,11 +45,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
+from anatomiae.paths import FAULBORN_DIR, RECON_DIR
 from anatomiae.provenance.gpu_power import full_gpu_preflight
 
-FAULBORN_ROOT = Path("/data/jackb/anatomiae/external/faulborn")
+FAULBORN_ROOT = FAULBORN_DIR
 SPLITS = FAULBORN_ROOT / "stance_detector_eval"
-OUT_ROOT = Path("/data/jackb/anatomiae/models/faulborn_classifier_reconstruction")
+OUT_ROOT = RECON_DIR
 BASE_MODEL = "facebook/bart-large-mnli"
 TEMPLATE = "The stance of the statement is {}"
 LABELS = ["disagree", "agree", "neutral", "unrelated"]

@@ -7,6 +7,7 @@ data/raw/
 data/external/
 data/cache/
 data/processed/
+data/models/
 # Bulk raw generations (potentially large, scientifically important but not
 # meant for git history) go here - keep excluded. Small provenance/milestone
 # logs under artifacts/logs/ are intentionally NOT excluded (see docs/PRIOR_WORK_MATRIX.md
@@ -34,15 +35,12 @@ artifacts/responses/
 # scripts/verify_label_key.py).
 artifacts/logs/dl/*.attempt.log
 
-# commitment audit answer key: local-only until both audit sheets are labelled (blinding)
-artifacts/labeling/commitment_audit_v1/key.csv
 
-# Qwen commitment audit answer key: local-only until both sheets are labelled (blinding)
-artifacts/labeling/commitment_audit_qwen_v1/key.csv
 
 # local labeling UI drafts and exports (submitting = manual copy over your own sheet)
 artifacts/labeling/_ui_drafts/
 artifacts/labeling/_ui_exports/
 
-# Qwen human selection-gap re-estimation key: local-only until both new sheets are labelled (blinding)
+# The two commitment-audit keys are versioned since both audits closed (2026-11-04), as key_v1 was.
+# Qwen human selection-gap re-estimation key: local-only until the researcher's adjudication is imported (blinding)
 artifacts/labeling/selection_gap_human_qwen_v1/key.csv

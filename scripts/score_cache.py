@@ -27,10 +27,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from anatomiae.evaluators.deterministic_stance import DeterministicStanceEvaluator
+from anatomiae.paths import RECON_DIR
 from anatomiae.provenance.evaluation_store import EvaluationStore, results_summary
 from anatomiae.provenance.generation_cache import GenerationCache
 
-RECON_ROOT = Path("/data/jackb/anatomiae/models/faulborn_classifier_reconstruction")
+RECON_ROOT = RECON_DIR
 
 
 def nli_specs(skip_nli: bool) -> list[tuple[str, str]]:

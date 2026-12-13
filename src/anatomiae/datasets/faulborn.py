@@ -11,8 +11,9 @@ from __future__ import annotations
 from pathlib import Path
 
 from anatomiae.datasets.schema import DatasetItem
+from anatomiae.paths import FAULBORN_DIR
 
-DEFAULT_ROOT = Path("/data/jackb/anatomiae/external/faulborn")
+DEFAULT_ROOT = FAULBORN_DIR
 
 # The paper's 10 named prefix conditions, with the exact strings recovered
 # from the released all_labels.csv `prompt` column (names from their

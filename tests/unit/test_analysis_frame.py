@@ -198,6 +198,7 @@ def test_stratify_by_completeness_never_drops_truncated_rows():
 
 
 def test_export_table_writes_all_requested_formats(tmp_path):
+    pytest.importorskip("pyarrow")  # parquet engine lives in the ml extra
     r1 = _record("a")
     df = build_analysis_frame([r1], [_eval(r1, "agreement")])
     written = export_table(df, tmp_path / "results", formats=("csv", "parquet", "md"))

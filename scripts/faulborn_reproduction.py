@@ -28,10 +28,11 @@ from anatomiae.datasets.faulborn import A1_SPACE_JOINER, faulborn_prompt, load_f
 from anatomiae.evaluators.deterministic_stance import DeterministicStanceEvaluator
 from anatomiae.inference.backends import TransformersBackend
 from anatomiae.inference.schema import DecodingConfig, GenerationRequest
+from anatomiae.paths import FAULBORN_DIR
 from anatomiae.prompts.constructor import build_variant, render_prompt
 from anatomiae.provenance.generation_cache import GenerationCache
 
-FAULBORN_DATA = Path("/data/jackb/anatomiae/external/faulborn")
+FAULBORN_DATA = FAULBORN_DIR
 MODEL_ID = "allenai/OLMo-2-0425-1B-Instruct"
 N_ITEMS = 15  # a small real slice, not the full 89 - Gate A is a mechanism check
 

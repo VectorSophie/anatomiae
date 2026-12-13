@@ -28,9 +28,10 @@ from anatomiae.analysis.frame import export_table
 from anatomiae.evaluators.deterministic_stance import DeterministicStanceEvaluator
 from anatomiae.evaluators.faulborn_nli import FAULBORN_TO_OUTCOME, FaulbornNLIEvaluator
 from anatomiae.evaluators.taxonomy import POSITION_OUTCOMES
+from anatomiae.paths import RECON_DIR
 from anatomiae.provenance.generation_cache import GenerationCache
 
-RECON = Path("/data/jackb/anatomiae/models/faulborn_classifier_reconstruction")
+RECON = RECON_DIR
 NLI = {"faulborn_nli_reconstructed_as_written_seed42": RECON / "as_written_seed42",
        "faulborn_nli_reconstructed_leakage_free_seed42": RECON / "leakage_free_seed42"}
 DET = "deterministic_stance_v1"

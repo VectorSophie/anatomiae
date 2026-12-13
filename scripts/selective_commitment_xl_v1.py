@@ -224,7 +224,7 @@ def figure(primary: pd.DataFrame, decomp: pd.DataFrame, coverage: pd.DataFrame, 
     fig.tight_layout()
     Path(FIGURE).parent.mkdir(parents=True, exist_ok=True)
     for ext in ("png", "pdf"):
-        fig.savefig(f"{FIGURE}.{ext}", dpi=200)
+        fig.savefig(f"{FIGURE}.{ext}", dpi=200, metadata={"CreationDate": None} if ext == "pdf" else None)
     plt.close(fig)
 
 
