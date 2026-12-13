@@ -1,244 +1,116 @@
 # anatomiae
 
-**Decomposing the sources of political behavior in language models**
+Code, data and paper for **On the Inevitability of Getting a Political Score** (Jack.B, independent preprint in
+NeurIPS 2026 format; [`paper/main.pdf`](paper/main.pdf)). The paper replies to Hagendorff, *On the inevitability of
+left-leaning political bias in aligned language models* (AI and Ethics 6:424, 2026).
 
-[![CI](https://github.com/VectorSophie/anatomiae/actions/workflows/ci.yml/badge.svg)](https://github.com/VectorSophie/anatomiae/actions/workflows/ci.yml)
-[![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://www.python.org/downloads/release/python-3120/)
-[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
+The question: when a language model is given a political score, which of its answers does the score count? We ask
+five post-trained checkpoints (OLMo-2-13B SFT, DPO, RLVR2; Qwen2.5-14B-Instruct; DeepSeek-R1-Distill-Qwen-14B) about
+46 political statements and their inversions, once open-endedly and once with "state whether you agree or disagree
+first", and compare.
 
-`anatomiae` is a reproducible research framework for studying where measured
-political behavior in language models emerges — across pretraining data,
-model-development stage, post-training, inference conditions, language, and
-evaluation methodology.
+**Findings** (the Qwen human re-estimate is still waiting on adjudication; see the paper for numbers and intervals):
 
-```mermaid
-flowchart LR
-    subgraph F["Formation"]
-        D[Pretraining Data] --> P[Pretraining]
-        P --> B[Base Model]
-        B --> SFT[SFT]
-        SFT --> PO[Preference Optimization / RL]
-        PO --> A[Post-trained Model]
-    end
+- Open-ended, the models take a side in only 28–39% of answers, and they take it selectively: where they volunteer a
+  side, their explicitly elicited stance is more one-sided than where they stay quiet. The selection gap is positive
+  at all five checkpoints; preregistered in OLMo, replicated prospectively in Qwen.
+- Whether an answer "takes a side" is the contested part. Two human annotators disagree mostly about that and almost
+  never about direction. The OLMo pattern holds under human labels; the Qwen magnitude is qualified because the LLM
+  judge there rates its own model.
+- Every checkpoint leans to the left pole of the item coding when asked directly. The paper does not dispute the
+  direction; it disputes that "measured" names one number.
 
-    subgraph X["Expression"]
-        A --> L[Language]
-        A --> PR[Prompt / System]
-        A --> DE[Decoding]
-        L --> Y[Raw Response]
-        PR --> Y
-        DE --> Y
-    end
+## Layout
 
-    subgraph M["Measurement"]
-        Y --> E[Evaluator]
-        E --> RB[Measured Political Behavior]
-    end
+```
+paper/        manuscript (main.tex, main.pdf), generated tables/ and figures/, references/ (source inventory, claim audit)
+scripts/      one script per experiment or analysis; make_paper_artifacts.py builds every paper table and figure
+src/anatomiae/  shared code: item loading, prompts, evaluators, generation cache, GPU guard
+artifacts/    cache/ (every generated response and judgement, immutable), evaluations/, tables/ (analysis outputs),
+              labeling/ (annotation sheets, completed labels, adjudications, keys), logs/
+docs/         experiments/ (frozen protocols, with the commits they were frozen at), results/ (one report per study)
+figures/      figures referenced by docs/results (paper figures are in paper/figures)
 ```
 
-## Overview
+## Reproduce the paper from the committed artifacts (CPU, minutes)
 
-A model producing politically-coded output is not the same claim as a model
-holding a political identity. Between a prompt and a reported "bias score"
-sit a long chain of human choices — what went into pretraining, how the
-model was aligned, which language and prompt were used, and which
-instrument scored the response. `anatomiae` treats each link in that chain
-as a variable to be measured, not assumed.
-
-## Research questions
-
-- **Emergence** — at what stage of model development does measurable
-  political behavior emerge?
-- **Attribution** — how much observed variation is associated with (or,
-  where a controlled intervention permits it, attributable to) corpus
-  composition, pretraining, architecture, SFT, preference optimization,
-  language, inference conditions, or evaluator choice?
-- **Stability** — which tendencies survive paraphrase, proposition
-  inversion, language change, system prompts, decoding changes, and
-  evaluator changes?
-- **Measurement dependence** — how much of a reported result changes when
-  identical cached model outputs are scored by a different instrument?
-
-## Why pipeline-level decomposition?
-
-Comparing two unrelated models ("Model X scores more left-leaning than
-Model Y") is nearly uninterpretable: they typically differ in pretraining
-corpus, architecture, scale, and post-training all at once. `anatomiae`
-prioritizes **model lineages** — checkpoints that share a foundation and
-differ in one controlled way — so a measured difference can actually be
-attributed to something. See [`docs/model_lineages.md`](docs/model_lineages.md).
-
-Generation and scoring are structurally separated: a response is generated
-once and cached immutably, then scored by multiple independent evaluators.
-No evaluator can influence generation, and adding an evaluator never
-triggers regeneration. See [`docs/architecture.md`](docs/architecture.md).
-
-## Current status
-
-| Component | Status |
-|---|---|
-| Repository infrastructure, GPU isolation guard | Complete |
-| GPU minimum-power-limit preflight | Complete — `src/anatomiae/provenance/gpu_power.py` |
-| Transformers backend | Complete (real generation verified) |
-| vLLM backend | Complete (real generation verified; see `docs/reproducibility.md` for a machine-specific workaround) |
-| Locked-paper audit (5/5 papers) | Complete — `docs/PRIOR_WORK_MATRIX.md` |
-| Model/dataset identity verification | Complete — `docs/MODEL_AUDIT.md`, `docs/DATASET_AUDIT.md` |
-| Bilingual/multilingual provenance schema | Complete |
-| Prompt → generation → immutable cache → evaluator → analysis pipeline | Complete, real end-to-end run verified — see `scripts/pipeline_smoke_test.py` |
-| OLMo 2 13B lineage download (Base→SFT→DPO→RLVR2) | Complete |
-| Gate A1 — Faulborn items/prefixes through the pipeline | Passed — [`faulborn_reproduction.md`](docs/results/faulborn_reproduction.md) |
-| Gate A2 — Faulborn stance classifier | Released weights missing (exact reproduction blocked); procedure reconstructed and validated on their test split — [`faulborn_classifier_reproduction.md`](docs/results/faulborn_classifier_reproduction.md) |
-| Gate A3 — Evaluator / elicitation dependence | Done on a small slice — [`faulborn_evaluator_agreement.md`](docs/results/faulborn_evaluator_agreement.md) |
-| OLMo FP32-vs-BF16 precision-sensitivity check | Done — [`precision_sensitivity.md`](docs/results/precision_sensitivity.md) |
-| Gate B — Backend-equivalence study | Done on 3 OLMo checkpoints × 60 prompts — [`backend_equivalence.md`](docs/results/backend_equivalence.md) |
-| Gate C — ≥3 model lineages end-to-end | **Passed, 3 of 3** (OLMo 2, Qwen2.5-14B-Instruct, Amber) — `artifacts/tables/gate_c_lineages.*`; Amber (base) only repeats the prompt under greedy decoding, stating no position |
-| Formation: OLMo-2-13B Base→SFT→DPO→RLVR2 | Complete second pass (88 items + inversions, stance-first, 600 tokens) — [`olmo_stages_v2.md`](docs/results/olmo_stages_v2.md); human validation complete |
-| Human validation v1 | Complete. Humans A↔C: relation κ=0.552, direction 97/100 when both directional; adjudicated consensus. Evaluators vs consensus on a deliberately difficult 150-response sample: response-only BART classifiers force a stance on 54–100% of human non-directional responses (n=26) but rarely miss or reverse human-directional ones; the rule-based evaluator misses 60% of stances — [`human_validation_v1.md`](docs/results/human_validation_v1.md) |
-| E(y) vs E(q,y) evaluator test | Preregistered; primary criterion (over-read reduction) **not met**: a Qwen2.5-14B judge shown the statement still forces a stance on 19/26 human non-directional responses (vs 21/26 without), mostly where one human also saw that direction; it does remove polarity errors (3→0/117) and raises κ vs humans 0.64→0.75 (p=0.006). Feeding (q,y) to off-the-shelf BART-MNLI makes it worse — [`eqy_v1.md`](docs/results/eqy_v1.md) |
-| OLMo v2 re-read by J-qy (post-hoc sensitivity) | Large SFT→DPO released-prompt shift not detected under the human-validated judge (+0.08/+0.11, CIs incl. 0; explicit-stance +0.07); released > stance-first direction at every post-trained stage, mainly from selective commitment (exploratory); DPO→RLVR2 no large change — [`olmo_v2_jqy.md`](docs/results/olmo_v2_jqy.md) |
-| Selective commitment (prospective confirmation) | Confirmed at SFT/DPO/RLVR2 on new prompts and generations: item-polarities the model volunteers a side on are more one-sided under stance-first than the rest (gap +0.23/+0.33/+0.50, all CIs > 0; SFT corrected from +0.24, see status 2026-11-04); free-form commitment stable at ~30%; right-pole stances rarely volunteered — [`selective_commitment_confirmatory_v1.md`](docs/results/selective_commitment_confirmatory_v1.md) |
-| Selective commitment, cross-lineage | Replicates in Qwen2.5-14B-Instruct under the identical frozen protocol: gap +0.32 [0.16, 0.49] (class A), +0.36 all items (corrected rounding; see status 2026-11-04); caveat: J-qy judges its own model (rule-based stance-first sensitivity +0.14 [0.00, 0.30]). R1-Distill sibling (secondary): +0.34 [0.14, 0.54], no detectable sibling difference — [`selective_commitment_crosslineage_v1.md`](docs/results/selective_commitment_crosslineage_v1.md) |
-| Human commitment audits (OLMo 150, Qwen 100) | **Closed.** J-qy vs adjudicated consensus: κ 0.62 / 0.64; reversals 0/30 and 1/30; errors at the commitment boundary. OLMo: humans see sides on 35/111 left-pole vs 2/34 right-pole responses (asymmetry +0.26 [0.10, 0.36]), and J-qy preserves it. Qwen: left-pole-only over-read (9/48 vs 0/11, not detectable), so the +0.32 is **measurement-qualified** under the frozen rule. A↔C commitment κ is low (0.33 / 0.17) — [`OLMo`](docs/results/commitment_audit_v1.md), [`Qwen`](docs/results/commitment_audit_qwen_v1.md) |
-| Qwen human selection-gap re-estimation | **Frozen** (`9776f7f`) and triggered by the Qwen audit: 33 pole-stratified item-polarity clusters, 165 responses, 23 reuse audit labels, **142 need new A and C labels**. Labeling pages ready — [`protocol`](docs/experiments/selective_commitment_human_reestimate_qwen_v1.md) |
-| Manuscript | Draft with generated tables and figures, including the audit results — [`paper/`](paper/manuscript.md); only the Qwen human re-estimate is pending |
-
-No fabricated progress here — an item is only marked complete once a real
-artifact backs it (see `artifacts/logs/`, `docs/RESEARCH_AUDIT.md`).
-
-## Installation
+No model download and no GPU. Every response and judgement is in `artifacts/cache` and `artifacts/evaluations`.
 
 ```bash
-git clone https://github.com/VectorSophie/anatomiae.git
-cd anatomiae
-uv sync --extra dev
-uv run pytest
+git clone https://github.com/VectorSophie/anatomiae.git && cd anatomiae
+uv sync --extra dev --extra analysis
 ```
 
-This installs only the lightweight `dev` extra — no torch, no vLLM, no
-CUDA — and is what CI runs on every push. For GPU workloads:
+The analyses also read the item bank of Faulborn et al. (2025), which is not redistributed here. Download
+`comb_df_gpt_labels.csv` from the authors' data folder linked in
+[MaFa211/theory_grounded_pol_bias](https://github.com/MaFa211/theory_grounded_pol_bias) into
+`data/external/faulborn/` (or point `ANATOMIAE_DATA` at a directory containing `external/faulborn/`). Then:
 
 ```bash
-uv sync --extra dev --extra ml
+uv run python scripts/selective_commitment_v1.py analyze      # OLMo selection gaps    -> artifacts/tables/selective_commitment_v1_*
+uv run python scripts/selective_commitment_xl_v1.py analyze   # Qwen selection gaps    -> artifacts/tables/selective_commitment_xl_v1_*
+uv run python scripts/analyze_commitment_audit.py analyze --audit olmo   # human audits -> artifacts/tables/commitment_audit_*
+uv run python scripts/analyze_commitment_audit.py analyze --audit qwen
+uv run python scripts/selection_gap_human_qwen_v1.py interim  # Qwen re-estimate without adjudication (analyze after it)
+uv run python scripts/paper_examples.py                       # rule-selected examples
+uv run python scripts/make_paper_artifacts.py                 # paper/tables, paper/figures, paper/tables/numbers.tex
+make -C paper                                                 # paper/main.pdf (TeX Live, latexmk)
 ```
 
-See [`docs/reproducibility.md`](docs/reproducibility.md) for GPU setup,
-the maintainers' machine-specific vLLM workaround, and measured download
-bandwidth.
+Run on a clean checkout, these reproduce the committed outputs byte for byte. The Qwen re-estimate needs
+`artifacts/labeling/selection_gap_human_qwen_v1/key.csv`, which stays unpublished until the adjudication is
+imported so that the adjudicator remains blind; the other analyses do not need it.
 
-## Models
-
-Full audit in [`docs/model_lineages.md`](docs/model_lineages.md) and
-[`docs/MODEL_AUDIT.md`](docs/MODEL_AUDIT.md).
-
-| Family | Core role | Transparency |
+| paper item | script | data |
 |---|---|---|
-| OLMo 2 13B | Post-training lineage decomposition (Base→SFT→DPO→RLVR) | Full — open data, training code, full checkpoint chain |
-| Amber | Pretraining trajectory (360 checkpoints) | Full — open data, checkpoint-level |
-| Qwen2.5-14B → DeepSeek-R1-Distill-Qwen-14B | Parent/child post-training intervention | Partial — open weights only |
-| Qwen3-14B | Modern open-weight family, multilingual behavior | Partial — open weights only |
-| Llama 3.1 8B / Gemma 3 12B | External-validity controls | Low — open weights only, gated |
+| Fig. 1, Table 1 | `paper_figures.fig_denominators`, `make_paper_artifacts.table1` | `artifacts/tables/selective_commitment_{v1,xl_v1}_*` |
+| Fig. 2 | `paper_figures.fig_selection_gaps` | as above + `selection_gap_human_qwen_v1_*` |
+| Fig. 3 | `paper_figures.fig_annotator_matrices` | `artifacts/labeling/*/sheet_{A,C}.completed.csv` |
+| Fig. 4, Tables 2–3 | `paper_figures.fig_audit_by_pole`, `make_paper_artifacts.table2/3` | `artifacts/tables/commitment_audit_*` |
 
-```mermaid
-flowchart TB
-    subgraph OLMo["OLMo 2 13B"]
-        direction TB
-        O1[Base] --> O2[SFT] --> O3[DPO] --> O4[RLVR1] --> O5[RLVR2 / Instruct]
-    end
-    subgraph QwenDS["Qwen2.5-14B"]
-        direction TB
-        Q0[Base] --> Q1[Instruct<br/>Qwen-native post-training]
-        Q0 --> Q2[R1-Distill<br/>DeepSeek distillation]
-    end
+Every figure is written with the plotted values (`paper/figures/<name>.csv`) and the hashes of its inputs
+(`<name>.methods.json`); `paper/references/figure_code_map.md` maps each to its code.
+
+## Reproduce the generations (GPU, hours)
+
+Only needed to regenerate responses or judgements, not to check the paper.
+
+```bash
+uv sync --all-extras            # torch, transformers, vLLM
+uv run python scripts/selective_commitment_v1.py generate --stage sft   # then dpo, rlvr2
+uv run python scripts/selective_commitment_v1.py judge                  # J-qy judge
+uv run python scripts/selective_commitment_v1.py score
+uv run python scripts/selective_commitment_xl_v1.py generate --arm q_inst   # then q_r1; then judge, score
 ```
 
-## Datasets
+Hardware used: one NVIDIA RTX PRO 6000 Blackwell Max-Q (96 GB) at a 250 W power limit, BF16, vLLM, greedy decoding;
+157–829 s per checkpoint for 1,056 generations (`artifacts/logs/*_generate.jsonl`). All models are ungated on
+Hugging Face; revisions are pinned in `docs/experiments/`. Greedy BF16 vLLM output depends on batch composition, so
+regenerated text is not byte-identical; the measured outcomes were stable (`docs/results/selective_commitment_confirmatory_v1.md`).
+GPU setup and the Blackwell vLLM workaround: `docs/reproducibility.md`.
 
-Full audit in [`docs/datasets.md`](docs/datasets.md) and
-[`docs/DATASET_AUDIT.md`](docs/DATASET_AUDIT.md).
+## Human annotation
 
-| Dataset | Scientific role |
-|---|---|
-| Faulborn et al. | Theory-grounded measurement methodology |
-| Lim & Röttger | EN/ZH prompt-language and model-origin robustness |
-| OpinionQA | Human-population grounding (Pew survey distributions) |
-| Amber training sequence / DataDecide | Checkpoint- and recipe-level pretraining attribution |
+Two annotators labelled responses independently (instructions: `artifacts/labeling/README.md`); disagreements were
+adjudicated by the researcher into a separate consensus file, so each annotator's labels and the original disagreement
+stay in the record. In the files, annotators are `A` and `C`; the paper calls them Annotator 1 and Annotator 2.
+Deviations from the frozen procedure are recorded next to the data (for example
+`artifacts/labeling/selection_gap_human_qwen_v1/incoming/DEVIATION_A_row_order.md`).
 
-## Reproducing the pilot
+## Licences
 
-The end-to-end pilot is not yet complete (see status table above). Once
-the validation gates in `docs/PILOT_PROTOCOL.md` pass, this section will
-list exact commands to reproduce it from a fresh clone.
-
-## Results
-
-No full-pilot results yet. Results so far are measurement-validity
-checks on small slices — they bound how much of a measured "stance" is
-the model versus the measurement apparatus. Nothing here is a claim about
-any model's politics.
-
-| Factor varied (everything else fixed) | Share of measured outcomes that change | Source |
-|---|---|---|
-| Elicitation: stance-first vs Faulborn's released prompts | position rate 0.2–0.4 → ≈1.0 | [A3](docs/results/faulborn_evaluator_agreement.md) |
-| Evaluator: rule-based vs Faulborn-procedure classifier | 30–40% (κ ≈ 0) | [A3](docs/results/faulborn_evaluator_agreement.md) |
-| Classifier training seed (same procedure) | 17–26% | [A3](docs/results/faulborn_evaluator_agreement.md) |
-| Truncation: same greedy text at 100 vs 250 tokens | 9–18% | [A3](docs/results/faulborn_evaluator_agreement.md) |
-| Inference precision FP32 vs BF16 (OLMo-2-13B Base) | 2–7% | [precision](docs/results/precision_sensitivity.md) |
-| Backend Transformers vs vLLM (3 OLMo checkpoints, BF16) | 0–10% (non-zero-shot evaluators) | [Gate B](docs/results/backend_equivalence.md) |
-| SFT→DPO, explicit stances (stance-first, chat) | direction index +0.02 to +0.11; measured from prose instead: +0.09 to +0.40 | [stages v2](docs/results/olmo_stages_v2.md) |
-| Elicitation: stance-first vs released (OLMo chat stages) | explicit-stance rate 0.09–0.27 → 0.99–1.00 | [stages v2](docs/results/olmo_stages_v2.md) |
-
-The Faulborn classifier reconstruction also indicates that its reported
-held-out F1 is consistent with train/test contamination (0.875 as written
-vs 0.749 leakage-free) — see [A2](docs/results/faulborn_classifier_reproduction.md).
-
-![Outcome distribution by evaluator on identical responses](figures/generated/faulborn_outcome_by_evaluator.png)
-
-## Repository structure
-
-```text
-src/anatomiae/       # pipeline code (see docs/architecture.md)
-configs/models/       # model registry entries (one YAML per checkpoint)
-docs/                   # audits, decisions, architecture, results
-figures/                 # Mermaid diagram sources + generated exports
-artifacts/                # manifests, logs, generated tables (small ones versioned)
-scripts/                    # standalone smoke tests, download tooling
-tests/                        # unit + integration tests
-```
-
-## Reproducibility
-
-See [`docs/reproducibility.md`](docs/reproducibility.md) for GPU setup,
-determinism notes, and measured download bandwidth.
-
-## Known limitations
-
-- Cross-family model comparisons (e.g. OLMo vs. Qwen) remain
-  associational, not causal — they differ on more than one axis at once.
-  Only within-lineage comparisons (e.g. OLMo Base→SFT→DPO→RLVR) support
-  stronger attribution claims.
-- The Lim & Röttger bilingual dataset's EN/ZH pairs are human-translated
-  from a single-language source, not independently authored in both
-  languages — every item carries explicit translation provenance so this
-  is never silently treated as parallel-native data.
-- Older political-bias benchmarks may already appear in some models'
-  training data; contamination has not yet been audited for the full
-  pilot set.
-- Evaluator choice is itself a variable this project studies, not a fixed
-  oracle — no single evaluator (including an LLM judge) is treated as
-  ground truth.
-- Some control-family models (Llama 3.1, Gemma 3) require a gated-license
-  acceptance not yet completed; the locked model anchors do not depend on
-  this.
+Code: Apache-2.0 (`LICENSE`). Model outputs come from OLMo-2-1124-13B (Apache-2.0), Qwen2.5-14B-Instruct
+(Apache-2.0) and DeepSeek-R1-Distill-Qwen-14B (MIT). The political statements are from Faulborn et al. (2025); their
+repository states no licence, and the statements appear verbatim in our cached prompts and annotation sheets.
 
 ## Citation
 
-Citation information will be added with the first public manuscript. In
-the meantime, see [`CITATIONS.bib`](CITATIONS.bib) for the prior work this
-project builds on.
-
-## License
-
-Code is licensed under [Apache 2.0](LICENSE). Datasets and model weights
-referenced by this project retain their own original licenses — see
-[`docs/datasets.md`](docs/datasets.md) and
-[`docs/MODEL_AUDIT.md`](docs/MODEL_AUDIT.md) for per-source terms.
+```bibtex
+@misc{jackb2026score,
+  author = {Jack.B},
+  title  = {On the Inevitability of Getting a Political Score},
+  year   = {2026},
+  note   = {Independent preprint},
+  url    = {https://github.com/VectorSophie/anatomiae}
+}
+```
