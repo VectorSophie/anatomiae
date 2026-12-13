@@ -2,7 +2,7 @@
 
 **Status:** sample frozen before any human label exists. This is a
 **post-result validation**, not a preregistered replication: the Qwen
-selective-commitment result (`e14a823`, 2026-10-13T09:15:05Z) is already
+selective-commitment result (`38a903d`, 2026-10-13T09:15:05Z) is already
 known.
 
 This audit validates the *measurement* used in that result. It does not

@@ -3,7 +3,7 @@
 **Status:** complete (2026-10-13). Expression × Measurement.
 
 **Protocol:** `docs/experiments/selective_commitment_confirmatory_v1.md`.
-It was frozen, committed and CI-verified at `188998e` **before** any
+It was frozen, committed and CI-verified at `69dea2e` **before** any
 confirmatory output existed. Two deviations followed, both after the
 results:
 - D1: an exploratory stance-level determinism check;

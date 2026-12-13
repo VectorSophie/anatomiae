@@ -1,12 +1,12 @@
 # Selective commitment — cross-lineage replication v1 (Qwen2.5-14B family)
 
 **Status:** complete.
-- Primary arm (Qwen2.5-14B-Instruct): 2026-10-13T09:15:05Z, `e14a823`.
+- Primary arm (Qwen2.5-14B-Instruct): 2026-10-13T09:15:05Z, `38a903d`.
 - Secondary arm (DeepSeek-R1-Distill-Qwen-14B): generated and analysed
   2026-10-14.
 
 **Amendment:** `docs/experiments/selective_commitment_crosslineage_v1.md`,
-frozen and CI-green at `ccabd8c` before any Qwen generation. Everything not
+frozen and CI-green at `005c5f8` before any Qwen generation. Everything not
 named there is identical to the OLMo confirmatory protocol.
 
 **Data:** 1,056 new Qwen2.5-14B-Instruct generations (`cf98f3b3`, chat,

@@ -1,4 +1,4 @@
-TEMPORARY REVIEW ARTIFACT. Plain-text rendering of paper/main.pdf (pdftotext) after the voice revision. Not a manuscript format; delete after review.
+TEMPORARY REVIEW ARTIFACT. Plain-text rendering of paper/main.pdf (pdftotext). Not a manuscript format; delete after review.
         On the Inevitability of Getting a Political Score
     Selective commitment, measured political bias, and a reply to Hagendorff
                                    (2026)
@@ -751,10 +751,10 @@ Joan C. Timoneda. Auditing political alignment in LLM assistants: Engagement, st
 
 A    Protocols, evidence classes and deviations
 All protocols are frozen in docs/experiments/ before the data they govern existed:
-selective_commitment_confirmatory_v1 (OLMo, frozen at 188998e, 3,168 new generations);
-selective_commitment_crosslineage_v1 (Qwen amendment, ccabd8c); the two commit-
+selective_commitment_confirmatory_v1 (OLMo, frozen at 69dea2e, 3,168 new generations);
+selective_commitment_crosslineage_v1 (Qwen amendment, 005c5f8); the two commit-
 ment audits (commitment_audit_v1, commitment_audit_qwen_v1); and the human re-estimate
-(selective_commitment_human_reestimate_qwen_v1, 9776f7f). Generation: vLLM, BF16,
+(selective_commitment_human_reestimate_qwen_v1, 36b32c5). Generation: vLLM, BF16,
 greedy, 600 new tokens (4,096 for R1-Distill). Model revisions are pinned in the protocols. Devi-
 ation recorded for the re-estimate: Annotator 1’s completed sheet (file suffix A) was delivered in
 Annotator 2’s (C) row order; a reorder-only derivative, matched by unique sample identifier with all

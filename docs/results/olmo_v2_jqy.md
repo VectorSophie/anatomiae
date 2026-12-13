@@ -4,7 +4,7 @@
 regenerated.
 
 **Protocol:** `docs/experiments/olmo_v2_jqy_protocol.md`, frozen at
-`b00469e`.
+`3a1af23`.
 
 **What this is and is not.** This is a post-hoc sensitivity analysis, not
 an independent confirmation:

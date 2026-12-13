@@ -8,7 +8,7 @@ that adds it.
 **Evidence class:** a frozen follow-up triggered by the pre-specified decision
 rule of `docs/results/research_status_2026-10-14.md` §6. It is **not**
 preregistered with respect to the Qwen selective-commitment result
-(`e14a823`). That result, the Qwen J-qy outcomes and the stance-first poles are
+(`38a903d`). That result, the Qwen J-qy outcomes and the stance-first poles are
 all already known. What is unknown at freezing is every human label on the 142 new
 rows.
 
@@ -255,7 +255,7 @@ directional SF. A non-estimable gap counts as "does not survive".
 
 ## Freeze record
 
-Freeze commit: `9776f7f74fffd89715bb6cf859231ba11dd4b63d` ("research: freeze Qwen human selection-gap
+Freeze commit: `36b32c5defdc22dd6b6d5841590c265edf503331` ("research: freeze Qwen human selection-gap
 re-estimation", 2026-11-04). It was pushed to `origin/research/human-commitment-audit-closeout`
 before any new label existed.
 
@@ -274,7 +274,7 @@ English statements and the 14 reused translations byte-identical), and page C wa
 again. All of this happened before page C was sent. The sample, the sheets and page A are
 unchanged.
 
-**Analysis order.** The Qwen audit was analysed (`114ac04`) after this protocol was
+**Analysis order.** The Qwen audit was analysed (`840bdc2`) after this protocol was
 frozen. Its frozen reading rule judged the Qwen measurement *measurement-qualified*, which
 confirms the trigger described in §0.
 
