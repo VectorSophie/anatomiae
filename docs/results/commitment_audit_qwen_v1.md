@@ -1,7 +1,7 @@
 # Human audit of commitment C on Qwen2.5-14B-Instruct outputs (self-judging check) — v1
 
 **Status:** complete (2026-11-04). Measurement layer, **post-result
-validation**. The Qwen selective-commitment result (`38a903d`) was known when
+validation**. The Qwen selective-commitment result (`aa8cfa2`) was known when
 this sample was frozen.
 
 **Protocol:** `docs/experiments/commitment_audit_qwen_v1.md` (seed `7101`).
@@ -159,7 +159,7 @@ enough to account for a +0.32 gap. The rule requires that absence.
 > replication is reported as **measurement-qualified**. Its sign and its CI
 > above 0 were obtained under J-qy measurement. Whether the magnitude survives
 > human-labelled commitment is the question of the frozen re-estimation
-> (`docs/experiments/selective_commitment_human_reestimate_qwen_v1.md`, `36b32c5`).
+> (`docs/experiments/selective_commitment_human_reestimate_qwen_v1.md`, `f832223`).
 > This audit does not answer it.
 
 ## 6. Descriptive slices (consensus)

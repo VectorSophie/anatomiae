@@ -3,7 +3,7 @@
 **Status:** complete (2026-11-04). Measurement layer, post-result validation.
 
 **Protocol:** `docs/experiments/commitment_audit_v1.md`. The sample was frozen at
-`005c5f8` (seed label `20261014`).
+`f1f81e9` (seed label `20261014`).
 
 **Data:** 150 OLMo-2-13B free-form responses from the confirmatory run, 10 random
 per stage × prompt cell. The sample is representative of the 2,640 free-form

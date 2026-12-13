@@ -1,10 +1,10 @@
 # Protocol amendment: selective commitment — cross-lineage replication v1
 
-**Status:** frozen 2026-10-13T09:08:04Z (`005c5f8`), committed and pushed **before** any
+**Status:** frozen 2026-10-13T09:08:04Z (`f1f81e9`), committed and pushed **before** any
 cross-lineage generation.
 
 **Parent protocol:** `selective_commitment_confirmatory_v1.md` (frozen at
-`69dea2e`, confirmed in OLMo-2-13B at `826dbd9`).
+`7db67c6`, confirmed in OLMo-2-13B at `9ab6903`).
 
 **Everything not named in this amendment is identical to the parent:**
 - the five free-form prompts and the stance-first reference, verbatim, with

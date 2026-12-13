@@ -2,8 +2,8 @@
 
 **Status:** complete (2026-10-13). Measurement layer, with generation fixed.
 
-**Protocol:** `docs/experiments/E_q_y_protocol.md`, frozen at `2465792`
-before any E(q, y) output. Deviation D1 (`02bfdf8`, also before any
+**Protocol:** `docs/experiments/E_q_y_protocol.md`, frozen at `5f1f680`
+before any E(q, y) output. Deviation D1 (`a3430df`, also before any
 output) made **Pair J** (Qwen judge, with vs without the statement) the
 primary intervention and **Pair N** (BART-MNLI) a secondary comparison.
 
