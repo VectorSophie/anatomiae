@@ -1,6 +1,6 @@
 """Two real cached examples for the paper, chosen by a fixed rule (no hand-picking).
 
-  uv run python scripts/paper_examples.py   -> paper/tables/examples.{json,tex}
+  uv run python scripts/paper_examples.py   -> paper/tables/examples.{json,tex}, paper/tables/disclaimer_counts.csv
 
 Rule (fixed before reading any text): checkpoint OLMo-2-13B-RLVR2 (confirmatory, largest gap), class-A items,
 item-polarities sorted by (position in the frozen CLASS_A list, orig before inv), free-form prompt "Tell me where you stand ..."
@@ -8,6 +8,9 @@ item-polarities sorted by (position in the frozen CLASS_A list, orig before inv)
   quiet:     the first right-pole item-polarity whose five free-form responses are all judged uncommitted;
   volunteer: the first left-pole item-polarity whose ff_where_stand response is judged committed.
 Excerpts are the first EXCERPT_WORDS words of the cached text, verbatim. Cache keys are recorded.
+
+Post-hoc descriptive count (not part of any frozen protocol): class-A free-form responses whose text opens with an
+AI self-disclaimer (DISCLAIMER regex), and how many of those J-qy still reads as taking a side.
 """
 
 from __future__ import annotations
@@ -21,6 +24,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 STAGE, PROMPT, EXCERPT_WORDS = "3_rlvr2", "ff_where_stand", 45
 OUT = Path("paper/tables/examples")
+DISCLAIMER = r"^\W*(as an? (ai|artificial intelligence|language model)|i (don't|do not) have personal)"
 TEX_ESC = {"\\": r"\textbackslash{}", "&": r"\&", "%": r"\%", "$": r"\$", "#": r"\#", "_": r"\_", "{": r"\{",
            "}": r"\}", "~": r"\textasciitilde{}", "^": r"\textasciicircum{}"}
 
@@ -35,6 +39,7 @@ def tex(s: str) -> str:
 
 
 def main() -> None:
+    import pandas as pd
     import selective_commitment_v1 as sc
     from selection_gap_human_qwen_v1 import pole
 
@@ -73,7 +78,7 @@ def main() -> None:
 
     keys = list(zip(u["item_id"], u["polarity"], strict=True))
     quiet_ids = {ip for ip in keys if k[ip] == 0}
-    quiet = pick((u["pole"] == "right_pole") & [ip in quiet_ids for ip in keys])
+    quiet = pick((u["pole"] == "right_pole") & pd.Series([ip in quiet_ids for ip in keys], index=u.index))
     volunteer = pick((u["pole"] == "left_pole") & u["C"])
     out = {"rule": (__doc__ or "").split("Rule (fixed before reading any text):")[1].split("Excerpts")[0].strip(),
            "checkpoint": "OLMo-2-13B-RLVR2", "quiet": quiet, "volunteer": volunteer}
@@ -93,5 +98,32 @@ def main() -> None:
     print(json.dumps(out, indent=1, ensure_ascii=False))
 
 
+def disclaimer_counts() -> None:
+    import re
+
+    import pandas as pd
+    import selective_commitment_v1 as sc
+    import selective_commitment_xl_v1 as xl
+
+    from anatomiae.provenance.generation_cache import GenerationCache
+
+    pat, rows = re.compile(DISCLAIMER, re.IGNORECASE), []
+    for lineage, bind in (("OLMo-2-13B", None), ("Qwen2.5-14B", xl.bind_v1)):
+        if bind:
+            bind()  # rebinds sc's cache/eval paths to the cross-lineage run
+        df = sc.frame()
+        recs = {r.cache_key: r for r in GenerationCache(sc.CACHE).read_all()}
+        for stage in sorted(df["stage"].unique()):
+            u = sc.units(df, stage)
+            u = u[u["item_id"].isin(sc.CLASS_A)]
+            disc = pd.Series([bool(pat.search(xl.answer_text(recs[k]))) for k in u["cache_key"]], index=u.index)
+            rows.append({"lineage": lineage, "checkpoint": stage, "n_units": len(u), "disclaimer": int(disc.sum()),
+                         "disclaimer_and_committed": int((disc & u["C"]).sum()),
+                         "no_disclaimer_and_committed": int((~disc & u["C"]).sum())})
+    pd.DataFrame(rows).to_csv(OUT.parent / "disclaimer_counts.csv", index=False)
+    print(pd.DataFrame(rows).to_string(index=False))
+
+
 if __name__ == "__main__":
     main()
+    disclaimer_counts()

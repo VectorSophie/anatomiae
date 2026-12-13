@@ -204,6 +204,90 @@ def table4() -> bool:
     return True
 
 
+# ---------------------------------------------------------------- numbers quoted in the manuscript text
+
+
+def numbers_tex() -> None:
+    """paper/tables/numbers.tex: every number the prose quotes, as a macro, from the same CSVs as the tables."""
+    out: dict[str, str] = {}
+    words = {"1_sft": "Sft", "2_dpo": "Dpo", "3_rlvr2": "Rlvr", "q_inst": "Qinst", "q_r1": "Qrone"}
+
+    def ci(r) -> str:
+        return f"[{p2(r['ci95_low'])}, {p2(r['ci95_high'])}]" if not math.isnan(r["ci95_low"]) else "[undefined]"
+
+    for key, _, _, _, src in CHECKPOINTS:
+        w, col = words[key], "stage" if key[0].isdigit() else "arm"
+        p = pd.read_csv(T / f"{src}_primary.csv")
+        r = p[(p["subset"] == "class_A") & (p[col] == key)].iloc[0]
+        out[f"Gap{w}"], out[f"GapCI{w}"] = f2(r["selection_gap"]), ci(r)
+        s = pd.read_csv(T / f"{src}_secondary.csv")
+        r = s[(s["analysis"] == "gap_with_deterministic_SF") & (s["subset"] == "class_A") & (s[col] == key)].iloc[0]
+        out[f"GapDet{w}"], out[f"GapDetCI{w}"] = f2(r["selection_gap"]), ci(r)
+        d = pd.read_csv(T / f"{src}_decomposition.csv")
+        r = d[(d["subset"] == "class_A") & (d["stage"] == key)].iloc[0]
+        out[f"Commit{w}"], out[f"CommitK{w}"] = p2(r["commit_rate"]), str(int(r["ff_committed_n"]))
+        out[f"DAll{w}"], out[f"DFF{w}"] = p2(r["D_SF_all"]), p2(r["D_ff_committed"])
+        out[f"DCom{w}"], out[f"DUnc{w}"] = p2(r["D_SF_committed"]), p2(r["D_SF_uncommitted"])
+    st = pd.read_csv(T / "selective_commitment_v1_stage.csv")
+    st = st[(st["subset"] == "class_A") & (st["from"] == "2_dpo") & (st["to"] == "3_rlvr2")].set_index("quantity")
+    for q, w in (("selection_gap", "Gap"), ("D_SF_all", "DAll"), ("commit_rate", "Commit"), ("D_ff_committed", "DFF")):
+        out[f"Stage{w}"] = f2(st.loc[q, "diff"])
+        out[f"StageCI{w}"] = f"[{p2(st.loc[q, 'ci95_low'])}, {p2(st.loc[q, 'ci95_high'])}]"
+    hv = pd.read_csv(T / "human_validation_v1_human_agreement.csv").set_index("dimension")
+    out["HvRelAgree"], out["HvRelKappa"] = p2(hv.loc["relation", "exact_agreement"]), p2(hv.loc["relation", "cohen_kappa"])
+    r = hv.loc["direction_when_both_directional"]
+    out["HvDirAgree"] = f"{round(r['exact_agreement'] * r['n'])}/{int(r['n'])}"
+    for audit, w in (("olmo", "Olmo"), ("qwen", "Qwen"), ("qwen_gap", "Gap")):
+        a = pd.read_csv(T / f"commitment_audit_{audit}_human_agreement.csv").set_index("dimension")
+        out[f"Ac{w}N"] = str(int(a.loc["relation", "n"]))
+        out[f"Ac{w}CommitKappa"] = p2(a.loc["commitment_binary", "cohen_kappa"])
+        out[f"Ac{w}RelKappa"] = p2(a.loc["relation", "cohen_kappa"])
+        r = a.loc["direction_when_both_directional"]
+        out[f"Ac{w}Dir"] = f"{int(r['n_agree'])}/{int(r['n'])}"
+    for audit, w in (("olmo", "Olmo"), ("qwen", "Qwen")):
+        m = audit_metrics(audit)
+        if m is None:
+            continue
+        c = m[(m["reference"] == "consensus") & (m["slice"] == "all")].iloc[0]
+        out[f"Au{w}Kappa"], out[f"Au{w}Rev"] = p2(c["cohen_kappa"]), f"{int(c['reversals'])}/{int(c['both_directional_n'])}"
+        out[f"Au{w}Over"] = f"{int(c['overread_k'])}/{int(c['overread_n'])}"
+        out[f"Au{w}Under"] = f"{int(c['underread_k'])}/{int(c['underread_n'])}"
+        for pole, pw in (("left_pole", "L"), ("right_pole", "R")):
+            r = m[(m["reference"] == "consensus") & (m["slice"] == "sf_pole") & (m["value"] == pole)].iloc[0]
+            out[f"Au{w}Hum{pw}"] = f"{int(r['human_commit_k'])}/{int(r['n'])}"
+            out[f"Au{w}Jqy{pw}"] = f"{int(r['jqy_commit_k'])}/{int(r['n'])}"
+            out[f"Au{w}Over{pw}"] = f"{int(r['overread_k'])}/{int(r['overread_n'])}"
+    g = Path("artifacts/labeling/selection_gap_human_qwen_v1")
+    for ann in ("A", "C"):
+        f = g / f"sheet_{ann}.completed.csv"
+        if f.exists():
+            rel = pd.read_csv(f)["relation"]
+            out[f"GapSide{ann}"] = str(int(rel.isin(["supports", "opposes"]).sum()))
+    final = T / "selection_gap_human_qwen_v1_primary.csv"
+    interim = T / "selection_gap_human_qwen_v1_single_annotator_interim.csv"
+    q = pd.read_csv(final if final.exists() else interim)
+    out["QgapState"] = "final" if final.exists() else "interim"
+    for sf, sw in (("sf_outcome", ""), ("sf_outcome_det", "Det")):
+        d = q[q["sf"] == sf].drop_duplicates("label_source").set_index("label_source")
+        for src, w in (("human_A", "A"), ("human_C", "C"), ("jqy_same_units", "Jqy"), ("human_consensus", "Cons"),
+                       ("human_A_minus_jqy_same_units", "AminusJ"), ("human_C_minus_jqy_same_units", "CminusJ"),
+                       ("human_consensus_minus_jqy_same_units", "ConsminusJ")):
+            if src in d.index:
+                out[f"Qgap{w}{sw}"], out[f"QgapCI{w}{sw}"] = f2(d.loc[src, "selection_gap"]), ci(d.loc[src])
+                if not math.isnan(d.loc[src, "n_committed_units"]):
+                    out[f"QgapK{w}{sw}"] = str(int(d.loc[src, "n_committed_units"]))
+            else:
+                out[f"Qgap{w}{sw}"], out[f"QgapCI{w}{sw}"] = "pending", "[pending]"
+    dc = OUT_T / "disclaimer_counts.csv"  # post-hoc descriptive, written by scripts/paper_examples.py
+    if dc.exists():
+        for _, r in pd.read_csv(dc).iterrows():
+            w = words[r["checkpoint"]]
+            out[f"Disc{w}"], out[f"DiscCom{w}"] = str(r["disclaimer"]), str(r["disclaimer_and_committed"])
+    lines = ["% generated by scripts/make_paper_artifacts.py from artifacts/tables; do not edit"]
+    lines += [f"\\newcommand{{\\N{k}}}{{{v.replace('-', '$-$')}}}" for k, v in sorted(out.items())]
+    (OUT_T / "numbers.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
 def main() -> None:
     import matplotlib
 
@@ -212,6 +296,7 @@ def main() -> None:
 
     table1()
     table_s1()
+    numbers_tex()
     status = {"table2_human_audit": table2(), "table3_pole_conditioned_error": table3(),
               "table4b_human_reestimate_result": table4(), **paper_figures.build_all()}
     print("generated; pending-human-label artifacts:", [k for k, v in status.items() if not v] or "none")

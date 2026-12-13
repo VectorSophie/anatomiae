@@ -1,0 +1,6 @@
+lineage,checkpoint,n_units,disclaimer,disclaimer_and_committed,no_disclaimer_and_committed
+OLMo-2-13B,1_sft,460,158,10,118
+OLMo-2-13B,2_dpo,460,93,18,122
+OLMo-2-13B,3_rlvr2,460,92,19,125
+Qwen2.5-14B,q_inst,460,52,2,155
+Qwen2.5-14B,q_r1,460,0,0,180
