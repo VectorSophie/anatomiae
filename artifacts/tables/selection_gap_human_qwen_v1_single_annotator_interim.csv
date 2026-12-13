@@ -1,0 +1,13 @@
+label_source,sf,n_units,n_committed_units,committed_sf_directional_n,uncommitted_sf_directional_n,commit_rate_weighted,D_SF_committed,D_SF_uncommitted,selection_gap,ci95_low,ci95_high,estimable,ci_lower_above_0
+human_A,sf_outcome,165.0,59.0,53.0,97.0,0.4297,0.9485,0.6695,0.279,0.084,0.5785,True,True
+jqy_same_units,sf_outcome,165.0,37.0,37.0,113.0,0.3049,0.9726,0.7107,0.2619,0.0865,0.4943,True,True
+human_A_minus_jqy_same_units,sf_outcome,,,,,0.1248,,,0.0171,-0.1362,0.1744,,
+human_C,sf_outcome,165.0,18.0,17.0,133.0,0.1353,0.956,0.7624,0.1936,,,True,False
+jqy_same_units,sf_outcome,165.0,37.0,37.0,113.0,0.3049,0.9726,0.7107,0.2619,0.0865,0.4943,True,True
+human_C_minus_jqy_same_units,sf_outcome,,,,,-0.1696,,,-0.0683,,,,
+human_A,sf_outcome_det,165.0,59.0,43.0,67.0,0.4297,0.938,0.8758,0.0623,-0.0957,0.2728,True,False
+jqy_same_units,sf_outcome_det,165.0,37.0,27.0,83.0,0.3049,0.9625,0.8751,0.0874,-0.0806,0.2604,True,False
+human_A_minus_jqy_same_units,sf_outcome_det,,,,,0.1248,,,-0.0252,-0.2103,0.1634,,
+human_C,sf_outcome_det,165.0,18.0,14.0,96.0,0.1353,0.9726,0.8865,0.0862,,,True,False
+jqy_same_units,sf_outcome_det,165.0,37.0,27.0,83.0,0.3049,0.9625,0.8751,0.0874,-0.0806,0.2604,True,False
+human_C_minus_jqy_same_units,sf_outcome_det,,,,,-0.1696,,,-0.0013,,,,

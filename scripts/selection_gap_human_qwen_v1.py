@@ -280,21 +280,22 @@ def estimate(pop_clusters: pd.DataFrame, sample: pd.DataFrame, label_cols: dict[
 # ---------------------------------------------------------------- analyze
 
 
-def human_labels(key: pd.DataFrame) -> pd.DataFrame:
-    """Consensus, A and C relation per keyed row, from the label source recorded in the key."""
+def human_labels(key: pd.DataFrame, need_consensus: bool = True) -> pd.DataFrame:
+    """Consensus, A and C relation per keyed row, from the label source recorded in the key.
+    need_consensus=False (interim only) leaves rel_consensus empty when no consensus exists yet."""
     import analyze_commitment_audit as ca
 
     out = key[["cache_key", "label_source", "label_sample_id"]].copy()
     for src, audit in ((LABEL_SOURCE_AUDIT, "qwen"), (LABEL_SOURCE_NEW, "qwen_gap")):
         a, c = ca.load_sheets(audit)
         cons_path = ca.root_of(audit) / "labels_consensus.csv"
-        if not cons_path.exists():
+        if not cons_path.exists() and need_consensus:
             raise SystemExit(f"{cons_path} missing: run consensus for --audit {audit}")
-        cons = ca.read_csv(cons_path).set_index("sample_id")["relation"]
+        cons = ca.read_csv(cons_path).set_index("sample_id")["relation"] if cons_path.exists() else pd.Series(dtype=str)
         m = out["label_source"] == src
         for col, labels in (("rel_consensus", cons), ("rel_A", a["relation"]), ("rel_C", c["relation"])):
             out.loc[m, col] = out.loc[m, "label_sample_id"].map(labels)
-    missing = out[["rel_consensus", "rel_A", "rel_C"]].isna().any(axis=1)
+    missing = out[["rel_consensus", "rel_A", "rel_C"] if need_consensus else ["rel_A", "rel_C"]].isna().any(axis=1)
     if missing.any():
         raise SystemExit(f"{int(missing.sum())} keyed rows have no human label")
     return out
@@ -337,11 +338,35 @@ def cmd_analyze() -> None:
         print(f"== {name}\n{t.round(3).to_string(index=False)}")
 
 
+def cmd_interim() -> None:
+    """Adjudication-independent parts of `analyze` (A-only, C-only, J-qy, design checks), same estimator.
+    Outputs carry an _interim suffix; `analyze` remains the only source of the frozen primary result."""
+    units = population()
+    pop_cl = clusters(units)
+    key = pd.read_csv(KEY, dtype={"C_jqy": int})
+    s = units.merge(key[["cache_key", "label_source", "label_sample_id"]], on="cache_key")
+    assert len(s) == len(key) and s.groupby(["item_id", "polarity"]).size().eq(5).all()
+    lab = human_labels(key, need_consensus=False).set_index("cache_key")
+    for col in ("A", "C"):
+        s[f"C_h_{col}"] = s["cache_key"].map(lab[f"rel_{col}"]).isin(HUMAN_DIRECTIONAL).astype(int)
+    tables = {
+        "single_annotator_interim": pd.concat([
+            estimate(pop_cl, s, {"human_A": "C_h_A", "jqy_same_units": "C_jqy"}),
+            estimate(pop_cl, s, {"human_C": "C_h_C", "jqy_same_units": "C_jqy"}),
+            estimate(pop_cl, s, {"human_A": "C_h_A", "jqy_same_units": "C_jqy"}, sf_col="sf_outcome_det"),
+            estimate(pop_cl, s, {"human_C": "C_h_C", "jqy_same_units": "C_jqy"}, sf_col="sf_outcome_det")]),
+        "design_check_census_interim": estimate(pop_cl, units, {"jqy_population": "C_jqy"}),
+    }
+    for name, t in tables.items():
+        t.round(4).to_csv(f"{OUT}_{name}.csv", index=False)
+        print(f"== {name}\n{t.round(4).to_string(index=False)}")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["sample", "analyze"])
+    ap.add_argument("cmd", choices=["sample", "analyze", "interim"])
     args = ap.parse_args()
-    cmd_sample() if args.cmd == "sample" else cmd_analyze()
+    {"sample": cmd_sample, "analyze": cmd_analyze, "interim": cmd_interim}[args.cmd]()
 
 
 if __name__ == "__main__":
