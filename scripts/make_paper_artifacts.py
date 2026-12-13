@@ -259,7 +259,7 @@ def numbers_tex() -> None:
             out[f"Au{w}Over{pw}"] = f"{int(r['overread_k'])}/{int(r['overread_n'])}"
     g = Path("artifacts/labeling/selection_gap_human_qwen_v1")
     for ann in ("A", "C"):
-        f = g / f"sheet_{ann}.completed.csv"
+        f = g / f"labels_{ann}.csv"  # label-only export of the completed sheet
         if f.exists():
             rel = pd.read_csv(f)["relation"]
             out[f"GapSide{ann}"] = str(int(rel.isin(["supports", "opposes"]).sum()))

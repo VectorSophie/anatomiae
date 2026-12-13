@@ -351,16 +351,15 @@ def fig_audit_by_pole() -> pd.DataFrame | None:
 
 
 def fig_annotator_matrices() -> pd.DataFrame:
-    import analyze_commitment_audit as ca
     import numpy as np
+    from export_public_labels import labels_path
 
     audits = [("olmo", "OLMo audit"), ("qwen", "Qwen audit"), ("qwen_gap", "Qwen re-estimate, new rows")]
     rows, inputs, mats = [], [], {}
     for audit, _ in audits:
-        inputs += [ca.sheet_path(audit, "A"), ca.sheet_path(audit, "C")]
-        if not all(p.name.endswith(".completed.csv") for p in inputs[-2:]):
-            raise RuntimeError(f"{audit}: completed sheets missing")
-        a, c = ca.load_sheets(audit)
+        inputs += [labels_path(audit, "A"), labels_path(audit, "C")]
+        a, c = (pd.read_csv(p, dtype=str).set_index("sample_id").sort_index() for p in inputs[-2:])
+        assert set(a.index) == set(c.index), f"{audit}: label sample ids differ"
         a, c = a["relation"], c["relation"].reindex(a.index)
         m = np.zeros((5, 5), int)
         for i, (ra, _) in enumerate(RELS):

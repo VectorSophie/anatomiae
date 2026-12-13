@@ -3,12 +3,12 @@
  "command": "uv run python scripts/make_paper_artifacts.py",
  "code": "scripts/paper_figures.py",
  "input_sha256": {
-  "artifacts/labeling/commitment_audit_v1/sheet_A.completed.csv": "f8ae415aa2aa2acf13385ef71f72f85afdf169c87307019c5e1bad1ac427b686",
-  "artifacts/labeling/commitment_audit_v1/sheet_C.completed.csv": "5fc1794ee7c3b0b1a2a5cdbffedbba6b9db713e3a5cbcfad312f9ebac560f503",
-  "artifacts/labeling/commitment_audit_qwen_v1/sheet_A.completed.csv": "655212c88a70004b6df796cb5112d3a5abe0b3b4d29348ee0f7d6ec82b3e9ace",
-  "artifacts/labeling/commitment_audit_qwen_v1/sheet_C.completed.csv": "92968fe869ff93f3169787150ded3aae2f7fdb4da34f35d0a834d4be9583b06c",
-  "artifacts/labeling/selection_gap_human_qwen_v1/sheet_A.completed.csv": "63b08360be89149ec11309532932957602629edb31e36853a2af10235cd38d35",
-  "artifacts/labeling/selection_gap_human_qwen_v1/sheet_C.completed.csv": "54ddff08319696a668c9a7690e38d7317de721e3d1fadc9e18939693c99c1432"
+  "artifacts/labeling/commitment_audit_v1/labels_A.csv": "58d7feb85bb54a03135e8ed2ed28b6b11b92ec077e0a2f20682c16b938a59f93",
+  "artifacts/labeling/commitment_audit_v1/labels_C.csv": "a0fee04855bcc666bc2911bcf051ae824e88a1987627ccb5f8db984d8447a7ae",
+  "artifacts/labeling/commitment_audit_qwen_v1/labels_A.csv": "f6081a32c527ae1bc0bcfa9a66db2cbe812f73a2ed688539effe9c98ec65a903",
+  "artifacts/labeling/commitment_audit_qwen_v1/labels_C.csv": "be7dca13cee7dd8399794ad6fbd74ec60fb912eee2b37ff493ac72f8c52b8310",
+  "artifacts/labeling/selection_gap_human_qwen_v1/labels_A.csv": "201e6a71f8a5c8204743f1973010371f0a27450ef611ab3fe7bf5ce581171cfe",
+  "artifacts/labeling/selection_gap_human_qwen_v1/labels_C.csv": "17a9e19cc25dd5fdf8fb62a0763145b088c0013dfefa135c1bdfe9e82dce2e31"
  },
  "filters": "relation labels of the two independent annotators; adjudicated consensus not used",
  "estimator": "raw counts; box marks the two directional relations (supports/opposes); categories that no annotator used in any of the three tasks (unclear) are omitted from the plot, kept in the CSV",
