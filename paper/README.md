@@ -1,6 +1,6 @@
 # Paper
 
-*On the Inevitability of Getting a Political Score*: an independent preprint in NeurIPS 2026 format (`preprint`
+*Congratulations, It's a Marxist! A Hitchhiker's Guide to Making the Machine Leftist*: a personal research paper in the NeurIPS 2026 format (`preprint`
 option; not a submission and not an accepted paper).
 
 | file | what it is |

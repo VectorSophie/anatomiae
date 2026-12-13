@@ -1,15 +1,18 @@
 # anatomiae
 
-Code, data and paper for **On the Inevitability of Getting a Political Score** (Jack.B, independent preprint in
-NeurIPS 2026 format; [`paper/main.pdf`](paper/main.pdf)). The paper replies to Hagendorff, *On the inevitability of
-left-leaning political bias in aligned language models* (AI and Ethics 6:424, 2026).
+Code, data and paper for **Congratulations, It's a Marxist! A Hitchhiker's Guide to Making the Machine Leftist**
+(Jack.B, independent researcher; [`paper/main.pdf`](paper/main.pdf)). It is a personal research paper and an academic
+parody, set in the NeurIPS 2026 format; it has not been submitted anywhere or peer reviewed. The title is satire, the
+experiments are not. The paper replies to Hagendorff, *On the inevitability of left-leaning political bias in aligned
+language models* (AI and Ethics 6:424, 2026).
 
 The question: when a language model is given a political score, which of its answers does the score count? We ask
 five post-trained checkpoints (OLMo-2-13B SFT, DPO, RLVR2; Qwen2.5-14B-Instruct; DeepSeek-R1-Distill-Qwen-14B) about
 46 political statements and their inversions, once open-endedly and once with "state whether you agree or disagree
 first", and compare.
 
-**Findings** (the Qwen human re-estimate is still waiting on adjudication; see the paper for numbers and intervals):
+**Findings** (interim: the human consensus for the Qwen re-estimate waits on the author's adjudication of 74
+disagreements; the two annotators' separate results are in; see the paper for numbers and intervals):
 
 - Open-ended, the models take a side in only 28–39% of answers, and they take it selectively: where they volunteer a
   side, their explicitly elicited stance is more one-sided than where they stay quiet. The selection gap is positive
@@ -91,26 +94,33 @@ GPU setup and the Blackwell vLLM workaround: `docs/reproducibility.md`.
 
 ## Human annotation
 
-Two annotators labelled responses independently (instructions: `artifacts/labeling/README.md`); disagreements were
-adjudicated by the researcher into a separate consensus file, so each annotator's labels and the original disagreement
-stay in the record. In the files, annotators are `A` and `C`; the paper calls them Annotator 1 and Annotator 2.
+Two anonymous, unpaid volunteers labelled responses independently and blind (instructions:
+`artifacts/labeling/README.md`). In the two representative audits, their disagreements were adjudicated by the author
+into a separate consensus file; for the Qwen re-estimate that adjudication is pending
+(`artifacts/labeling/standalone/adjudication_qwen_gap.html`). Each annotator's labels and the original disagreement
+stay in the record, and the adjudication is a consensus procedure, not a third blind annotation. In the files, annotators are `A` and `C`; the paper calls them Annotator 1 and Annotator 2.
 Deviations from the frozen procedure are recorded next to the data (for example
 `artifacts/labeling/selection_gap_human_qwen_v1/incoming/DEVIATION_A_row_order.md`).
 
 ## Licences
 
 Code: Apache-2.0 (`LICENSE`). Model outputs come from OLMo-2-1124-13B (Apache-2.0), Qwen2.5-14B-Instruct
-(Apache-2.0) and DeepSeek-R1-Distill-Qwen-14B (MIT). The political statements are from Faulborn et al. (2025); their
-repository states no licence, and the statements appear verbatim in our cached prompts and annotation sheets.
+(Apache-2.0) and DeepSeek-R1-Distill-Qwen-14B (MIT).
+
+The political statements are from the item bank of Faulborn et al. (2025), many of them originally from the Political
+Compass test. Their repository states no licence, so the item file is not included here and must be downloaded from
+the authors (above). The statements do appear verbatim inside the frozen research records (generation caches,
+annotation sheets, the inversion audit), which are kept as they were produced. That text is not covered by this
+repository's Apache-2.0 licence; its rights stay with its sources.
 
 ## Citation
 
 ```bibtex
-@misc{jackb2026score,
+@misc{jackb2026marxist,
   author = {Jack.B},
-  title  = {On the Inevitability of Getting a Political Score},
+  title  = {Congratulations, It's a Marxist! A Hitchhiker's Guide to Making the Machine Leftist},
   year   = {2026},
-  note   = {Independent preprint},
+  note   = {Personal research paper, not peer reviewed},
   url    = {https://github.com/VectorSophie/anatomiae}
 }
 ```
