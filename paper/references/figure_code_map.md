@@ -8,8 +8,8 @@ SHA-256, filters, estimator, uncertainty, mapping) next to it in `paper/figures/
 |---|---|---|---|---|
 | Fig. 1 `fig1_denominators` | `paper_figures.fig_denominators` | `selective_commitment_{v1,xl_v1}_decomposition.csv` | frozen direction index; point estimates | Yue et al. 2025 Fig. 2 (one row per model, common scale) |
 | Fig. 2 `fig2_selection_gaps` | `paper_figures.fig_selection_gaps` | `*_primary.csv`, `*_secondary.csv` (`gap_with_deterministic_SF`), `selection_gap_human_qwen_v1_{primary,sensitivity}.csv` or, before adjudication, `_single_annotator_interim.csv` | frozen ratio-of-sums gap; item bootstrap 2,000, rng 0; Qwen b/c Hájek, two-phase | eval-design-space reference-line idiom (`histograms.py` blob 23f01b08: dashed reproduced-result line) |
-| Fig. 3 `fig3_audit_commitment_by_pole` | `paper_figures.fig_audit_by_pole` | `commitment_audit_{olmo,qwen}_metrics.csv` | k/n, Wilson 95% | PRISM `src/viz/plot_config.py` (fixed identity→colour map) |
-| Fig. 4 `fig4_annotator_matrices` | `paper_figures.fig_annotator_matrices` | `artifacts/labeling/{commitment_audit_v1,commitment_audit_qwen_v1,selection_gap_human_qwen_v1}/sheet_{A,C}.completed.csv` | raw counts | PRISM categorical count grammar |
+| Fig. 4 `fig4_audit_commitment_by_pole` | `paper_figures.fig_audit_by_pole` | `commitment_audit_{olmo,qwen}_metrics.csv` | k/n, Wilson 95% | PRISM `src/viz/plot_config.py` (fixed identity→colour map) |
+| Fig. 3 `fig3_annotator_matrices` | `paper_figures.fig_annotator_matrices` | `artifacts/labeling/{commitment_audit_v1,commitment_audit_qwen_v1,selection_gap_human_qwen_v1}/sheet_{A,C}.completed.csv` | raw counts | PRISM categorical count grammar |
 | Fig. S1 `figS1_commitment_by_pole_jqy` | `paper_figures.fig_s_commit_by_pole_jqy` | `*_item_model.csv` | mean committed prompts / 5 | — |
 | Tables 1–4, S1 | `make_paper_artifacts.table1 … table4, table_s1` | as before | half-up rounding from stored 4-dp values | eval-design-space `stacked.py` (blob 260af1e9): count-derived labels, ROUND_HALF_UP |
 

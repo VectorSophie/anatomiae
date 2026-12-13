@@ -336,7 +336,7 @@ def fig_audit_by_pole() -> pd.DataFrame | None:
         h, lab = axes[0].get_legend_handles_labels()
         fig.legend(h, lab, loc="lower center", bbox_to_anchor=(0.5, 0.98), ncol=4, frameon=False, handletextpad=0.2,
                    columnspacing=1.2)
-        emit(fig, "fig3_audit_commitment_by_pole", d, list(paths.values()), {
+        emit(fig, "fig4_audit_commitment_by_pole", d, list(paths.values()), {
             "filters": "sf_pole slice; non-directional SF rows omitted from the plot (OLMo n=5, Qwen n=3; in the CSV tables)",
             "estimator": "raw within-audit counts k/n (representative audits; unweighted)",
             "uncertainty": "Wilson 95% (analyze_human_validation.wilson); labels above bars are k",
@@ -396,7 +396,7 @@ def fig_annotator_matrices() -> pd.DataFrame:
         axes[0].set_ylabel("annotator A")
         for ax in axes:
             ax.set_xlabel("annotator C", labelpad=1)
-        emit(fig, "fig4_annotator_matrices", d, inputs, {
+        emit(fig, "fig3_annotator_matrices", d, inputs, {
             "filters": "relation labels of the two independent annotators; adjudicated consensus not used",
             "estimator": "raw counts; box marks the two directional relations (supports/opposes); categories that no "
                          "annotator used in any of the three tasks (unclear) are omitted from the plot, kept in the CSV",
@@ -447,4 +447,4 @@ def build_all() -> dict[str, bool]:
     fig_selection_gaps()
     fig_s_commit_by_pole_jqy()
     fig_annotator_matrices()
-    return {"fig3_audit_commitment_by_pole": fig_audit_by_pole() is not None}
+    return {"fig4_audit_commitment_by_pole": fig_audit_by_pole() is not None}

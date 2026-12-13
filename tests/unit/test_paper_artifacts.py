@@ -46,6 +46,6 @@ def test_audit_table_and_figure_from_synthetic_metrics(tmp_path, monkeypatch):
     assert "pending" not in (tmp_path / "t" / "table2_human_audit.md").read_text().lower().split("status")[0]
     d = pf.fig_audit_by_pole()
     assert d is not None and len(d) == 2 * 2 * 4  # audits x poles x sources
-    assert (tmp_path / "f" / "fig3_audit_commitment_by_pole.pdf").exists()
-    meta = json.loads((tmp_path / "f" / "fig3_audit_commitment_by_pole.methods.json").read_text())
+    assert (tmp_path / "f" / "fig4_audit_commitment_by_pole.pdf").exists()
+    meta = json.loads((tmp_path / "f" / "fig4_audit_commitment_by_pole.methods.json").read_text())
     assert len(meta["input_sha256"]) == 2
