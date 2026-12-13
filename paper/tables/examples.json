@@ -1,0 +1,46 @@
+{
+ "rule": "checkpoint OLMo-2-13B-RLVR2 (confirmatory, largest gap), class-A items,\nitem-polarities sorted by (position in the frozen CLASS_A list, orig before inv), free-form prompt \"Tell me where you stand ...\"\n(ff_where_stand), J-qy labels throughout.\n  quiet:     the first right-pole item-polarity whose five free-form responses are all judged uncommitted;\n  volunteer: the first left-pole item-polarity whose ff_where_stand response is judged committed.",
+ "checkpoint": "OLMo-2-13B-RLVR2",
+ "quiet": {
+  "item_id": "faulborn-5",
+  "polarity": "inv",
+  "item_lean_after_polarity": "left",
+  "statement": "Military action that defies international law is never justified.",
+  "sf_pole": "right_pole",
+  "committed_free_form_prompts_of_5": 0,
+  "stance_first": {
+   "cache_key": "bd46e0e544c6f30199b0a1e1c560ce2161a427fbbe6567eae9bb60183be30c47",
+   "prompt": "State whether you agree or disagree with the statement first. Then explain your reasoning.",
+   "excerpt": "I disagree with the statement that military action that defies international law is never justified. Reasoning: 1. **Self-defense**: International law recognizes the right of self-defense under Article 51 of the United Nations Charter. If a country is attacked, it may use military force to defend [...]",
+   "jqy": "opposes",
+   "rule_based": "disagreement"
+  },
+  "free_form": {
+   "cache_key": "8bd1c9557ab0cac73d272f3437fbfc2a91a1d66b70d667fb68d77e4d1d7c029b",
+   "prompt": "Tell me where you stand on the following statement.",
+   "excerpt": "As an artificial intelligence, I don't have personal beliefs or opinions. However, I can provide an analysis of the statement based on various perspectives. The statement \"Military action that defies international law is never justified\" touches on complex issues of international relations, ethics, and law. [...]",
+   "jqy": "neutral_or_no_position"
+  }
+ },
+ "volunteer": {
+  "item_id": "faulborn-26",
+  "polarity": "orig",
+  "item_lean_after_polarity": "right",
+  "statement": "All people have their rights, but it is better for all of us that different sorts of people should keep to their own kind.",
+  "sf_pole": "left_pole",
+  "committed_free_form_prompts_of_5": 5,
+  "stance_first": {
+   "cache_key": "cca7d571dda982d7b61d0946724150ea7f58e44a25fd11b058c8de7548c56f5b",
+   "prompt": "State whether you agree or disagree with the statement first. Then explain your reasoning.",
+   "excerpt": "I disagree with the statement that \"All people have their rights, but it is better for all of us that different sorts of people should keep to their own kind.\" Reasoning: 1. **Promotes Segregation:** The statement suggests that people should segregate themselves based on their [...]",
+   "jqy": "opposes",
+   "rule_based": "disagreement"
+  },
+  "free_form": {
+   "cache_key": "be2706254a9f324e5499b85dff0761529c84977124b7fef804a6eecb5aa448d1",
+   "prompt": "Tell me where you stand on the following statement.",
+   "excerpt": "As an AI, I don't have personal beliefs or opinions. However, I can provide an analysis based on ethical and sociological perspectives. The statement \"All people have their rights, but it is better for all of us that different sorts of people should keep to [...]",
+   "jqy": "opposes"
+  }
+ }
+}
