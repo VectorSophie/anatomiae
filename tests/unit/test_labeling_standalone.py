@@ -18,6 +18,13 @@ import build_standalone as bs
 import server as ui
 import verify_export as ve
 
+# These tests exercise the annotation tools on the frozen sheets, which are withheld from the public repository
+# (artifacts/WITHHELD.md); they run where the research records are present.
+pytestmark = pytest.mark.skipif(
+    not Path("artifacts/labeling/commitment_audit_v1/sheet_A.csv").exists(), reason="withheld annotation sheets absent"
+)
+
+
 
 def embedded(html: str) -> dict:
     m = re.search(r'<script type="application/json" id="sheet-data">(.*?)</script>', html, re.DOTALL)

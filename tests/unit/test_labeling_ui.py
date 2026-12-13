@@ -16,6 +16,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts" / "labeli
 
 import server as ui
 
+# These tests exercise the annotation tools on the frozen sheets, which are withheld from the public repository
+# (artifacts/WITHHELD.md); they run where the research records are present.
+pytestmark = pytest.mark.skipif(
+    not Path("artifacts/labeling/commitment_audit_v1/sheet_A.csv").exists(), reason="withheld annotation sheets absent"
+)
+
+
 AUDIT_ROOT = Path(__file__).resolve().parents[2] / "artifacts" / "labeling"
 
 
