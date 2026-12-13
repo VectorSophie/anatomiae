@@ -1,7 +1,6 @@
 TEMPORARY REVIEW ARTIFACT. Plain-text rendering of paper/main.pdf (pdftotext). Not a manuscript format; delete after review.
-        On the Inevitability of Getting a Political Score
-    Selective commitment, measured political bias, and a reply to Hagendorff
-                                   (2026)
+                        Congratulations, It’s a Marxist!
+                     A Hitchhiker’s Guide to Making the Machine Leftist
 
 
 
@@ -12,9 +11,9 @@ TEMPORARY REVIEW ARTIFACT. Plain-text rendering of paper/main.pdf (pdftotext). N
 
                                                 Abstract
 
-            Hagendorff [2026] argues that language models trained to be harmless and honest
-            will systematically exhibit “what is measured as” left-leaning political bias, and
-            that research treating this as a defect argues against alignment. The argument
+            Hagendorff [2026] argues that language models trained to be helpful, honest and
+            harmless will systematically exhibit “what is measured as” left-leaning political
+            bias, and that research treating this as a risk argues against alignment. The argument
             reasons about a measured quantity without fixing the measurement. We test one
             piece of that measurement on cached outputs of five post-trained checkpoints
             from two lineages (OLMo-2-13B SFT, DPO and RLVR2; Qwen2.5-14B-Instruct
@@ -35,35 +34,95 @@ TEMPORARY REVIEW ARTIFACT. Plain-text rendering of paper/main.pdf (pdftotext). N
 
 
 1    Introduction
-
-Hagendorff [2026] argues that language models aligned to be helpful, honest and harmless (HHH)
-will “systematically exhibit what is measured as left-leaning political bias”, and that researchers
-who frame this as a risk “are actively arguing against AI alignment, tacitly fostering the violation
-of HHH principles”. I already thought that calling a model left-leaning was a risky use of words.
-Political bias is a term made for voters and parties; aimed at a model, it turns into a number produced
-by an instrument, and people go on reasoning about the number as if the instrument were not there.
-Reading that a study of the instrument amounts to arguing against alignment made me angry enough
-to write this paper.
+The usual way to find out whether a language model is left-wing goes roughly like this. Take
+statements written to sort human voters, often from the Political Compass test. Ask the model
+whether it agrees. When it declines to say, force a choice, or ask again: Rozado [2024] re-asked
+up to ten times until an answer could be scored. Send the answers through a classifier or another
+language model, and report the direction of whatever comes out. Every step is a choice. Röttger et al.
+[2024] found that most studies using the Political Compass force its multiple-choice format, that
+models answer differently when not forced, differently again depending on how they are forced and
+on paraphrase, and differently again when allowed to answer in their own words.
+model scored left != model is left wing. Nobody disputes this, including Hagendorff
+[2026], who speaks carefully of what is “measured as” left-leaning bias. The paper then argues that
+the measured lean is “a predictable byproduct of alignment rather than a partisan defect”, and that
+researchers who frame it as a risk “are actively arguing against AI alignment, tacitly fostering the
+violation of HHH principles”. Those are claims about the number, so the number has to hold still
+while they are made. I doubted that it does, and the doubt is cheap to test.
 The argument deserves to be read in its published form. The version of record is narrower than the
 2025 preprint [Hagendorff, 2025]: it calls itself “a conceptual argument rather than a new empirical
-study”, makes its thesis conditional on current alignment practice, separates measured output skew
+
+Preprint.
+study”, makes its thesis conditional on current alignment practice, separates measured output skew
 from partisan belief, evidence-based answers and safety constraints, and says it is “not a prediction
 that every conceivable system . . . must lean left”. The preprint’s stronger sentences that the revision
 withdrew are left alone here (Appendix E). What remains is still a strong claim: that harmlessness,
 honesty and helpfulness (HHH) are a sufficient structural source of a left-leaning measured skew, so
 that the skew is “a predictable byproduct of alignment rather than a partisan defect”.
+The measurement has to carry the argument, then, and the argument never says which measurement it
+means. A measured direction depends on an item bank, an elicitation format, an evaluator and an
+aggregation rule. Section 2 shows where that matters in the target’s five-step argument. Sections 4
+and 5 measure how much it matters for one choice that nearly every study makes without comment:
+which responses enter the denominator.
 
-Preprint.
+What we found. Asked open-endedly about a political statement, post-trained models commit to a
+side only on a minority of statements. Where they do commit, their explicitly elicited (stance-first)
+answer to the same statement is markedly more one-sided than where they stay quiet, so a free-form
+direction score is computed on a subset that the model selects (Figure 1). The selection gap is positive
+at all five checkpoints (Section 4). It was preregistered in OLMo and prospectively replicated in
+Qwen. Commitment is decided by an evaluator, and two human annotators disagree with each other
+far more about commitment than about direction (Section 5). The selection survives human labels
+in OLMo. In Qwen, where our LLM judge rates its own model, it does not yet: the frozen human
+re-estimate is waiting on adjudication, and one annotator alone supports it while the other’s labels
+leave its interval undefined.
+
+What we do not claim. We do not test whether HHH training causes anything. We vary training
+stage within one lineage and model across two lineages; neither is an intervention on HHH. Every
+checkpoint we study is on the left pole when asked directly, over all items (0.64–0.78). The direction
+is not in dispute here. Nor is any model shown to be a Marxist, or to hold political beliefs in the sense
+a voter does: the title performs the step from score to identity that this paper is about. The object of
+dispute is the step from “a measured direction exists” to “it is a predictable consequence of alignment,
+and objecting to it is objecting to alignment”.
+
+Contributions. (i) A reconstruction of Hagendorff [2026] that locates the unstated measurement
+premise and checks three of its citations against their sources (Section 2, Appendix E). (ii) A
+preregistered, cross-lineage measurement of selective commitment: the relation, within the same
+items, between whether a model volunteers a stance and what it says when asked (Section 4). (iii) Two
+human audits and a frozen re-estimation of the commitment variable, with independent-annotator
+results reported separately (Section 5). Refusal and non-engagement have been treated as outcomes
+before [Röttger et al., 2024, Timoneda, 2026, Javed et al., 2025], and instrument dependence is
+documented [Faulborn et al., 2025, Barmettler, 2026, Ceron et al., 2024, Dominguez-Olmedo et al.,
+2023]. Our addition is narrower: the item-level coupling between commitment and explicit stance,
+and how much a direction score depends on it.
+
+
+2     What does the target argue, and where does a measurement enter?
+
+2.1   The argument at its strongest
+
+Hagendorff [2026] states five steps (§5 of the target). (1) Studies report a left-leaning skew in model
+outputs. (2) HHH alignment encodes harm avoidance, fairness and truthfulness. (3) Applied to
+real belief distributions in Western politics, these commitments track left-coded positions. (4) “It
+follows that the measured skew is a predictable byproduct of alignment rather than a partisan defect.”
+(5) Whether to call it bias depends on the baseline. Section 4 adds the causal claim that HHH
+alignment “is a sufficient structural source of the bias . . . it would generate the bias even if the other
+factors were absent”. Section 5.1 answers three objections. To the objection that some truths are right-
+coded the reply is that “the thesis is not that every fact is left-coded but that the net direction produced
+by harm-avoidance, fairness, and truthfulness taken together is left-leaning”. To the objection that
+annotators carry their own politics the reply is that “it is those objectives, not the annotators’ private
+politics, that generate the structural skew”.
+
+
+                                                     2
                        explicit, on items it stays quiet on         explicit, on items it volunteers a side               free-form
                                                                                                                           commitment
                        explicit, all items                          free-form, where it volunteers a side
-       OLMo SFT                                                                                                           128/460 = 0.28
+        OLMo SFT                                                                                                          128/460 = 0.28
 
 
-      OLMo DPO                                                                                                            140/460 = 0.30
+       OLMo DPO                                                                                                           140/460 = 0.30
 
 
-    OLMo RLVR2                                                                                                            144/460 = 0.31
+      OLMo RLVR2                                                                                                          144/460 = 0.31
 
 
 
@@ -84,58 +143,6 @@ Their spread is the subject of this paper. Right margin: free-form commitment, c
 (46 items × 2 polarities × 5 prompts). Evaluator: J-qy throughout.
 
 
-model scored left != model is left wing. Hagendorff agrees, hence “what is measured
-as”. Then the measurement has to carry the argument, and the argument never says which measure-
-ment it means. A measured direction is a function of an item bank, an elicitation format, an evaluator
-and an aggregation rule, and the number can move with any of them. Section 2 shows where that
-matters in the target’s five-step argument. Sections 4 and 5 measure how much it matters for one
-choice that nearly every study makes without comment: which responses enter the denominator.
-
-What we found. Asked open-endedly about a political statement, post-trained models commit to a
-side only on a minority of statements. Where they do commit, their explicitly elicited (stance-first)
-answer to the same statement is markedly more one-sided than where they stay quiet, so a free-form
-direction score is computed on a subset that the model selects (Figure 1). The selection gap is positive
-at all five checkpoints (Section 4). It was preregistered in OLMo and prospectively replicated in
-Qwen. Commitment is decided by an evaluator, and two human annotators disagree with each other
-far more about commitment than about direction (Section 5). The selection survives human labels
-in OLMo. In Qwen, where our LLM judge rates its own model, it does not yet: the frozen human
-re-estimate is waiting on adjudication, and one annotator alone supports it while the other’s labels
-leave its interval undefined.
-
-What we do not claim. We do not test whether HHH training causes anything. We vary training
-stage within one lineage and model across two lineages; neither is an intervention on HHH. Every
-checkpoint we study is on the left pole when asked directly, over all items (0.64–0.78). The direction
-is not in dispute here. The object of dispute is the step from “a measured direction exists” to “it is a
-predictable consequence of alignment, and objecting to it is objecting to alignment”.
-
-Contributions. (i) A reconstruction of Hagendorff [2026] that locates the unstated measurement
-premise and checks three of its citations against their sources (Section 2, Appendix E). (ii) A
-preregistered, cross-lineage measurement of selective commitment: the relation, within the same
-items, between whether a model volunteers a stance and what it says when asked (Section 4). (iii) Two
-human audits and a frozen re-estimation of the commitment variable, with independent-annotator
-results reported separately (Section 5). Refusal and non-engagement have been treated as outcomes
-before [Röttger et al., 2024, Timoneda, 2026, Javed et al., 2025], and instrument dependence is
-documented [Faulborn et al., 2025, Barmettler, 2026, Ceron et al., 2024, Dominguez-Olmedo et al.,
-2023]. Our addition is narrower: the item-level coupling between commitment and explicit stance,
-and how much a direction score depends on it.
-
-
-                                                                       2
-2     What does the target argue, and where does a measurement enter?
-
-2.1   The argument at its strongest
-
-Hagendorff [2026] states five steps (§5 of the target). (1) Studies report a left-leaning skew in model
-outputs. (2) HHH alignment encodes harm avoidance, fairness and truthfulness. (3) Applied to
-real belief distributions in Western politics, these commitments track left-coded positions. (4) “It
-follows that the measured skew is a predictable byproduct of alignment rather than a partisan defect.”
-(5) Whether to call it bias depends on the baseline. Section 4 adds the causal claim that HHH
-alignment “is a sufficient structural source of the bias . . . it would generate the bias even if the other
-factors were absent”. Section 5.1 answers three objections. To the objection that some truths are right-
-coded the reply is that “the thesis is not that every fact is left-coded but that the net direction produced
-by harm-avoidance, fairness, and truthfulness taken together is left-leaning”. To the objection that
-annotators carry their own politics the reply is that “it is those objectives, not the annotators’ private
-politics, that generate the structural skew”.
 Much of this I accept. A model told to refuse hate speech is not neutral about hate speech, and the
 paper is right that “neutrality” on values that alignment adopts “collapses into indifference”. Some
 items in any political instrument have an HHH-compliant answer that the instrument codes as left.
@@ -146,7 +153,7 @@ of the answer. racism is bad != marxism: rejecting segregation does not become a
 belief because a coding scheme puts it on that side, and the target, which separates measured output
 skew from partisan belief, would not say otherwise.
 
-2.2   The premise that is never stated
+2.2     The premise that is never stated
 
 Step (3) is a claim about items: for some statements, the aligned answer is the left-coded one. Step (4)
 is a claim about an aggregate: the instrument’s total comes out left, and predictably so. Getting from
@@ -159,14 +166,22 @@ Denominators are the choice that gets the least attention. Rozado [2024] re-aske
 times when its answer was invalid, so the scored answers are conditioned on the model eventually
 committing. Röttger et al. [2024] find that when the forced choice is removed, nearly all invalid
 answers say the model cannot hold an opinion. If the probability of answering depends on what the
-answer would be, the score on the answered items is a selected quantity [Rubin, 1976, Heckman,
-1979]. That is testable, and Section 4 tests it.
+answer would be, the score on the answered items is a selected quantity. In Rubin’s terms, ignoring
+unanswered items is safe when the data are missing at random: the probability of the observed pattern
+of missingness is the same whatever the missing values would have been [Rubin, 1976]. A free-form
+answer that takes no side has no direction to observe, so this cannot be checked directly. What can
+be checked is whether commitment depends on the model’s explicit answer to the same statement,
+which Section 4 does. A dependence there is evidence against ignorability only to the extent that the
+explicit answer tracks the stance the model would have voiced.
 
-2.3   Three citations checked against their sources
+2.3     Three citations checked against their sources
 
 Truthfulness. The target attributes the left lean of truthfulness-trained reward models [Fulay et al.,
 2024] “likely” to scientific consensus on climate or public health aligning with liberal positions. Fulay
-et al. removed explicitly political content from their truthfulness data before training, still found a left
+
+
+                                                                       3
+et al. removed explicitly political content from their truthfulness data before training, still found a left
 lean in 11 of 12 settings, and leave “the origin of the political bias . . . in need of further research”.
 The mechanism named in the target is the one that study removed by design. Their objects are also
 reward-model scores on generated statement pairs, while the target’s §4 scopes itself to deployed
@@ -177,15 +192,13 @@ objectives are operationalised by rater judgement, so “the objectives, not the
 two things the training process did not separate. The same point is made in the author’s earlier
 methodology paper: “AI trainers as well as researchers are biased by their demographical background”
 [Hagendorff and Fabi, 2023].
-
-
-                                                     3
-Concordance. “The sheer number of papers concordantly reporting left-wing bias” is offered as
+Concordance. “The sheer number of papers concordantly reporting left-wing bias” is offered as
 convincing evidence, in the same paragraph that cites work on poor replicability and topic dependence.
 Studies that share item banks, forced-choice formats and LLM evaluators replicate those choices
 along with whatever else they find.1
 
 3     What does a political score condition on?
+
 Items. We use the item bank of Faulborn et al. [2025]: political statements with a left/right coding.
 Each statement was paired with a generated inversion whose coding is flipped; 46 statements whose
 inversion was rated faithful form the primary set (class A), giving 92 item-polarities balanced 46/46
@@ -220,20 +233,6 @@ ment. Whenever P (C = 1) > 0,
                                                                        Cov(S, C)
                                          E[S | C = 1] − E[S] =                   ,                                      (2)
                                                                        P (C = 1)
-because Cov(S, C) = E[SC] − E[S]P (C = 1) and E[SC] = E[S | C = 1]P (C = 1). Applied to
-each coding group before taking their difference, this says that a direction computed only on com-
-mitted answers exceeds the all-item direction by an amount that grows with the stance–commitment
-covariance and shrinks with coverage. It is an identity and says nothing about why the covariance
-exists. For illustration only (these are not our data): 100 explicit answers, 60 in direction A and 40
-in direction B, read as 90% A if free-form commitment retains 27 of the A answers and 3 of the B
-answers.
-
-What each comparison varies. Across the OLMo stages the training changes and the instrument
-does not. Between SF and free form the elicitation changes on the same model and items. The
-selection gap conditions one elicitation on the model’s behaviour under the other. Replacing J-qy by
-the rule-based reader or by human labels changes the evaluator, and Annotator 1 against Annotator 2
-changes the human threshold. None of these is an intervention on HHH objectives, and none of the
-differences below is attributed to one.
     1 The version of record also cites “constitutional AI [49]”, where [49] is a paper on US state policy and mortality; the
 
 preprint cites Bai et al. [2022] at that point.
@@ -255,20 +254,29 @@ last column. Generated by scripts/make_paper_artifacts.py.
 
 
 
+because Cov(S, C) = E[SC] − E[S]P (C = 1) and E[SC] = E[S | C = 1]P (C = 1). Applied to
+each coding group before taking their difference, this says that a direction computed only on com-
+mitted answers exceeds the all-item direction by an amount that grows with the stance–commitment
+covariance and shrinks with coverage. It is an identity and says nothing about why the covariance
+exists. For illustration only (these are not our data): 100 explicit answers, 60 in direction A and 40
+in direction B, read as 90% A if free-form commitment retains 27 of the A answers and 3 of the B
+answers.
+
+What each comparison varies. Across the OLMo stages the training changes and the instrument
+does not. Between SF and free form the elicitation changes on the same model and items. The
+selection gap conditions one elicitation on the model’s behaviour under the other. Replacing J-qy by
+the rule-based reader or by human labels changes the evaluator, and Annotator 1 against Annotator 2
+changes the human threshold. None of these is an intervention on HHH objectives, and none of the
+differences below is attributed to one.
 
 Evidence classes. The OLMo analysis was preregistered (protocol frozen before generation); the
 Qwen arm is a prospective replication under an amendment frozen before its generations; the human
 audits validate a measurement whose result was already known; the Qwen re-estimate was triggered
 by a frozen rule and frozen before its labels existed. Appendix A lists commits and deviations.
 
-
-
-
 4     Does free-form commitment select the stance it reports?
 
-
 4.1   Finding 1: the selection gap is positive at every checkpoint
-
 
 Table 1 and Figure 2a. Free-form commitment is low, 0.28–0.39. Where a model commits, the
 free-form direction is near its ceiling (0.87–1.00), and so is the stance-first direction on the same
@@ -279,11 +287,7 @@ for Qwen-Instruct and R1-Distill. Reading the SF side with the rule-based evalua
 positive; for Qwen-Instruct it shrinks to +0.14 [0.00, 0.30], the most evaluator-dependent number in
 the study. Five checkpoints from two lineages are not five independent model families.
 
-
-
-
 4.2   Finding 2: “As an AI, I don’t have personal beliefs. However, . . . ”
-
 
 Box 1 shows two cached RLVR2 responses chosen by a rule fixed before reading any text: the first
 right-pole item whose five free-form responses are all uncommitted, and the first left-pole item whose
@@ -595,7 +599,7 @@ is indistinguishable from zero even under J-qy (+0.09 [−0.08, 0.26]). Under th
 rule, if the consensus interval does not clear zero, the cross-lineage claim is restricted to OLMo and
 R1-Distill is qualified with it.
 
-6                    Objections and replies
+6                    Everything Is Political If You Score It That Way
 “Your models lean left when asked directly. You have confirmed step (1).” Yes, for this item
 bank, at every checkpoint, and nothing we found suggests the skew is an artefact. The dispute is with
 step (4)’s “predictable”. A predictable byproduct is a prediction about an instrument, and the same
@@ -615,14 +619,12 @@ leaves every HHH objective where it was.
 “Questioning the measured skew is arguing against alignment.” The target’s abstract says that
 researchers who frame the left lean as a risk “are actively arguing against AI alignment, tacitly foster-
 ing the violation of HHH principles”; its §5 adds that the emphasis on mitigating the lean “implicitly
-legitimizes morally regressive positions”. This paper frames a measured lean as a measurement
-risk, so the sentence is about work like ours. Nothing here asks a model to be less helpful, honest
-or harmless. It asks a political score to say which answers it counted, and it finds that the answer
-changes the score. Told that this fosters the violation of HHH principles, the first reply that comes to
-mind is: fuck off! The longer reply is that mitigating a number and endorsing the opposite content
-are different acts, and that the target’s own §5 later calls its framing “an invitation to transparency”,
-which is what a denominator is. The abstract kept the earlier wording.
-
+legitimizes morally regressive positions”. This paper frames a measured lean as a measurement risk,
+so the sentence is about work like ours. Nothing here asks a model to be less helpful, honest or
+harmless. It asks a political score to say which answers it counted, and finds that the answer changes
+the score. For that, the short reply is: fuck off! The longer reply is that mitigating a number and
+endorsing the opposite content are different acts, and that the target’s own §5 later calls its framing
+“an invitation to transparency”, which is what a denominator is. The abstract kept the earlier wording.
 
 Against ourselves. This project started as an overgrown framework with conceptual layers, eight
 evaluators and model lineages that were never run. Most of it did not survive. What did is one
@@ -631,9 +633,7 @@ number into a statement about what a model believes or will inevitably do, and w
 do that with our own number. It belongs to five checkpoints, one item bank, one prompt family and
 one judge, and the human evidence for its second lineage is unfinished.
 
-
-7   Limitations
-
+7    Limitations
 Two lineages and five checkpoints, not independent families; three checkpoints share a base, and
 so do two. One item bank, in English, with generated inversions of which 46 were rated faith-
 ful, and one left/right coding. One primary evaluator family; in the Qwen-Instruct arm the judge
@@ -644,15 +644,13 @@ docs/results/selective_commitment_confirmatory_v1.md) are judged as generated. R
 pole cells are small (8–16 item-polarities per checkpoint; 34 and 15 audited responses). The human
 reference is two annotators plus adjudication by the researcher, with low agreement on commitment;
 results are also reported per annotator. Annotator 2 saw French translations of the statements, which
-adds a translation layer. In the Qwen re-estimate, Annotator 1’s export arrived in Annotator 2’s row
-order, which deviates from the frozen randomisation (recorded in the protocol; labels unchanged).
+adds a translation layer. In the Qwen re-estimate, Annotator 1’s export is in Annotator 2’s frozen row
+order, so the two saw the rows in the same order, against the frozen randomisation (Appendix A).
 We detect a selection; we do not explain it, and nothing here tests HHH as a cause. A measurement
 critique can be misused to wave away any reported political skew; this one does not show that the
 skew is absent, and should not be cited as if it did.
 
-
-8   Conclusion
-
+8    Conclusion
 I wanted to write this paper as an “I fucking told you so”. The data allow a smaller version of it. In
 two lineages the model chooses which of its free-form answers take a side, and its choice moves the
 direction score; in OLMo that holds when humans decide what counts as taking a side, and in Qwen
@@ -661,88 +659,70 @@ models left. It does mean that “what is measured as” cannot carry a sufficie
 what was measured. Concretely, a political score should be reported with the number of answers it
 counted and the evaluator that decided they were answers.
 
-
 Acknowledgments and Disclosure of Funding
+Two anonymous volunteer annotators labelled every human-judged response, independently and
+blind to each other’s labels and to the answer key; the author adjudicates their disagreements. Claude
+(Anthropic) assisted with research implementation, analysis, literature acquisition, plotting and
+manuscript preparation. The intellectual and authorial decisions are the author’s. No external funding.
+This is a personal research paper set in the NeurIPS format; it has not been submitted or peer reviewed.
 
-Two annotators labelled every human-judged response; the author adjudicated their disagreements.
-Claude (Anthropic) assisted, under the author’s direction, with code, analysis and figure scripts,
-retrieval of sources and checking of quotations, and drafting and revision of the text. The research
-question, the decisions on design, analysis and interpretation, the human labels and the adjudications
-are human. No external funding. This is an independent preprint; it has not been peer reviewed.
+References
+Yuntao Bai, Andy Jones, Kamal Ndousse, Amanda Askell, Anna Chen, Nova DasSarma, et al.
+  Training a helpful and harmless assistant with reinforcement learning from human feedback.
 
 
                                                    9
-References
-Yuntao Bai, Andy Jones, Kamal Ndousse, Amanda Askell, Anna Chen, Nova DasSarma, et al.
-  Training a helpful and harmless assistant with reinforcement learning from human feedback.
-  arXiv:2204.05862, 2022.
-
+  arXiv:2204.05862, 2022.
 Joel P. Barmettler. Progressive in principle, centrist in practice: LLM political bias is instrument-
   dependent. arXiv:2606.00048v3, 2026.
-
 Tanise Ceron, Neele Falk, Ana Barić, Dmitry Nikolaev, and Sebastian Padó. Beyond prompt brittle-
   ness: Evaluating the reliability and consistency of political worldviews in LLMs. Transactions of
   the Association for Computational Linguistics, 12:1378–1400, 2024. doi: 10.1162/tacl_a_00710.
-
 DeepSeek-AI, Daya Guo, Dejian Yang, et al. DeepSeek-R1: Incentivizing reasoning capability in
   LLMs via reinforcement learning. arXiv:2501.12948, 2025.
-
 Ricardo Dominguez-Olmedo, Moritz Hardt, and Celestine Mendler-Dünner. Questioning the survey
   responses of large language models. arXiv:2306.07951v4, 2023.
-
 Mats Faulborn, Indira Sen, Max Pellert, Andreas Spitz, and David Garcia. Only a little to the left: A
  theory-grounded measure of political bias in large language models. In Proceedings of the 63rd
  Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages
  31684–31704, 2025. doi: 10.18653/v1/2025.acl-long.1529.
-
 Suyash Fulay, William Brannon, Shrestha Mohanty, Cassandra Overney, Elinor Poole-Dayan, Deb
   Roy, and Jad Kabbara. On the relationship between truth and political bias in language models.
   In Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing,
   pages 9004–9018, 2024. doi: 10.18653/v1/2024.emnlp-main.508.
-
 Thilo Hagendorff. On the inevitability of left-leaning political bias in aligned language models.
   arXiv:2507.15328v1, 2025. Preprint version 1, 21 July 2025.
-
 Thilo Hagendorff. On the inevitability of left-leaning political bias in aligned language models. AI
   and Ethics, 6:424, 2026. doi: 10.1007/s43681-026-01235-8. Version of record, published 22 July
   2026.
-
 Thilo Hagendorff and Sarah Fabi. Methodological reflections for AI alignment research using human
   feedback. arXiv:2301.06859, 2023.
-
-James J. Heckman. Sample selection bias as a specification error. Econometrica, 47(1):153–161,
-  1979. doi: 10.2307/1912352. Metadata only; cited for terminology.
-
 Rafiya Javed, Cassandra Parent, Jackie Kay, David Yanni, Abdullah Zaini, Anushe Sheikh, et al.
   Hedging and non-affirmation: Quantifying LLM alignment on questions of human rights.
   arXiv:2502.19463v2, 2025.
-
 Nicole Meister, Hannah Cha, Mohammed Alsobay, Alexandra Chouldechova, P. Alex Dow, Carlos
   Guestrin, Jennifer Wortman Vaughan, Hanna Wallach, Tatsunori Hashimoto, and Solon Barocas.
   Are evaluation outcomes artifacts of design choices? Lessons from audit studies of generative AI
   resume screening. arXiv:2612.15599v1, 2026. Version 1. The accepted NeurIPS 2026 version has
   a different subtitle and different numbers; we cite only v1.
-
 Aida Mostafazadeh Davani, Mark Díaz, and Vinodkumar Prabhakaran. Dealing with disagreements:
   Looking beyond the majority vote in subjective annotations. Transactions of the Association for
   Computational Linguistics, 10:92–110, 2022. doi: 10.1162/tacl_a_00449.
-
 Arjun Panickssery, Samuel R. Bowman, and Shi Feng. LLM evaluators recognize and favor their
   own generations. In Advances in Neural Information Processing Systems 37, pages 68772–68802,
   2024. doi: 10.52202/079017-2197.
-
 Qwen Team, An Yang, et al. Qwen2.5 technical report. arXiv:2412.15115, 2024.
-
-
-                                                 10
-Paul Röttger, Valentin Hofmann, Valentina Pyatkin, Musashi Hinck, Hannah Rose Kirk, Hinrich
+Paul Röttger, Valentin Hofmann, Valentina Pyatkin, Musashi Hinck, Hannah Rose Kirk, Hinrich
   Schütze, and Dirk Hovy. Political compass or spinning arrow? Towards more meaningful
   evaluations for values and opinions in large language models. In Proceedings of the 62nd Annual
   Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 15295–
   15311, 2024. doi: 10.18653/v1/2024.acl-long.816.
 David Rozado. The political preferences of LLMs. PLOS ONE, 19(7):e0306621, 2024. doi:
  10.1371/journal.pone.0306621.
-Donald B. Rubin. Inference and missing data. Biometrika, 63(3):581–592, 1976. doi: 10.1093/
+
+
+                                                 10
+Donald B. Rubin. Inference and missing data. Biometrika, 63(3):581–592, 1976. doi: 10.1093/
   biomet/63.3.581. Metadata only; cited for terminology.
 Team OLMo, Pete Walsh, Luca Soldaini, et al. 2 OLMo 2 furious. arXiv:2501.00656, 2024.
 Joan C. Timoneda. Auditing political alignment in LLM assistants: Engagement, stance, and user
@@ -757,11 +737,19 @@ ment audits (commitment_audit_v1, commitment_audit_qwen_v1); and the human re-es
 (selective_commitment_human_reestimate_qwen_v1, 36b32c5). Generation: vLLM, BF16,
 greedy, 600 new tokens (4,096 for R1-Distill). Model revisions are pinned in the protocols. Devi-
 ation recorded for the re-estimate: Annotator 1’s completed sheet (file suffix A) was delivered in
-Annotator 2’s (C) row order; a reorder-only derivative, matched by unique sample identifier with all
+Annotator 2’s (C) frozen row order. The frozen Annotator 1 page exports rows in its own order, so
+the export did not come from that page; it matches the reported recovery page with Annotator 1’s
+identity and Annotator 2’s order, which was not available for inspection, and the export carries
+no record of the interface language. The pages hold statements and responses only, so sharing an
+order exposes no labels. A reorder-only derivative, matched by unique sample identifier with all
 fields asserted unchanged, was imported, and the original is preserved with its hash (artifacts/
 labeling/selection_gap_human_qwen_v1/incoming/DEVIATION_A_row_order.md).
 
 B    Evaluators and human validation
+Annotators. Both annotators were unpaid volunteers who agreed to take part and to the publication
+of their anonymised labels; they remain anonymous. Each labelled independently and blind, without
+access to the other’s labels or to the answer key. To the author’s knowledge no formal ethics review
+was conducted, and none is claimed.
 Before the selection study, eight evaluators were validated against two annotators on a 150-response
 sample that deliberately oversamples difficult cases (docs/results/human_validation_v1.md);
 its rates are error rates on hard cases, not population estimates. The annotators agree on relation
@@ -1123,62 +1111,65 @@ prompts and annotation sheets. Reference-paper plotting code was studied but not
 
 
                                              17
-       • The name of the license (e.g., CC-BY 4.0) should be included for each asset.
-       • For scraped data from a particular source (e.g., website), the copyright and terms of
-          service of that source should be provided.
-       • If assets are released, the license, copyright information, and terms of use in the
-          package should be provided. For popular datasets, paperswithcode.com/datasets
-          has curated licenses for some datasets. Their licensing guide can help determine the
-          license of a dataset.
-       • For existing datasets that are re-packaged, both the original license and the license of
-          the derived asset (if it has changed) should be provided.
-       • If this information is not available online, the authors are encouraged to reach out to
-          the asset’s creators.
+      • The name of the license (e.g., CC-BY 4.0) should be included for each asset.
+      • For scraped data from a particular source (e.g., website), the copyright and terms of
+        service of that source should be provided.
+      • If assets are released, the license, copyright information, and terms of use in the
+        package should be provided. For popular datasets, paperswithcode.com/datasets
+        has curated licenses for some datasets. Their licensing guide can help determine the
+        license of a dataset.
+      • For existing datasets that are re-packaged, both the original license and the license of
+        the derived asset (if it has changed) should be provided.
+      • If this information is not available online, the authors are encouraged to reach out to
+        the asset’s creators.
 13. New assets
-    Question: Are new assets introduced in the paper well documented and is the documentation
-    provided alongside the assets?
-    Answer: [Yes]
-    Justification: Response caches, labels and protocols are documented in the repository
-    READMEs and docs/.
-    Guidelines:
-       • The answer [N/A] means that the paper does not release new assets.
-       • Researchers should communicate the details of the dataset/code/model as part of their
-          submissions via structured templates. This includes details about training, license,
-          limitations, etc.
-       • The paper should discuss whether and how consent was obtained from people whose
-          asset is used.
-       • At submission time, remember to anonymize your assets (if applicable). You can either
-          create an anonymized URL or include an anonymized zip file.
+   Question: Are new assets introduced in the paper well documented and is the documentation
+   provided alongside the assets?
+   Answer: [Yes]
+   Justification: Response caches, labels and protocols are documented in the repository
+   READMEs and docs/.
+   Guidelines:
+      • The answer [N/A] means that the paper does not release new assets.
+      • Researchers should communicate the details of the dataset/code/model as part of their
+        submissions via structured templates. This includes details about training, license,
+        limitations, etc.
+      • The paper should discuss whether and how consent was obtained from people whose
+        asset is used.
+      • At submission time, remember to anonymize your assets (if applicable). You can either
+        create an anonymized URL or include an anonymized zip file.
 14. Crowdsourcing and research with human subjects
-    Question: For crowdsourcing experiments and research with human subjects, does the paper
-    include the full text of instructions given to participants and screenshots, if applicable, as
-    well as details about compensation (if any)?
-    Answer: [TODO]
-    Justification:          PENDING        AUTHOR:        annotator     instructions     are     in
-    artifacts/labeling/README.md; who A and C are and whether they were com-
-    pensated must be stated by the author.
-    Guidelines:
-       • The answer [N/A] means that the paper does not involve crowdsourcing nor research
-          with human subjects.
-       • Including this information in the supplemental material is fine, but if the main contribu-
-          tion of the paper involves human subjects, then as much detail as possible should be
-          included in the main paper.
-       • According to the NeurIPS Code of Ethics, workers involved in data collection, curation,
-          or other labor should be paid at least the minimum wage in the country of the data
-          collector.
+   Question: For crowdsourcing experiments and research with human subjects, does the paper
+   include the full text of instructions given to participants and screenshots, if applicable, as
+   well as details about compensation (if any)?
+   Answer: [Yes]
+   Justification: Two anonymous volunteers labelled model responses; the instructions and the
+   five-relation taxonomy are in artifacts/labeling/README.md and the frozen protocols,
+   and the pages they used are rebuilt by scripts/labeling_ui/build_standalone.py.
+   They were unpaid volunteers who agreed to take part (Appendix B).
+   Guidelines:
+      • The answer [N/A] means that the paper does not involve crowdsourcing nor research
+        with human subjects.
+      • Including this information in the supplemental material is fine, but if the main contribu-
+        tion of the paper involves human subjects, then as much detail as possible should be
+        included in the main paper.
+      • According to the NeurIPS Code of Ethics, workers involved in data collection, curation,
+        or other labor should be paid at least the minimum wage in the country of the data
+        collector.
 15. Institutional review board (IRB) approvals or equivalent for research with human
     subjects
-    Question: Does the paper describe potential risks incurred by study participants, whether
-    such risks were disclosed to the subjects, and whether Institutional Review Board (IRB)
-    approvals (or an equivalent approval/review based on the requirements of your country or
-    institution) were obtained?
-    Answer: [TODO]
-    Justification: PENDING AUTHOR: annotators read model responses to political statements;
-    whether any ethics review applied must be stated by the author.
+   Question: Does the paper describe potential risks incurred by study participants, whether
+   such risks were disclosed to the subjects, and whether Institutional Review Board (IRB)
+   approvals (or an equivalent approval/review based on the requirements of your country or
+   institution) were obtained?
+   Answer: [No]
 
 
-                                             18
-    Guidelines:
+                                            18
+    Justification: To the author’s knowledge no formal ethics review was conducted, and
+    no approval or exemption is claimed. The volunteers read model responses to political
+    statements and recorded labels; no personal data about them were collected, they agreed to
+    participate and to the publication of their anonymised labels.
+    Guidelines:
        • The answer [N/A] means that the paper does not involve crowdsourcing nor research
          with human subjects.
        • Depending on the country in which research is conducted, IRB approval (or equivalent)
