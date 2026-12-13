@@ -1,0 +1,5 @@
+dimension,n,n_agree,exact_agreement,cohen_kappa
+relation,142,76,0.5352,0.3474
+mode,142,132,0.9296,-0.0157
+commitment_binary,142,101,0.7113,0.2386
+direction_when_both_directional,11,11,1.0,1.0

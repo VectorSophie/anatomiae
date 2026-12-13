@@ -1,0 +1,16 @@
+[
+ {
+  "artifact": "sheet_A",
+  "source_filename": "qwen_gap_sheet_A.completed.reordered_to_sheet_A.csv",
+  "stored_as": "sheet_A.completed.csv",
+  "sha256": "63b08360be89149ec11309532932957602629edb31e36853a2af10235cd38d35",
+  "imported_utc": "2026-12-13T10:55:21+00:00"
+ },
+ {
+  "artifact": "sheet_C",
+  "source_filename": "qwen_gap_sheet_C.completed.csv",
+  "stored_as": "sheet_C.completed.csv",
+  "sha256": "54ddff08319696a668c9a7690e38d7317de721e3d1fadc9e18939693c99c1432",
+  "imported_utc": "2026-12-13T10:55:22+00:00"
+ }
+]

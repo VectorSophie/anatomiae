@@ -277,3 +277,9 @@ unchanged.
 **Analysis order.** The Qwen audit was analysed (`114ac04`) after this protocol was
 frozen. Its frozen reading rule judged the Qwen measurement *measurement-qualified*, which
 confirms the trigger described in §0.
+
+**Annotator row order (labeling round), recorded 2026-12-13.** A's export arrived in sheet C's row
+order; A and C therefore labelled the 142 rows in the same order rather than in independent orders.
+The original export is preserved; a reorder-only derivative (all fields asserted unchanged by id) was
+imported. Details: `artifacts/labeling/selection_gap_human_qwen_v1/incoming/DEVIATION_A_row_order.md`.
+Design, estimand, estimator and reading rule are unchanged.
