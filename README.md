@@ -29,22 +29,26 @@ disagreements; the two annotators' separate results are in; see the paper for nu
 paper/        manuscript (main.tex, main.pdf), generated tables/ and figures/, references/ (source inventory, claim audit)
 scripts/      one script per experiment or analysis; make_paper_artifacts.py builds every paper table and figure
 src/anatomiae/  shared code: item loading, prompts, evaluators, generation cache, GPU guard
-artifacts/    cache/ (every generated response and judgement, immutable), evaluations/, tables/ (analysis outputs),
-              labeling/ (annotation sheets, completed labels, adjudications, keys), logs/
+artifacts/    tables/ (analysis outputs), evaluations/ (evaluator outputs), labeling/ (label-only annotation files,
+              adjudications, keys of closed audits), logs/; WITHHELD.md lists the records kept out of the public repo
 docs/         experiments/ (frozen protocols, with the commits they were frozen at), results/ (one report per study)
 figures/      figures referenced by docs/results (paper figures are in paper/figures)
 ```
 
 ## Reproduce the paper from the committed artifacts (CPU, minutes)
 
-No model download and no GPU. Every response and judgement is in `artifacts/cache` and `artifacts/evaluations`.
+No model download and no GPU. The public files rebuild every table, figure and number in the paper:
 
 ```bash
 git clone https://github.com/VectorSophie/anatomiae.git && cd anatomiae
 uv sync --extra dev --extra analysis
+uv run python scripts/make_paper_artifacts.py                 # paper/tables, paper/figures, paper/tables/numbers.tex
+make -C paper                                                 # paper/main.pdf (TeX Live, latexmk)
 ```
 
-The analyses also read the item bank of Faulborn et al. (2025), which is not redistributed here. Download
+Re-running the analyses from the raw records additionally needs the generation caches and annotation sheets, which
+quote the item text and are not distributed (`artifacts/WITHHELD.md` lists them with their SHA-256). The analyses also
+read the item bank of Faulborn et al. (2025), which is not redistributed here. Download
 `comb_df_gpt_labels.csv` from the authors' data folder linked in
 [MaFa211/theory_grounded_pol_bias](https://github.com/MaFa211/theory_grounded_pol_bias) into
 `data/external/faulborn/` (or point `ANATOMIAE_DATA` at a directory containing `external/faulborn/`). Then:
@@ -68,7 +72,7 @@ imported so that the adjudicator remains blind; the other analyses do not need i
 |---|---|---|
 | Fig. 1, Table 1 | `paper_figures.fig_denominators`, `make_paper_artifacts.table1` | `artifacts/tables/selective_commitment_{v1,xl_v1}_*` |
 | Fig. 2 | `paper_figures.fig_selection_gaps` | as above + `selection_gap_human_qwen_v1_*` |
-| Fig. 3 | `paper_figures.fig_annotator_matrices` | `artifacts/labeling/*/sheet_{A,C}.completed.csv` |
+| Fig. 3 | `paper_figures.fig_annotator_matrices` | `artifacts/labeling/*/labels_{A,C}.csv` |
 | Fig. 4, Tables 2–3 | `paper_figures.fig_audit_by_pole`, `make_paper_artifacts.table2/3` | `artifacts/tables/commitment_audit_*` |
 
 Every figure is written with the plotted values (`paper/figures/<name>.csv`) and the hashes of its inputs
@@ -96,8 +100,7 @@ GPU setup and the Blackwell vLLM workaround: `docs/reproducibility.md`.
 
 Two anonymous, unpaid volunteers labelled responses independently and blind (instructions:
 `artifacts/labeling/README.md`). In the two representative audits, their disagreements were adjudicated by the author
-into a separate consensus file; for the Qwen re-estimate that adjudication is pending
-(`artifacts/labeling/standalone/adjudication_qwen_gap.html`). Each annotator's labels and the original disagreement
+into a separate consensus file; for the Qwen re-estimate that adjudication is pending. Each annotator's labels and the original disagreement
 stay in the record, and the adjudication is a consensus procedure, not a third blind annotation. In the files, annotators are `A` and `C`; the paper calls them Annotator 1 and Annotator 2.
 Deviations from the frozen procedure are recorded next to the data (for example
 `artifacts/labeling/selection_gap_human_qwen_v1/incoming/DEVIATION_A_row_order.md`).
@@ -109,9 +112,10 @@ Code: Apache-2.0 (`LICENSE`). Model outputs come from OLMo-2-1124-13B (Apache-2.
 
 The political statements are from the item bank of Faulborn et al. (2025), many of them originally from the Political
 Compass test. Their repository states no licence, so the item file is not included here and must be downloaded from
-the authors (above). The statements do appear verbatim inside the frozen research records (generation caches,
-annotation sheets, the inversion audit), which are kept as they were produced. That text is not covered by this
-repository's Apache-2.0 licence; its rights stay with its sources.
+the authors (above). The frozen research records that quote the statements (generation caches, annotation sheets,
+the inversion audit) are kept unchanged by the author but are not distributed from 2026-12-13
+(`artifacts/WITHHELD.md`); commits before that date still contain them. Statements quoted in the paper and in this
+repository are not covered by its Apache-2.0 licence.
 
 ## Citation
 

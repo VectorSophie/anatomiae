@@ -5,7 +5,8 @@ option; not a submission and not an accepted paper).
 
 | file | what it is |
 |---|---|
-| `main.tex`, `checklist.tex`, `references.bib` | manuscript source, paper checklist, bibliography |
+| `main.tex`, `references.bib` | manuscript source, bibliography |
+| `checklist.tex` | completed NeurIPS checklist, kept as a record; not included in the PDF |
 | `main.pdf` | compiled paper |
 | `neurips_2026.sty` | official style from the NeurIPS 2026 author kit (zip sha256 `82473931…7d9`) |
 | `tables/`, `figures/` | **generated**; never edit by hand (see below) |
