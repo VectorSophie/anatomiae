@@ -20,5 +20,4 @@ lookups. None was substituted. Please supply the exact file (drop into `paper/re
 5. **Rubin (1976)**, *Inference and Missing Data*, Biometrika 63(3):581–592; **Heckman (1979)**, *Sample Selection
    Bias as a Specification Error*, Econometrica 47(1):153–161. Paywalled; used only for terminology. Without them the
    paper will cite them for terminology only, which the inventory marks METADATA_ONLY.
-6. **Original author prose rule files** (`AI prose donts`, `the author prose`), per FINAL_EXECUTION_PLAN §6/§9. The
-   supplemental packet was used; the originals were not found in the repository.
+6. **Author's original prose rule files.** Requested from the author directly; not part of the scientific record.
