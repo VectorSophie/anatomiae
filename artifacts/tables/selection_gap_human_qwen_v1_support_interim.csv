@@ -1,0 +1,4 @@
+label_source,committed_units,commit_rate_weighted,D_ff_committed_weighted,boot_undefined_share,dL1_units,dL1_items,dR1_units,dR1_items,dL0_units,dL0_items,dR0_units,dR0_items
+human_A,59,0.4297,0.9243,0.0055,34,12,19,5,61,15,36,8
+human_C,18,0.1353,0.8316,0.364,13,9,4,1,82,19,51,11
+jqy_same_units,37,0.3049,0.9726,0.016,20,7,17,4,75,18,38,8

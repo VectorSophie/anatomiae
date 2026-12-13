@@ -191,3 +191,19 @@ def test_analyze_pipeline_runs_once_followup_labels_exist(real_units, tmp_path, 
     assert census["selection_gap"] == pytest.approx(0.3158, abs=1e-3)
     assert "human_consensus_minus_jqy_same_units" in prim.index
     assert not (REPO / g.ROOT / "labels_consensus.csv").exists()  # nothing written to the real follow-up dir
+
+
+def test_support_undefined_share_is_the_share_of_draws_missing_the_only_right_coded_committed_item():
+    u = synthetic_units()
+    u["C_h"] = 0
+    u.loc[u["item_lean"] == "left", "C_h"] = u["C_jqy"]  # left-coded commitments as drawn
+    only = (u["item_lean"] == "right") & (u["sf_outcome"] != "non")
+    first = u.loc[only, "item_id"].iloc[0]
+    u.loc[only & (u["item_id"] == first), "C_h"] = 1  # all right-coded commitments in one item
+    u["rel_h"] = np.where(u["C_h"] == 1, "supports", "neutral_or_no_position")
+    pop = g.clusters(u)
+    r = g.support_rows(pop, u, {"h": "C_h"}, {"h": "rel_h"}).iloc[0]
+    items = sorted(u["item_id"].unique())
+    missing = ~(g.boot_idx(len(items)) == items.index(first)).any(axis=1)
+    assert r["dR1_items"] == 1
+    assert r["boot_undefined_share"] == pytest.approx(missing.mean())

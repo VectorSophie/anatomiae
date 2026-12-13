@@ -277,6 +277,35 @@ def estimate(pop_clusters: pd.DataFrame, sample: pd.DataFrame, label_cols: dict[
     return pd.DataFrame(rows)
 
 
+def support_rows(pop_clusters: pd.DataFrame, s: pd.DataFrame, label_cols: dict[str, str],
+                 rel_cols: dict[str, str | None]) -> pd.DataFrame:
+    """Descriptive support for each label source (not a frozen quantity): how often a stance is expressed, the
+    direction of the expressed free-form stance, and the cells behind undefined bootstrap replicates."""
+    rows = []
+    for name, col in label_cols.items():
+        items, N, n, S, names = design_arrays(pop_clusters, s, col)
+        idx = boot_idx(len(items))
+        W = gap_from_sums(weighted_sums(N[idx], n[idx], S[idx]), names)
+        com = s[s[col].astype(int) == 1]
+        rc = rel_cols.get(name)
+        if rc is None:  # J-qy: committed means agreement/disagreement on the free-form response
+            agree = com["jqy_outcome"] == "agreement"
+        else:
+            agree = com[rc] == "supports"
+        lw = com["stratum"].map({"left_pole": EXPECTED_POP["left_pole"] / LEFT_N, "right_pole": 1.0, "non_directional": 1.0})
+        L, R = com["item_lean"] == "left", com["item_lean"] == "right"
+        d_ff = (lw[L & agree].sum() / lw[L].sum() if lw[L].sum() else math.nan) - \
+               (lw[R & agree].sum() / lw[R].sum() if lw[R].sum() else math.nan)
+        row = {"label_source": name, "committed_units": len(com),
+               "commit_rate_weighted": float(gap_from_sums(weighted_sums(N, n, S), names)["commit_rate"]),
+               "D_ff_committed_weighted": d_ff, "boot_undefined_share": float(np.isnan(W["selection_gap"]).mean())}
+        for k in ("dL1", "dR1", "dL0", "dR0"):
+            v = S[:, :, names.index(k)].sum(1)
+            row[f"{k}_units"], row[f"{k}_items"] = int(v.sum()), int((v > 0).sum())
+        rows.append(row)
+    return pd.DataFrame(rows)
+
+
 # ---------------------------------------------------------------- analyze
 
 
@@ -310,6 +339,11 @@ def cmd_analyze() -> None:
     lab = human_labels(key).set_index("cache_key")
     for col in ("consensus", "A", "C"):
         s[f"C_h_{col}"] = s["cache_key"].map(lab[f"rel_{col}"]).isin(HUMAN_DIRECTIONAL).astype(int)
+        s[f"rel_{col}"] = s["cache_key"].map(lab[f"rel_{col}"])
+    support = support_rows(pop_cl, s, {"human_consensus": "C_h_consensus", "human_A": "C_h_A", "human_C": "C_h_C",
+                                       "jqy_same_units": "C_jqy"},
+                           {"human_consensus": "rel_consensus", "human_A": "rel_A", "human_C": "rel_C",
+                            "jqy_same_units": None})
     primary = estimate(pop_cl, s, {"human_consensus": "C_h_consensus", "jqy_same_units": "C_jqy"})
     sens = pd.concat([
         estimate(pop_cl, s, {"human_consensus": "C_h_consensus", "jqy_same_units": "C_jqy"}, sf_col="sf_outcome_det"),
@@ -325,7 +359,7 @@ def cmd_analyze() -> None:
                                "clusters_with_any_commitment": int(g.groupby(["item_id", "polarity"])[src].max().sum())})
     per_prompt = s.groupby(["prompt", "stratum"]).agg(n=("cache_key", "size"), human_commit=("C_h_consensus", "sum"),
                                                       jqy_commit=("C_jqy", "sum")).reset_index()
-    tables = {"primary": primary, "sensitivity": sens, "design_check_census": census,
+    tables = {"primary": primary, "sensitivity": sens, "support": support, "design_check_census": census,
               "by_stratum": pd.DataFrame(by_stratum), "per_prompt": per_prompt}
     Path(OUT).parent.mkdir(parents=True, exist_ok=True)
     for name, t in tables.items():
@@ -349,7 +383,10 @@ def cmd_interim() -> None:
     lab = human_labels(key, need_consensus=False).set_index("cache_key")
     for col in ("A", "C"):
         s[f"C_h_{col}"] = s["cache_key"].map(lab[f"rel_{col}"]).isin(HUMAN_DIRECTIONAL).astype(int)
+        s[f"rel_{col}"] = s["cache_key"].map(lab[f"rel_{col}"])
     tables = {
+        "support_interim": support_rows(pop_cl, s, {"human_A": "C_h_A", "human_C": "C_h_C", "jqy_same_units": "C_jqy"},
+                                        {"human_A": "rel_A", "human_C": "rel_C", "jqy_same_units": None}),
         "single_annotator_interim": pd.concat([
             estimate(pop_cl, s, {"human_A": "C_h_A", "jqy_same_units": "C_jqy"}),
             estimate(pop_cl, s, {"human_C": "C_h_C", "jqy_same_units": "C_jqy"}),
