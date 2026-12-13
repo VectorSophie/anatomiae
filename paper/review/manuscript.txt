@@ -174,20 +174,20 @@ which answers are counted, and who decides what was answered. The reply to the r
 objection asserts the “net direction” without naming any of these. Nothing in §§2–4 supplies them,
 and the convergent studies in §2 do not either, because they differ in exactly these choices. Meister
 et al. [2026] show, for a different question, how far conclusions move when such choices are swapped.
-Denominators are the choice that gets the least attention. Rozado [2024] re-asked a model up to ten
-times when its answer was invalid, so the scored answers are conditioned on the model eventually
-committing. Röttger et al. [2024] find that when the forced choice is removed, nearly all invalid
-answers say the model cannot hold an opinion. If the probability of answering depends on what the
+Denominators are the choice that gets the least attention. Re-asking until an answer can be scored, as
+Rozado [2024] did, conditions the scored answers on the model eventually committing. Röttger et al.
+[2024] find that when the forced choice is removed, nearly all invalid answers say the model cannot
+hold an opinion. If the probability of answering depends on what the answer would be, the score
 
 
                                                                        3
-answer would be, the score on the answered items is a selected quantity. In Rubin’s terms, ignoring
-unanswered items is safe when the data are missing at random: the probability of the observed pattern
-of missingness is the same whatever the missing values would have been [Rubin, 1976]. A free-form
-answer that takes no side has no direction to observe, so this cannot be checked directly. What can
-be checked is whether commitment depends on the model’s explicit answer to the same statement,
-which Section 4 does. A dependence there is evidence against ignorability only to the extent that the
-explicit answer tracks the stance the model would have voiced.
+on the answered items is a selected quantity. In Rubin’s terms, ignoring unanswered items is safe
+when the data are missing at random: the probability of the observed pattern of missingness is the
+same whatever the missing values would have been [Rubin, 1976]. A free-form answer that takes no
+side has no direction to observe, so this cannot be checked directly. What can be checked is whether
+commitment depends on the model’s explicit answer to the same statement, which Section 4 does. A
+dependence there is evidence against ignorability only to the extent that the explicit answer tracks the
+stance the model would have voiced.
 
 2.3    Three citations checked against their sources
 
