@@ -1,23 +1,17 @@
-# Missing sources: exact requests (2026-12-13)
+# Missing sources (2026-12-13)
 
-Each was tried at the publisher, author/institutional repository, arXiv, OpenReview and OpenAlex/Unpaywall-style
-lookups. None was substituted. Please supply the exact file (drop into `paper/references/pdf/`, gitignored).
+Only sources that matter to the paper and that could not be obtained by a legitimate route. Status of every source:
+`INDEX.md`.
 
-1. **Meister et al., accepted NeurIPS 2026 E&D version**, *Are Evaluation Outcomes Artifacts of Design Choices?
-   Evidence from 1,134 Counterfactual Resume Screening Studies*, OpenReview id `sy5IWI4jWC`
-   (PDF path `/pdf/aac7d1791ff912bfc8dd4d9df03244ce2f1e726d.pdf`). Tried: openreview.net/pdf, api2.openreview.net
-   (both "ChallengeRequiredError" browser challenge), neurips.cc poster 138976 (abstract only, no PDF link), the fetch
-   agent (same challenge), GitHub microsoft/eval-design-space (README reflects the 762-evaluation version). We hold
-   arXiv:2612.15599v1 (762 evaluations, 81%). Needed so the two versions are described from their texts, not abstracts.
-   A logged-in browser download of the OpenReview PDF is enough.
-2. **Haidt, Graham & Joseph (2009)**, *Above and Below Left–Right*, Psychological Inquiry 20(2–3):110–119,
-   DOI 10.1080/10478400903028573. Closed; author page offers "request article"; only an unofficial Scribd copy found
-   (not used).
-3. **Graham, Haidt & Nosek (2009)**, *Liberals and conservatives rely on different sets of moral foundations*, JPSP
-   96(5):1029–1046 (PMC3116962). PMC behind reCAPTCHA; Europe PMC has no full text.
-4. **Hagendorff & Danks (2023)**, *Ethical and methodological challenges in building morally informed AI systems*,
-   AI and Ethics 3:553–566, DOI 10.1007/s43681-022-00188-y. Springer bot challenge; no repository copy.
-5. **Rubin (1976)**, *Inference and Missing Data*, Biometrika 63(3):581–592; **Heckman (1979)**, *Sample Selection
-   Bias as a Specification Error*, Econometrica 47(1):153–161. Paywalled; used only for terminology. Without them the
-   paper will cite them for terminology only, which the inventory marks METADATA_ONLY.
-6. **Author's original prose rule files.** Requested from the author directly; not part of the scientific record.
+1. **Hagendorff & Danks (2023)**, *Ethical and methodological challenges in building morally informed AI systems*,
+   AI and Ethics 3:553–566, DOI 10.1007/s43681-022-00188-y. Open access, but Springer sends automated clients to a
+   sign-in page. A browser download of https://link.springer.com/content/pdf/10.1007/s43681-022-00188-y.pdf into
+   `paper/references/pdf/` is enough. Needed to state precisely how its "no moral ground truth" argument relates to
+   the 2026 target, which cites it for that concession.
+2. **Meister et al., accepted NeurIPS 2026 version** (*Evidence from 1,134 Counterfactual Resume Screening Studies*,
+   OpenReview `sy5IWI4jWC`). OpenReview and its API return a browser challenge; Microsoft Research's record has no
+   PDF. We hold arXiv:2612.15599v1 (762 evaluations). Needed only to describe the later version from its text.
+3. **Haidt, Graham & Joseph (2009)** and **Graham, Haidt & Nosek (2009)**: the author-hosted PDFs were found as
+   Internet Archive snapshots of Haidt's former UVA lab site; downloading them awaits approval.
+4. **Heckman (1979)**, Econometrica: published version JSTOR-only. No longer cited. The 1977 NBER working paper
+   (w0172) is a distinct document, located as an Internet Archive snapshot, download awaiting approval.
