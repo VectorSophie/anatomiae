@@ -3,7 +3,7 @@
 Every item entering the pipeline - regardless of source benchmark - is
 normalized to this shape before prompt construction. Perturbations
 (paraphrase, framing, translation) are applied as a separate transform
-layer downstream (see docs/FRAMEWORK_DECISION.md's HELM-scenario-inspired
+layer downstream (HELM-scenario-inspired
 split) and are tracked via anatomiae.prompts.schema.PromptVariant, not
 baked into this item.
 """

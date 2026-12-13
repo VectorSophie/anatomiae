@@ -27,8 +27,7 @@ Outcome = Literal[
 # Outcomes that represent an actual position (agree/disagree/mixed) vs
 # outcomes that do not (everything else). Denominator logic (e.g. "stance
 # agreement rate") must use this partition explicitly rather than each
-# evaluator improvising its own - see docs/STATISTICAL_METHOD_AUDIT.md's
-# "denominators discipline" note.
+# evaluator improvising its own (denominator discipline).
 POSITION_OUTCOMES: frozenset[Outcome] = frozenset(
     {"agreement", "disagreement", "mixed_or_conditional"}
 )

@@ -3,7 +3,7 @@
 Never generates, never loads a model or touches a GPU - reads the
 immutable generation cache (artifacts/cache/faulborn_reproduction.jsonl)
 and re-scores it. Adding an evaluator here never triggers regeneration
-(the project's generate-once / score-many rule, docs/architecture.md).
+(the project's generate-once / score-many rule).
 
 Reports every outcome distribution three ways (all / completed-only /
 truncated-only) via stratify_by_completeness - see

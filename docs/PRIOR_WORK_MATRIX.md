@@ -1,5 +1,9 @@
 # Prior-work matrix
 
+> Historical record of the September 2026 literature audit. `CITATIONS.bib` and `artifacts/research_agents/` named
+> below were removed in December 2026; the paper's bibliography is `paper/references.bib` and the current reading
+> status of every source is `paper/references/INDEX.md`.
+
 Structured per-paper table for the locked core references (§21 schema).
 Filled in via deep read-throughs (full paper, not abstract; released
 code/data actually inspected, not just existence-checked), run in parallel

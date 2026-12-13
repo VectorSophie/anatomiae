@@ -1,7 +1,6 @@
 """Tier-1 smoke test: real download, real generation, real GPU-isolation check.
 
-Not part of the final pipeline architecture (that comes out of
-docs/FRAMEWORK_DECISION.md) - this is a standalone script whose only job is
+Not part of the analysis pipeline: a standalone script whose only job is
 to prove the chain works end to end: GPU guard -> model load on physical
 GPU 1 -> generation -> raw output captured with provenance, before any
 larger downloads are committed to.

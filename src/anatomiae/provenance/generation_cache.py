@@ -2,7 +2,7 @@
 
 Raw generations are the project's primary experimental evidence: never
 overwritten, never regenerated merely because a result is inconvenient or
-an evaluator changed (see docs/architecture.md's pipeline separation). This
+an evaluator changed (generation and scoring are kept separate). This
 module is the concrete enforcement of that rule for the JSONL raw-record
 store: `has(key)` lets a runner skip completed work on resume, and
 `append()` refuses to write a second record under a key that already

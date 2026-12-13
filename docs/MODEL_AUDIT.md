@@ -215,7 +215,7 @@ vLLM logs a deprecation warning that this env var will be removed in
 v0.14.0/v1.0.0 in favor of `--attention-config.backend` /
 `AttentionConfig(backend=...)` - the inference module should use the
 programmatic config form, not the env var, once `inference/backends.py` is
-built (see `docs/FRAMEWORK_DECISION.md`).
+built.
 
 **Backend divergence (expected, now measured):** same model
 (OLMo-2-0425-1B-Instruct), same rendered prompt, greedy decoding

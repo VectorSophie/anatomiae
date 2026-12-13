@@ -1,5 +1,9 @@
 # Research audit
 
+> Historical record of the September 2026 literature audit. `CITATIONS.bib` and `artifacts/research_agents/` named
+> below were removed in December 2026; the paper's bibliography is `paper/references.bib` and the current reading
+> status of every source is `paper/references/INDEX.md`.
+
 Status: **deep methodological read-through complete for all 5 locked
 papers.** Full per-paper detail (methodology, dataset construction,
 evaluator, statistics, released artifacts, what to reuse/reject) is in

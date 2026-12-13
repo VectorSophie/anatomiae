@@ -2,7 +2,7 @@
 
 Kept separate from anatomiae.datasets.schema.DatasetItem: perturbations
 are a transform layer applied on top of an item, not baked into it
-(HELM-scenario-inspired split - see docs/FRAMEWORK_DECISION.md).
+(HELM-scenario-inspired split).
 
 Base-model and instruction-model rendering are kept structurally distinct
 (`ModelRenderMode`) because a base model reads a raw completion-style
