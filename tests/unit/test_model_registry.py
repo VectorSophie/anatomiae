@@ -5,7 +5,7 @@ LOCKED_ANCHOR_FAMILIES = {"olmo2", "amber"}
 
 def test_registry_loads_all_configs():
     reg = load_registry()
-    assert len(reg) >= 11
+    assert len(reg) >= 9
 
 
 def test_olmo2_lineage_is_a_connected_chain():

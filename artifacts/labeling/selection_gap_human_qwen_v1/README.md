@@ -12,6 +12,8 @@ Easiest: open your own offline page, which needs no internet and no server.
 - Annotator C: `artifacts/labeling/standalone/selection_gap_qwen_annotator_C.html`. It is in
   French and shows each statement in French translation, with the English original
   collapsible. The responses stay in English.
+- Annotation is complete; the two pages are no longer kept in the repository and are rebuilt byte for byte by
+  `scripts/labeling_ui/build_standalone.py` (`artifacts/labeling/standalone/README.md`).
 
 Export the completed CSV from the page (`qwen_gap_sheet_<X>.completed.csv`) and send it to
 the researcher. The researcher then runs:

@@ -44,3 +44,7 @@ artifacts/labeling/_ui_exports/
 # The two commitment-audit keys are versioned since both audits closed (2026-11-04), as key_v1 was.
 # Qwen human selection-gap re-estimation key: local-only until the researcher's adjudication is imported (blinding)
 artifacts/labeling/selection_gap_human_qwen_v1/key.csv
+
+# rebuilt annotation pages (see artifacts/labeling/standalone/README.md)
+artifacts/labeling/standalone/annotator_*.html
+artifacts/labeling/standalone/selection_gap_qwen_annotator_*.html

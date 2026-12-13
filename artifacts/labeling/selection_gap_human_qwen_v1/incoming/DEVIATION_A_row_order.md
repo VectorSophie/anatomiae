@@ -17,3 +17,21 @@
 - Still to confirm with the researcher: which page A used (incoming/README.md mentions a recovery HTML derived
   from sheet C, with A identity and English interface). Until confirmed, the manuscript states the shared row order
   and leaves the page question as reported provenance, not verified.
+
+## Reconstruction from the records (2026-12-13)
+
+What the files establish:
+
+- The frozen page `artifacts/labeling/standalone/selection_gap_qwen_annotator_A.html` embeds the rows in `sheet_A.csv`
+  order and its export writes rows in the page's own order (`state.rows = sheet.rows`; `exportCsv` maps over
+  `state.rows`). The same holds for the C page and `sheet_C.csv`. The A export, being in `sheet_C.csv` order, was
+  therefore not produced by the frozen A page as distributed.
+- The export's file name (`qwen_gap_sheet_A.completed.csv`), columns, LF line endings and English `statement` column
+  are what the standalone export code writes for annotator identity A. This matches the reported recovery page (rows
+  from sheet C, identity A). The recovery page itself is not in the repository, its history or this workstation, so
+  it could not be inspected.
+- The export carries no interface-language marker; whether the English or French interface was displayed cannot be
+  read from it. The English interface is reported, not verified.
+- Sharing C's order does not imply access to C's labels: the page embeds statements and responses only. The two
+  exports agree on relation for 76 of 142 rows (53.5%), and A uses a mode (`refusal`) that C never uses.
+  Independence rests on the researcher's confirmation that neither annotator saw the other's labels or the key.
