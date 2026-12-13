@@ -75,7 +75,7 @@ z
      </g>
     </g>
     <g id="text_5">
-     <text style="font-size: 8px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="81.511572" y="141.745057" transform="rotate(-0 81.511572 141.745057)">annotator C</text>
+     <text style="font-size: 8px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="81.511572" y="141.745057" transform="rotate(-0 81.511572 141.745057)">Annotator 2</text>
     </g>
    </g>
    <g id="matplotlib.axis_2">
@@ -104,7 +104,7 @@ z
      </g>
     </g>
     <g id="text_10">
-     <text style="font-size: 8px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="7.704" y="67.153353" transform="rotate(-90 7.704 67.153353)">annotator A</text>
+     <text style="font-size: 8px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="7.704" y="67.153353" transform="rotate(-90 7.704 67.153353)">Annotator 1</text>
     </g>
    </g>
    <g id="text_11">
@@ -151,7 +151,7 @@ z
    </g>
    <g id="text_25">
     <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; fill: #1d1d1b" transform="translate(36.379219 7.621)">OLMo audit (n = 150)</text>
-    <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; fill: #1d1d1b" transform="translate(36.379219 16.021)">A: 36 take a side · C: 25</text>
+    <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; fill: #1d1d1b" transform="translate(36.379219 16.021)">sides taken: 36 vs 25</text>
    </g>
   </g>
   <g id="axes_2">
@@ -202,7 +202,7 @@ z
      </g>
     </g>
     <g id="text_30">
-     <text style="font-size: 8px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="189.829219" y="141.745057" transform="rotate(-0 189.829219 141.745057)">annotator C</text>
+     <text style="font-size: 8px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="189.829219" y="141.745057" transform="rotate(-0 189.829219 141.745057)">Annotator 2</text>
     </g>
    </g>
    <g id="matplotlib.axis_4">
@@ -266,7 +266,7 @@ z
    </g>
    <g id="text_46">
     <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; fill: #1d1d1b" transform="translate(144.696866 7.621)">Qwen audit (n = 100)</text>
-    <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; fill: #1d1d1b" transform="translate(144.696866 16.021)">A: 45 take a side · C: 22</text>
+    <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; fill: #1d1d1b" transform="translate(144.696866 16.021)">sides taken: 45 vs 22</text>
    </g>
   </g>
   <g id="axes_3">
@@ -317,7 +317,7 @@ z
      </g>
     </g>
     <g id="text_51">
-     <text style="font-size: 8px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="298.146866" y="141.745057" transform="rotate(-0 298.146866 141.745057)">annotator C</text>
+     <text style="font-size: 8px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="298.146866" y="141.745057" transform="rotate(-0 298.146866 141.745057)">Annotator 2</text>
     </g>
    </g>
    <g id="matplotlib.axis_6">
@@ -372,7 +372,7 @@ z
    </g>
    <g id="text_64">
     <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; fill: #1d1d1b" transform="translate(253.014513 7.621)">Qwen re-estimate, new rows (n = 142)</text>
-    <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; fill: #1d1d1b" transform="translate(253.014513 16.021)">A: 50 take a side · C: 13</text>
+    <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; fill: #1d1d1b" transform="translate(253.014513 16.021)">sides taken: 50 vs 13</text>
    </g>
   </g>
  </g>

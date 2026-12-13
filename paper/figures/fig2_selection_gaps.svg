@@ -422,19 +422,19 @@ L 357.998438 14.746781
     <g id="ytick_6">
      <g id="line2d_42"/>
      <g id="text_22">
-      <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; text-anchor: end; fill: #1d1d1b" x="236.528036" y="32.78192" transform="rotate(-0 236.528036 32.78192)">J-qy</text>
+      <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; text-anchor: end; fill: #1d1d1b" x="236.528036" y="32.78192" transform="rotate(-0 236.528036 32.78192)">J-qy (37)</text>
      </g>
     </g>
     <g id="ytick_7">
      <g id="line2d_43"/>
      <g id="text_23">
-      <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; text-anchor: end; fill: #1d1d1b" x="236.528036" y="45.527451" transform="rotate(-0 236.528036 45.527451)">A only</text>
+      <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; text-anchor: end; fill: #1d1d1b" x="236.528036" y="45.527451" transform="rotate(-0 236.528036 45.527451)">Annotator 1 only (59)</text>
      </g>
     </g>
     <g id="ytick_8">
      <g id="line2d_44"/>
      <g id="text_24">
-      <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; text-anchor: end; fill: #1d1d1b" x="236.528036" y="58.272983" transform="rotate(-0 236.528036 58.272983)">C only</text>
+      <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; text-anchor: end; fill: #1d1d1b" x="236.528036" y="58.272983" transform="rotate(-0 236.528036 58.272983)">Annotator 2 only (18)</text>
      </g>
     </g>
     <g id="ytick_9">
@@ -509,7 +509,7 @@ z
     <text style="font-weight: 700; font-size: 9px; font-family: 'TeX Gyre Termes', serif; text-anchor: end; fill: #1d1d1b" x="237.668628" y="11.703701" transform="rotate(-0 237.668628 11.703701)">b</text>
    </g>
    <g id="text_30">
-    <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; text-anchor: start; fill: #1d1d1b" x="240.028036" y="12.746781" transform="rotate(-0 240.028036 12.746781)">Qwen2.5-Instruct, 165 sampled units</text>
+    <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; text-anchor: start; fill: #1d1d1b" x="240.028036" y="12.746781" transform="rotate(-0 240.028036 12.746781)">Qwen2.5-Instruct, 165 units (committed)</text>
    </g>
   </g>
   <g id="axes_3">
@@ -610,13 +610,13 @@ L 351.444526 113.962781
     <g id="ytick_10">
      <g id="line2d_60"/>
      <g id="text_37">
-      <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; text-anchor: end; fill: #1d1d1b" x="236.528036" y="125.399023" transform="rotate(-0 236.528036 125.399023)">A only − J-qy</text>
+      <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; text-anchor: end; fill: #1d1d1b" x="236.528036" y="125.399023" transform="rotate(-0 236.528036 125.399023)">Annotator 1 only − J-qy</text>
      </g>
     </g>
     <g id="ytick_11">
      <g id="line2d_61"/>
      <g id="text_38">
-      <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; text-anchor: end; fill: #1d1d1b" x="236.528036" y="139.891926" transform="rotate(-0 236.528036 139.891926)">C only − J-qy</text>
+      <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; text-anchor: end; fill: #1d1d1b" x="236.528036" y="139.891926" transform="rotate(-0 236.528036 139.891926)">Annotator 2 only − J-qy</text>
      </g>
     </g>
     <g id="ytick_12">

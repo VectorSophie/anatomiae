@@ -278,6 +278,18 @@ def numbers_tex() -> None:
                     out[f"QgapK{w}{sw}"] = str(int(d.loc[src, "n_committed_units"]))
             else:
                 out[f"Qgap{w}{sw}"], out[f"QgapCI{w}{sw}"] = "pending", "[pending]"
+    sup_final = T / "selection_gap_human_qwen_v1_support.csv"
+    sup = pd.read_csv(sup_final if sup_final.exists() else T / "selection_gap_human_qwen_v1_support_interim.csv")
+    for src, w in (("human_A", "A"), ("human_C", "C"), ("jqy_same_units", "Jqy"), ("human_consensus", "Cons")):
+        r = sup[sup["label_source"] == src]
+        if r.empty:
+            continue
+        r = r.iloc[0]
+        out[f"QsupRate{w}"] = f"{r['commit_rate_weighted']:.2f}"  # weighted P(committed)
+        out[f"QsupDff{w}"] = f2(r["D_ff_committed_weighted"])  # free-form direction given committed
+        out[f"QsupUndef{w}"] = f"{round(r['boot_undefined_share'] * 2000)}/2000"
+        out[f"QsupRone{w}"] = f"{int(r['dR1_units'])}"  # committed units with a right-pole SF answer
+        out[f"QsupRoneItems{w}"] = f"{int(r['dR1_items'])}"
     dc = OUT_T / "disclaimer_counts.csv"  # post-hoc descriptive, written by scripts/paper_examples.py
     if dc.exists():
         for _, r in pd.read_csv(dc).iterrows():

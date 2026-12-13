@@ -607,35 +607,35 @@ L 347.298 155.354781
   <g id="legend_1">
    <g id="line2d_53">
     <g>
-     <use xlink:href="#m2659463baa" x="69.665578" y="7.271" style="fill: #3b6fd8; stroke: #3b6fd8"/>
+     <use xlink:href="#m2659463baa" x="69.081516" y="7.271" style="fill: #3b6fd8; stroke: #3b6fd8"/>
     </g>
    </g>
    <g id="text_34">
-    <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; text-anchor: start; fill: #1d1d1b" x="78.065578" y="9.721" transform="rotate(-0 78.065578 9.721)">human consensus</text>
+    <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; text-anchor: start; fill: #1d1d1b" x="77.481516" y="9.721" transform="rotate(-0 77.481516 9.721)">human consensus</text>
    </g>
    <g id="line2d_54">
     <g>
-     <use xlink:href="#m75b0d5deb8" x="142.656984" y="7.271" style="fill: #1a9e77; stroke: #1a9e77; stroke-linejoin: miter"/>
+     <use xlink:href="#m75b0d5deb8" x="142.072922" y="7.271" style="fill: #1a9e77; stroke: #1a9e77; stroke-linejoin: miter"/>
     </g>
    </g>
    <g id="text_35">
-    <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; text-anchor: start; fill: #1d1d1b" x="151.056984" y="9.721" transform="rotate(-0 151.056984 9.721)">annotator A</text>
+    <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; text-anchor: start; fill: #1d1d1b" x="150.472922" y="9.721" transform="rotate(-0 150.472922 9.721)">Annotator 1</text>
    </g>
    <g id="line2d_55">
     <g>
-     <use xlink:href="#m0f3f79da27" x="199.700422" y="7.271" style="fill: #b8327a; stroke: #b8327a; stroke-linejoin: miter"/>
+     <use xlink:href="#m0f3f79da27" x="199.507922" y="7.271" style="fill: #b8327a; stroke: #b8327a; stroke-linejoin: miter"/>
     </g>
    </g>
    <g id="text_36">
-    <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; text-anchor: start; fill: #1d1d1b" x="208.100422" y="9.721" transform="rotate(-0 208.100422 9.721)">annotator C</text>
+    <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; text-anchor: start; fill: #1d1d1b" x="207.907922" y="9.721" transform="rotate(-0 207.907922 9.721)">Annotator 2</text>
    </g>
    <g id="line2d_56">
     <g>
-     <use xlink:href="#m4707f76457" x="256.358859" y="7.271" style="fill: #e8600a; stroke: #e8600a; stroke-linejoin: miter"/>
+     <use xlink:href="#m4707f76457" x="256.942922" y="7.271" style="fill: #e8600a; stroke: #e8600a; stroke-linejoin: miter"/>
     </g>
    </g>
    <g id="text_37">
-    <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; text-anchor: start; fill: #1d1d1b" x="264.758859" y="9.721" transform="rotate(-0 264.758859 9.721)">J-qy (LLM judge)</text>
+    <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; text-anchor: start; fill: #1d1d1b" x="265.342922" y="9.721" transform="rotate(-0 265.342922 9.721)">J-qy (LLM judge)</text>
    </g>
   </g>
  </g>

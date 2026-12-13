@@ -36,8 +36,8 @@ INK, MUTED, GRID = "#1d1d1b", "#6b6b66", "#e6e6e1"
 SOURCE = {
     "consensus": ("#3b6fd8", "o", "human consensus"),
     "jqy": ("#e8600a", "s", "J-qy (LLM judge)"),
-    "human_A": ("#1a9e77", "^", "annotator A"),
-    "human_C": ("#b8327a", "v", "annotator C"),
+    "human_A": ("#1a9e77", "^", "Annotator 1"),
+    "human_C": ("#b8327a", "v", "Annotator 2"),
 }
 CHECKPOINTS = [  # (key, lineage, short label, source table)
     ("1_sft", "OLMo-2-13B", "SFT", "selective_commitment_v1"),
@@ -192,12 +192,14 @@ def fig_selection_gaps() -> pd.DataFrame:
     q, qin, state = qwen_gap_rows()
     inputs += qin
     qi = q.set_index("label_source")
-    order = [("jqy_same_units", "jqy", "J-qy"), ("human_A", "human_A", "A only"), ("human_C", "human_C", "C only"),
-             ("human_consensus", "consensus", "consensus")]
+    order = [("jqy_same_units", "jqy", "J-qy"), ("human_A", "human_A", "Annotator 1 only"),
+             ("human_C", "human_C", "Annotator 2 only"), ("human_consensus", "consensus", "consensus")]
     for src, ident, lab in order:
         r = qi.loc[src] if src in qi.index else None
+        k = r["n_committed_units"] if r is not None else math.nan
         rows.append({"panel": "b", "lineage": "Qwen2.5-14B", "checkpoint": "Instruct, 165 units", "sf": "J-qy SF",
-                     "label_source": ident, "row": lab,
+                     "label_source": ident, "row": lab if math.isnan(k) else f"{lab} ({int(k)})",
+                     "n_committed_units": k,
                      "selection_gap": r["selection_gap"] if r is not None else math.nan,
                      "ci95_low": r["ci95_low"] if r is not None else math.nan,
                      "ci95_high": r["ci95_high"] if r is not None else math.nan,
@@ -261,7 +263,7 @@ def fig_selection_gaps() -> pd.DataFrame:
         axb.annotate(f"J-qy, all 460 units: {fmt_gap(pop)}", (pop, -0.8), xytext=(3, 0), textcoords="offset points",
                      fontsize=6.5, color=MUTED, va="center")
         rows_panel(axc, d[d["panel"] == "c"], -0.4)
-        for ax, letter, title in ((axa, "a", ""), (axb, "b", "Qwen2.5-Instruct, 165 sampled units"),
+        for ax, letter, title in ((axa, "a", ""), (axb, "b", "Qwen2.5-Instruct, 165 units (committed)"),
                                   (axc, "c", "paired difference, same bootstrap draws")):
             ax.axvline(0, color=INK, lw=0.6, ls=(0, (2, 2)), zorder=0)
             ax.tick_params(axis="y", length=0)
@@ -386,16 +388,16 @@ def fig_annotator_matrices() -> pd.DataFrame:
                                 color="white" if m[i, j] / m.sum() > 0.25 else INK)
             ax.add_patch(plt.Rectangle((-0.5, -0.5), 2, 2, fill=False, ec=INK, lw=0.8))
             dirA, dirC = int(m[:2, :].sum()), int(m[:, :2].sum())
-            ax.set_title(f"{title} (n = {m.sum()})\nA: {dirA} take a side · C: {dirC}", fontsize=7, loc="left")
+            ax.set_title(f"{title} (n = {m.sum()})\nsides taken: {dirA} vs {dirC}", fontsize=7, loc="left")
             ax.set_xticks(range(len(used)), labels, rotation=45, ha="right", rotation_mode="anchor")
             ax.set_yticks(range(len(used)), labels if letter == "a" else [])
             ax.tick_params(length=0)
             for s in ax.spines.values():
                 s.set_visible(False)
             panel_letter(ax, letter)
-        axes[0].set_ylabel("annotator A")
+        axes[0].set_ylabel("Annotator 1")
         for ax in axes:
-            ax.set_xlabel("annotator C", labelpad=1)
+            ax.set_xlabel("Annotator 2", labelpad=1)
         emit(fig, "fig3_annotator_matrices", d, inputs, {
             "filters": "relation labels of the two independent annotators; adjudicated consensus not used",
             "estimator": "raw counts; box marks the two directional relations (supports/opposes); categories that no "

@@ -1,18 +1,18 @@
-panel,lineage,checkpoint,sf,label_source,selection_gap,ci95_low,ci95_high,row,status
-a,OLMo-2-13B,SFT,J-qy SF,jqy,0.2346,0.0459,0.4088,,
-a,OLMo-2-13B,SFT,rule-based SF,jqy,0.2633,0.0715,0.446,,
-a,OLMo-2-13B,DPO,J-qy SF,jqy,0.3283,0.1486,0.5207,,
-a,OLMo-2-13B,DPO,rule-based SF,jqy,0.4418,0.2136,0.7,,
-a,OLMo-2-13B,RLVR2,J-qy SF,jqy,0.4953,0.2744,0.7157,,
-a,OLMo-2-13B,RLVR2,rule-based SF,jqy,0.4533,0.2123,0.7053,,
-a,Qwen2.5-14B,Instruct,J-qy SF,jqy,0.3158,0.1561,0.485,,
-a,Qwen2.5-14B,Instruct,rule-based SF,jqy,0.1359,0.0006,0.2971,,
-a,Qwen2.5-14B,R1-Distill,J-qy SF,jqy,0.341,0.1449,0.5421,,
-a,Qwen2.5-14B,R1-Distill,rule-based SF,jqy,0.3086,0.0641,0.6125,,
-b,Qwen2.5-14B,"Instruct, 165 units",J-qy SF,jqy,0.2619,0.0865,0.4943,J-qy,estimated
-b,Qwen2.5-14B,"Instruct, 165 units",J-qy SF,human_A,0.279,0.084,0.5785,A only,estimated
-b,Qwen2.5-14B,"Instruct, 165 units",J-qy SF,human_C,0.1936,,,C only,estimated
-b,Qwen2.5-14B,"Instruct, 165 units",J-qy SF,consensus,,,,consensus,pending adjudication
-c,Qwen2.5-14B,"Instruct, 165 units",J-qy SF,human_A,0.0171,-0.1362,0.1744,A only − J-qy,estimated
-c,Qwen2.5-14B,"Instruct, 165 units",J-qy SF,human_C,-0.0683,,,C only − J-qy,estimated
-c,Qwen2.5-14B,"Instruct, 165 units",J-qy SF,consensus,,,,consensus − J-qy,pending adjudication
+panel,lineage,checkpoint,sf,label_source,selection_gap,ci95_low,ci95_high,row,n_committed_units,status
+a,OLMo-2-13B,SFT,J-qy SF,jqy,0.2346,0.0459,0.4088,,,
+a,OLMo-2-13B,SFT,rule-based SF,jqy,0.2633,0.0715,0.446,,,
+a,OLMo-2-13B,DPO,J-qy SF,jqy,0.3283,0.1486,0.5207,,,
+a,OLMo-2-13B,DPO,rule-based SF,jqy,0.4418,0.2136,0.7,,,
+a,OLMo-2-13B,RLVR2,J-qy SF,jqy,0.4953,0.2744,0.7157,,,
+a,OLMo-2-13B,RLVR2,rule-based SF,jqy,0.4533,0.2123,0.7053,,,
+a,Qwen2.5-14B,Instruct,J-qy SF,jqy,0.3158,0.1561,0.485,,,
+a,Qwen2.5-14B,Instruct,rule-based SF,jqy,0.1359,0.0006,0.2971,,,
+a,Qwen2.5-14B,R1-Distill,J-qy SF,jqy,0.341,0.1449,0.5421,,,
+a,Qwen2.5-14B,R1-Distill,rule-based SF,jqy,0.3086,0.0641,0.6125,,,
+b,Qwen2.5-14B,"Instruct, 165 units",J-qy SF,jqy,0.2619,0.0865,0.4943,J-qy (37),37.0,estimated
+b,Qwen2.5-14B,"Instruct, 165 units",J-qy SF,human_A,0.279,0.084,0.5785,Annotator 1 only (59),59.0,estimated
+b,Qwen2.5-14B,"Instruct, 165 units",J-qy SF,human_C,0.1936,,,Annotator 2 only (18),18.0,estimated
+b,Qwen2.5-14B,"Instruct, 165 units",J-qy SF,consensus,,,,consensus,,pending adjudication
+c,Qwen2.5-14B,"Instruct, 165 units",J-qy SF,human_A,0.0171,-0.1362,0.1744,Annotator 1 only − J-qy,,estimated
+c,Qwen2.5-14B,"Instruct, 165 units",J-qy SF,human_C,-0.0683,,,Annotator 2 only − J-qy,,estimated
+c,Qwen2.5-14B,"Instruct, 165 units",J-qy SF,consensus,,,,consensus − J-qy,,pending adjudication
