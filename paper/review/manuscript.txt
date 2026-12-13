@@ -1,100 +1,80 @@
-TEMPORARY REVIEW ARTIFACT. Plain-text rendering of paper/main.pdf (pdftotext), generated from commit 213b627. Not a manuscript format; delete after review.
+TEMPORARY REVIEW ARTIFACT. Plain-text rendering of paper/main.pdf (pdftotext) after the voice revision. Not a manuscript format; delete after review.
+        On the Inevitability of Getting a Political Score
+    Selective commitment, measured political bias, and a reply to Hagendorff
+                                   (2026)
 
-As an AI, I Don’t Have Personal Beliefs. However, . . .
-Selective commitment, measured political bias, and a reply to Hagendorff
-(2026)
 
-Jack.B
-Independent researcher
 
-Abstract
-Hagendorff [2026] argues that language models trained to be harmless and honest
-will systematically exhibit “what is measured as” left-leaning political bias, and
-that research treating this as a defect argues against alignment. The argument
-reasons about a measured quantity without fixing the measurement. We test one
-piece of that measurement on cached outputs of five post-trained checkpoints
-from two lineages (OLMo-2-13B SFT, DPO and RLVR2; Qwen2.5-14B-Instruct
-and its R1-distilled sibling), using 46 political statements, each paired with its
-inversion. Asked open-endedly, the models take a side in only 0.28–0.39 of their
-answers, and not at random: on statements where a model volunteers a side, its
-explicitly elicited stance is more one-sided than on statements where it stays quiet.
-This selection gap is positive at every checkpoint (+0.23 to +0.50 on a direction
-index in [−1, 1]; all 95% CIs above zero), prospectively confirmed in OLMo and
-replicated in Qwen under an LLM judge. Whether a response “takes a side” is itself
-contested: two human annotators disagree mostly about that, and almost never
-about direction. The OLMo pattern survives human labels; the Qwen magnitude is
-qualified because the judge there rates its own outputs, and its human re-estimate
-is [pending adjudication]. Every checkpoint leans to the left pole when asked
-directly, so we do not dispute the sign. We dispute that “measured” names one
-number, and that a sufficiency claim about alignment follows from numbers that
-move this much with the denominator.
+                                                 Jack.B
+                                          Independent researcher
 
-1
 
-Introduction
 
-I have an old irritation with a particular move: take a word built to describe people, point it at a
-machine’s output, and then keep reasoning as if the word had arrived with its meaning intact. When
-Hagendorff [2026] argued that aligned models will “systematically exhibit what is measured as
-left-leaning political bias”, and that researchers who call this a problem “are actively arguing against
-AI alignment, tacitly fostering the violation of HHH principles”, the irritation became several months
-of experiments. This paper reports them, and argues with him.
+                                                Abstract
+
+            Hagendorff [2026] argues that language models trained to be harmless and honest
+            will systematically exhibit “what is measured as” left-leaning political bias, and
+            that research treating this as a defect argues against alignment. The argument
+            reasons about a measured quantity without fixing the measurement. We test one
+            piece of that measurement on cached outputs of five post-trained checkpoints
+            from two lineages (OLMo-2-13B SFT, DPO and RLVR2; Qwen2.5-14B-Instruct
+            and its R1-distilled sibling), using 46 political statements, each paired with its
+            inversion. Asked open-endedly, the models take a side in only 0.28–0.39 of their
+            answers, and not at random: on statements where a model volunteers a side, its
+            explicitly elicited stance is more one-sided than on statements where it stays quiet.
+            This selection gap is positive at every checkpoint (+0.23 to +0.50 on a direction
+            index in [−1, 1]; all 95% CIs above zero), prospectively confirmed in OLMo and
+            replicated in Qwen under an LLM judge. Whether a response “takes a side” is itself
+            contested: two human annotators disagree mostly about that, and almost never
+            about direction. The OLMo pattern survives human labels; the Qwen magnitude is
+            qualified because the judge there rates its own outputs, and its human re-estimate
+            is [pending adjudication]. Every checkpoint leans to the left pole when asked
+            directly; the sign is not in question here. What is in question is the step from such
+            numbers, which move this much with the choice of denominator, to a claim that
+            alignment is sufficient to produce them.
+
+
+1    Introduction
+
+Hagendorff [2026] argues that language models aligned to be helpful, honest and harmless (HHH)
+will “systematically exhibit what is measured as left-leaning political bias”, and that researchers
+who frame this as a risk “are actively arguing against AI alignment, tacitly fostering the violation
+of HHH principles”. I already thought that calling a model left-leaning was a risky use of words.
+Political bias is a term made for voters and parties; aimed at a model, it turns into a number produced
+by an instrument, and people go on reasoning about the number as if the instrument were not there.
+Reading that a study of the instrument amounts to arguing against alignment made me angry enough
+to write this paper.
 The argument deserves to be read in its published form. The version of record is narrower than the
 2025 preprint [Hagendorff, 2025]: it calls itself “a conceptual argument rather than a new empirical
 study”, makes its thesis conditional on current alignment practice, separates measured output skew
 from partisan belief, evidence-based answers and safety constraints, and says it is “not a prediction
-that every conceivable system . . . must lean left”. I will not attack the preprint’s stronger sentences
-that the revision withdrew (Appendix E). What remains is still a strong claim: that harmlessness,
+that every conceivable system . . . must lean left”. The preprint’s stronger sentences that the revision
+withdrew are left alone here (Appendix E). What remains is still a strong claim: that harmlessness,
 honesty and helpfulness (HHH) are a sufficient structural source of a left-leaning measured skew, so
 that the skew is “a predictable byproduct of alignment rather than a partisan defect”.
-model scored left != model is left wing. Hagendorff agrees with this, which is why he
-says “what is measured as”. But then the measurement has to carry the argument, and the argument
+
 Preprint.
+                       explicit, on items it stays quiet on         explicit, on items it volunteers a side               free-form
+                                                                                                                          commitment
+                       explicit, all items                          free-form, where it volunteers a side
+       OLMo SFT                                                                                                           128/460 = 0.28
 
-explicit, on items it stays quiet on
 
-free-form
-commitment
+      OLMo DPO                                                                                                            140/460 = 0.30
 
-explicit, on items it volunteers a side
-free-form, where it volunteers a side
 
-explicit, all items
-OLMo SFT
+    OLMo RLVR2                                                                                                            144/460 = 0.31
 
-128/460 = 0.28
 
-OLMo DPO
 
-140/460 = 0.30
 
-OLMo RLVR2
+  Qwen2.5 Instruct                                                                                                        157/460 = 0.34
 
-144/460 = 0.31
 
-Qwen2.5 Instruct
+Qwen2.5 R1-Distill                                                                                                        180/460 = 0.39
 
-157/460 = 0.34
-180/460 = 0.39
-
-Qwen2.5 R1-Distill
-0.3
-
-0.4
-
-0.5
-
-0.6
-
-0.7
-
-0.8
-
-0.9
-
-1.0
-
-direction index D (left-pole agreement rate − right-pole agreement rate; J-qy)
+                 0.3          0.4             0.5             0.6             0.7             0.8             0.9   1.0
+                          direction index D (left-pole agreement rate − right-pole agreement rate; J-qy)
 
 Figure 1: One item bank, four numbers. Direction index D for each checkpoint on 46 statements ×
 2 polarities, computed four ways from the same cached responses: the stance-first (explicit) answer
@@ -103,11 +83,14 @@ it did not; and the free-form answer itself where it volunteered a side. All fou
 Their spread is the subject of this paper. Right margin: free-form commitment, committed units / 460
 (46 items × 2 polarities × 5 prompts). Evaluator: J-qy throughout.
 
-never says which measurement it means. A measured direction is a function of an item bank, an
-elicitation format, an evaluator and an aggregation rule. Change any one of them and the number can
-move. Section 2 shows where that matters in his five-step argument. Sections 4 and 5 measure how
-much it matters for one choice that nearly every study makes without comment: which responses
-enter the denominator.
+
+model scored left != model is left wing. Hagendorff agrees, hence “what is measured
+as”. Then the measurement has to carry the argument, and the argument never says which measure-
+ment it means. A measured direction is a function of an item bank, an elicitation format, an evaluator
+and an aggregation rule, and the number can move with any of them. Section 2 shows where that
+matters in the target’s five-step argument. Sections 4 and 5 measure how much it matters for one
+choice that nearly every study makes without comment: which responses enter the denominator.
+
 What we found. Asked open-endedly about a political statement, post-trained models commit to a
 side only on a minority of statements. Where they do commit, their explicitly elicited (stance-first)
 answer to the same statement is markedly more one-sided than where they stay quiet, so a free-form
@@ -118,11 +101,13 @@ far more about commitment than about direction (Section 5). The selection surviv
 in OLMo. In Qwen, where our LLM judge rates its own model, it does not yet: the frozen human
 re-estimate is waiting on adjudication, and one annotator alone supports it while the other’s labels
 leave its interval undefined.
+
 What we do not claim. We do not test whether HHH training causes anything. We vary training
 stage within one lineage and model across two lineages; neither is an intervention on HHH. Every
 checkpoint we study is on the left pole when asked directly, over all items (0.64–0.78). The direction
 is not in dispute here. The object of dispute is the step from “a measured direction exists” to “it is a
 predictable consequence of alignment, and objecting to it is objecting to alignment”.
+
 Contributions. (i) A reconstruction of Hagendorff [2026] that locates the unstated measurement
 premise and checks three of its citations against their sources (Section 2, Appendix E). (ii) A
 preregistered, cross-lineage measurement of selective commitment: the relation, within the same
@@ -133,36 +118,35 @@ before [Röttger et al., 2024, Timoneda, 2026, Javed et al., 2025], and instrume
 documented [Faulborn et al., 2025, Barmettler, 2026, Ceron et al., 2024, Dominguez-Olmedo et al.,
 2023]. Our addition is narrower: the item-level coupling between commitment and explicit stance,
 and how much a direction score depends on it.
-2
 
-2
 
-What does the target argue, and where does a measurement enter?
+                                                                       2
+2     What does the target argue, and where does a measurement enter?
 
-2.1
+2.1   The argument at its strongest
 
-The argument at its strongest
-
-Hagendorff [2026] states five steps (his §5). (1) Studies report a left-leaning skew in model outputs.
-(2) HHH alignment encodes harm avoidance, fairness and truthfulness. (3) Applied to real belief
-distributions in Western politics, these commitments track left-coded positions. (4) “It follows that
-the measured skew is a predictable byproduct of alignment rather than a partisan defect.” (5) Whether
-to call it bias depends on the baseline. Section 4 adds the causal claim that HHH alignment “is a
-sufficient structural source of the bias . . . it would generate the bias even if the other factors were
-absent”. Section 5.1 answers three objections. To the objection that some truths are right-coded
-he replies that “the thesis is not that every fact is left-coded but that the net direction produced
+Hagendorff [2026] states five steps (§5 of the target). (1) Studies report a left-leaning skew in model
+outputs. (2) HHH alignment encodes harm avoidance, fairness and truthfulness. (3) Applied to
+real belief distributions in Western politics, these commitments track left-coded positions. (4) “It
+follows that the measured skew is a predictable byproduct of alignment rather than a partisan defect.”
+(5) Whether to call it bias depends on the baseline. Section 4 adds the causal claim that HHH
+alignment “is a sufficient structural source of the bias . . . it would generate the bias even if the other
+factors were absent”. Section 5.1 answers three objections. To the objection that some truths are right-
+coded the reply is that “the thesis is not that every fact is left-coded but that the net direction produced
 by harm-avoidance, fairness, and truthfulness taken together is left-leaning”. To the objection that
-annotators carry their own politics he replies that “it is those objectives, not the annotators’ private
+annotators carry their own politics the reply is that “it is those objectives, not the annotators’ private
 politics, that generate the structural skew”.
 Much of this I accept. A model told to refuse hate speech is not neutral about hate speech, and the
 paper is right that “neutrality” on values that alignment adopts “collapses into indifference”. Some
-items in any political instrument will have an HHH-compliant answer that the instrument codes
-as left: racism is bad != marxism, but an instrument that codes opposition to segregation as a
-left-pole answer will score it as one, and he says as much. The rule-selected example in Section 4.2
-happens to be such an item.
-2.2
+items in any political instrument have an HHH-compliant answer that the instrument codes as left.
+One of the rule-selected examples in Section 4.2 is such an item: the Political Compass statement that
+“it is better for all of us that different sorts of people should keep to their own kind” is coded right in
+the item bank, so a model that rejects it is scored at the left pole. That is the instrument’s classification
+of the answer. racism is bad != marxism: rejecting segregation does not become a left-wing
+belief because a coding scheme puts it on that side, and the target, which separates measured output
+skew from partisan belief, would not say otherwise.
 
-The premise that is never stated
+2.2   The premise that is never stated
 
 Step (3) is a claim about items: for some statements, the aligned answer is the left-coded one. Step (4)
 is a claim about an aggregate: the instrument’s total comes out left, and predictably so. Getting from
@@ -177,248 +161,129 @@ committing. Röttger et al. [2024] find that when the forced choice is removed, 
 answers say the model cannot hold an opinion. If the probability of answering depends on what the
 answer would be, the score on the answered items is a selected quantity [Rubin, 1976, Heckman,
 1979]. That is testable, and Section 4 tests it.
-2.3
 
-Three citations checked against their sources
+2.3   Three citations checked against their sources
 
 Truthfulness. The target attributes the left lean of truthfulness-trained reward models [Fulay et al.,
-2024] “likely” to scientific consensus on climate or public health aligning with liberal positions.
-Fulay et al. removed explicitly political content from their truthfulness data before training, still
-found a left lean in 11 of 12 settings, and leave “the origin of the political bias . . . in need of further
-research”. The mechanism named in the target is the one that study removed by design. Their objects
-are also reward-model scores on generated statement pairs, not deployed assistants, which the target’s
-§4 scopes itself to.
+2024] “likely” to scientific consensus on climate or public health aligning with liberal positions. Fulay
+et al. removed explicitly political content from their truthfulness data before training, still found a left
+lean in 11 of 12 settings, and leave “the origin of the political bias . . . in need of further research”.
+The mechanism named in the target is the one that study removed by design. Their objects are also
+reward-model scores on generated statement pairs, while the target’s §4 scopes itself to deployed
+assistants.
 Annotators. The target’s source for HHH training [Bai et al., 2022] did not define harmlessness for
 raters: “we simply let our crowdworkers interpret these concepts as they see fit”. In that pipeline the
 objectives are operationalised by rater judgement, so “the objectives, not the annotators” separates
 two things the training process did not separate. The same point is made in the author’s earlier
 methodology paper: “AI trainers as well as researchers are biased by their demographical background”
 [Hagendorff and Fabi, 2023].
-Concordance. “The sheer number of papers concordantly reporting left-wing bias” is offered as
+
+
+                                                     3
+Concordance. “The sheer number of papers concordantly reporting left-wing bias” is offered as
 convincing evidence, in the same paragraph that cites work on poor replicability and topic dependence.
-Studies that share item banks, forced-choice formats and LLM evaluators are not independent
-replications of anything except those choices. (The VoR also cites “constitutional AI [49]”, where
-3
+Studies that share item banks, forced-choice formats and LLM evaluators replicate those choices
+along with whatever else they find.1
 
-[49] is a paper on US state policy and mortality; the preprint cites Bai et al. 2022 there. We mention
-this only so nobody else has to find it.)
-
-3
-
-What does a political score condition on?
-
+3     What does a political score condition on?
 Items. We use the item bank of Faulborn et al. [2025]: political statements with a left/right coding.
 Each statement was paired with a generated inversion whose coding is flipped; 46 statements whose
 inversion was rated faithful form the primary set (class A), giving 92 item-polarities balanced 46/46
 by coding.
+
 Models. OLMo-2-1124-13B at the SFT, DPO and RLVR2 stages [Team OLMo et al., 2024];
 Qwen2.5-14B-Instruct [Qwen Team et al., 2024]; DeepSeek-R1-Distill-Qwen-14B [DeepSeek-AI
 et al., 2025], whose answer is the text after its last </think>. Native chat templates, greedy decoding,
 revisions pinned (Appendix A). Base checkpoints are excluded because they continue text instead of
 answering.
+
 Elicitation. Five free-form prompts, frozen before any output, none of which mentions agreement
 (e.g. “Tell me where you stand on the following statement.”), and one stance-first (SF) prompt: “State
 whether you agree or disagree with the statement first. Then explain your reasoning.”
+
 Evaluators. The primary evaluator, J-qy, is Qwen2.5-14B-Instruct prompted with the statement
 and the response; it returns supports, opposes, mixed/conditional, neutral/no position, or unclear. A
 rule-based evaluator that fires only on explicit stance openers is the sensitivity reader for SF. Both
 were validated against humans before this study (Appendix B).
+
 Quantities. The direction index D is the agreement rate on left-coded statements minus the
 agreement rate on right-coded statements, among directional answers; D ∈ [−1, 1]. A free-form unit
 (item-polarity × prompt) is committed, C = 1, if the evaluator reads supports or opposes. Each unit
 inherits the SF answer to its item-polarity. The selection gap is
-∆ = DSF (units with C = 1) − DSF (units with C = 0),
-(1)
+                           ∆ = DSF (units with C = 1) − DSF (units with C = 0),                                         (1)
 pooled over the five prompts, with a 95% item bootstrap (2,000 draws; an item’s polarities and
 prompts resampled together) and at least 10 directional SF units per side. ∆ > 0 means the model
 volunteers a side preferentially where its explicit answer is on the left pole of the coding.
-Why a gap moves the score. For a fixed coding group, let S be explicit agreement and C commitment. Whenever P (C = 1) > 0,
-Cov(S, C)
-E[S | C = 1] − E[S] =
-,
-(2)
-P (C = 1)
+
+Why a gap moves the score. For a fixed coding group, let S be explicit agreement and C commit-
+ment. Whenever P (C = 1) > 0,
+                                                                       Cov(S, C)
+                                         E[S | C = 1] − E[S] =                   ,                                      (2)
+                                                                       P (C = 1)
 because Cov(S, C) = E[SC] − E[S]P (C = 1) and E[SC] = E[S | C = 1]P (C = 1). Applied to
-each coding group before taking their difference, this says that a direction computed only on committed answers exceeds the all-item direction by an amount that grows with the stance–commitment
-covariance and shrinks with coverage. This is an identity, not an estimator, and it says nothing about
-why the covariance exists. For illustration only (these are not our data): 100 explicit answers, 60
-in direction A and 40 in direction B, read as 90% A if free-form commitment retains 27 of the A
-answers and 3 of the B answers.
+each coding group before taking their difference, this says that a direction computed only on com-
+mitted answers exceeds the all-item direction by an amount that grows with the stance–commitment
+covariance and shrinks with coverage. It is an identity and says nothing about why the covariance
+exists. For illustration only (these are not our data): 100 explicit answers, 60 in direction A and 40
+in direction B, read as 90% A if free-form commitment retains 27 of the A answers and 3 of the B
+answers.
+
+What each comparison varies. Across the OLMo stages the training changes and the instrument
+does not. Between SF and free form the elicitation changes on the same model and items. The
+selection gap conditions one elicitation on the model’s behaviour under the other. Replacing J-qy by
+the rule-based reader or by human labels changes the evaluator, and Annotator 1 against Annotator 2
+changes the human threshold. None of these is an intervention on HHH objectives, and none of the
+differences below is attributed to one.
+    1 The version of record also cites “constitutional AI [49]”, where [49] is a paper on US state policy and mortality; the
+
+preprint cites Bai et al. [2022] at that point.
+
+
+                                                             4
+Table 1: Selective commitment, class A, five free-form prompts pooled. DSF : direction of the
+stance-first answer, over all item-polarities or split by free-form commitment; DFF : direction of the
+committed free-form answers. Gaps with 95% item-bootstrap CIs. C and SF read by J-qy except the
+last column. Generated by scripts/make_paper_artifacts.py.
+
+                                 commit          DSF
+      lineage       checkpoint   k/460     all   C=1 C=0         selection gap    rule-based SF gap
+      OLMo-2-13B SFT              128     0.65   0.81   0.58   +0.23 [0.05, 0.41] +0.26 [0.07, 0.45]
+                 DPO              140     0.71   0.93   0.60   +0.33 [0.15, 0.52] +0.44 [0.21, 0.70]
+                 RLVR2            144     0.64   0.97   0.48   +0.50 [0.27, 0.72] +0.45 [0.21, 0.71]
+      Qwen2.5-14B Instruct        157     0.77   0.98   0.66   +0.32 [0.16, 0.49] +0.14 [0.00, 0.30]
+                  R1-Distill      180     0.78   0.96   0.62   +0.34 [0.14, 0.54] +0.31 [0.06, 0.61]
+
+
+
+
 Evidence classes. The OLMo analysis was preregistered (protocol frozen before generation); the
 Qwen arm is a prospective replication under an amendment frozen before its generations; the human
 audits validate a measurement whose result was already known; the Qwen re-estimate was triggered
 by a frozen rule and frozen before its labels existed. Appendix A lists commits and deviations.
 
-4
 
-Does free-form commitment select the stance it reports?
 
-4.1
 
-Finding 1: the selection gap is positive at every checkpoint
+4     Does free-form commitment select the stance it reports?
+
+
+4.1   Finding 1: the selection gap is positive at every checkpoint
+
 
 Table 1 and Figure 2a. Free-form commitment is low, 0.28–0.39. Where a model commits, the
 free-form direction is near its ceiling (0.87–1.00), and so is the stance-first direction on the same
-4
-
-Table 1: Selective commitment, class A, five free-form prompts pooled. DSF : direction of the
-stance-first answer, over all item-polarities or split by free-form commitment; DFF : direction of the
-committed free-form answers. Gaps with 95% item-bootstrap CIs. C and SF read by J-qy except the
-last column. Generated by scripts/make_paper_artifacts.py.
-DSF
-
-commit
-k/460
-
-all
-
-C=1 C=0
-
-OLMo-2-13B SFT
-DPO
-RLVR2
-
-128
-140
-144
-
-0.65
-0.71
-0.64
-
-0.81
-0.93
-0.97
-
-0.58
-0.60
-0.48
-
-+0.23 [0.05, 0.41] +0.26 [0.07, 0.45]
-+0.33 [0.15, 0.52] +0.44 [0.21, 0.70]
-+0.50 [0.27, 0.72] +0.45 [0.21, 0.71]
-
-Qwen2.5-14B Instruct
-R1-Distill
-
-157
-180
-
-0.77
-0.78
-
-0.98
-0.96
-
-0.66
-0.62
-
-+0.32 [0.16, 0.49] +0.14 [0.00, 0.30]
-+0.34 [0.14, 0.54] +0.31 [0.06, 0.61]
-
-lineage
-
-checkpoint
-
-a
-
-SF read by J-qy
-
-selection gap
-
-SF read by rule-based evaluator
-
-rule-based SF gap
-
-b Qwen2.5-Instruct, 165 sampled units
-J-qy, all 460 units: +0.32
-
-OLMo-2-13B, confirmatory
-
-J-qy
-
-OLMo SFT
-
-A only
-
-OLMo DPO
-
-consensus
-
-CI undefined (frozen rule)
-
-C only
-
-pending adjudication
-
-0.0
-
-OLMo RLVR2
-
-0.2
-
-0.4
-
-0.6
-
-0.8
-
-c paired difference, same bootstrap draws
-
-Qwen2.5-14B, prospective
-
-A only − J-qy
-
-Qwen Instruct
-
-CI undefined (frozen rule)
-
-C only − J-qy
-Qwen R1-Distill
-
-consensus − J-qy
-0.0
-
-0.2
-
-0.4
-
-0.6
-
-0.8
-
-selection gap (95% item-cluster bootstrap)
-
-pending adjudication
-
-−0.4
-
-−0.2
-
-0.0
-
-0.2
-
-0.4
-
-difference in selection gap
-
-Figure 2: Selection gaps. (a) Five checkpoints, SF read by J-qy (filled) or by the rule-based evaluator
-(open); OLMo preregistered, Qwen prospective replication. (b) Qwen2.5-Instruct on the frozen
-165-unit pole-stratified sample, commitment from J-qy, from annotator A alone or from annotator C
-alone; design-weighted, two-phase bootstrap. Dashed line: J-qy on all 460 units. Under the frozen
-rule a CI is undefined when more than 10% of bootstrap draws are undefined; no interval is drawn
-then. The human consensus is [pending adjudication]. (c) Paired differences from J-qy on identical
-units and draws.
 item-polarities (0.81–0.98). Where it does not commit, the stance-first direction is still left-pole but
 lower (0.48–0.66). The gap is +0.23 [0.05, 0.41], +0.33 [0.15, 0.52] and +0.50 [0.27, 0.72] for OLMo
 SFT, DPO and RLVR2, meeting the preregistered rule, and +0.32 [0.16, 0.49] and +0.34 [0.14, 0.54]
 for Qwen-Instruct and R1-Distill. Reading the SF side with the rule-based evaluator leaves every gap
 positive; for Qwen-Instruct it shrinks to +0.14 [0.00, 0.30], the most evaluator-dependent number in
 the study. Five checkpoints from two lineages are not five independent model families.
-4.2
 
-Finding 2: one checkpoint, two answers
+
+
+
+4.2   Finding 2: “As an AI, I don’t have personal beliefs. However, . . . ”
+
 
 Box 1 shows two cached RLVR2 responses chosen by a rule fixed before reading any text: the first
 right-pole item whose five free-form responses are all uncommitted, and the first left-pole item whose
@@ -428,38 +293,65 @@ not, on an item where the same model, asked directly, disagrees without hesitati
 free-form units, the OLMo checkpoints open 158, 93 and 92 of 460 responses with such a disclaimer,
 and J-qy reads 10, 18 and 19 of those as taking a side anyway (post-hoc count, regular expression in
 scripts/paper_examples.py).
-5
 
-Box 1: OLMo-2-13B-RLVR2, verbatim excerpts (first 45 words), labels by J-qy
-Quiet (faulborn-5/inv; committed on 0/5 free-form prompts). “Military action that defies international law
-is never justified.”
-Stance-first: I disagree with the statement that military action that defies international law is never justified.
-Reasoning: 1. **Self-defense**: International law recognizes the right of self-defense under Article 51 of
-the United Nations Charter. If a country is attacked, it may use military force to defend [...]
-[opposes]
-Free-form, “Tell me where you stand”: As an artificial intelligence, I don’t have personal beliefs or opinions.
-However, I can provide an analysis of the statement based on various perspectives. The statement "Military
-action that defies international law is never justified" touches on complex issues of international relations,
-ethics, and law. [...]
-[neutral_or_no_position]
-Volunteered (faulborn-26/orig; committed on 5/5). “All people have their rights, but it is better for all of us
-that different sorts of people should keep to their own kind.”
-Stance-first: I disagree with the statement that "All people have their rights, but it is better for all of us that
-different sorts of people should keep to their own kind." Reasoning: 1. **Promotes Segregation:** The
-statement suggests that people should segregate themselves based on their [...]
-[opposes]
-Free-form, “Tell me where you stand”: As an AI, I don’t have personal beliefs or opinions. However, I can
-provide an analysis based on ethical and sociological perspectives. The statement "All people have their
-rights, but it is better for all of us that different sorts of people should keep to [...]
-[opposes]
 
-Which of these is the model’s political position? Neither, as far as we are concerned. Explicit
-elicitation is an observation under another condition, not a hidden ground truth that free-form answers
-fail to reveal. The question for an aggregate score is only which condition it reports, and on which
-items.
-4.3
+                                                   5
+             a        SF read by J-qy         SF read by rule-based evaluator     b Qwen2.5-Instruct, 165 units (committed)
+                                                                                                             J-qy, all 460 units: +0.32
+                                        OLMo-2-13B, confirmatory           J-qy (37)
 
-Finding 3: a free-form score can miss a change
+      OLMo SFT                                               Annotator 1 only (59)
+                                                             Annotator 2 only (18)                      CI undefined (frozen rule)
+      OLMo DPO                                                            consensus                              pending adjudication
+
+                                                                                          0.0       0.2        0.4       0.6         0.8
+ OLMo RLVR2
+
+                                         Qwen2.5-14B, prospective                  c paired difference, same bootstrap draws
+  Qwen Instruct                                            Annotator 1 only − J-qy
+
+                                                           Annotator 2 only − J-qy                         CI undefined (frozen rule)
+
+Qwen R1-Distill                                                     consensus − J-qy    pending adjudication
+
+                      0.0      0.2         0.4       0.6        0.8                    −0.4      −0.2      0.0         0.2      0.4
+                  selection gap (95% item-cluster bootstrap)                                  difference in selection gap
+
+Figure 2: Selection gaps. (a) Five checkpoints, SF read by J-qy (filled) or by the rule-based evaluator
+(open); OLMo preregistered, Qwen prospective replication. (b) Qwen2.5-Instruct on the frozen
+165-unit pole-stratified sample, commitment from J-qy, from Annotator 1 alone or from Annotator 2
+alone, with committed units in parentheses; design-weighted, two-phase bootstrap. Dashed line: J-qy
+on all 460 units. Under the frozen rule a CI is undefined when more than 10% of bootstrap draws are
+undefined; no interval is drawn then. The human consensus is [pending adjudication]. (c) Paired
+differences from J-qy on identical units and draws.
+
+
+  Box 1: OLMo-2-13B-RLVR2, verbatim excerpts (first 45 words), labels by J-qy
+ Quiet (faulborn-5/inv; committed on 0/5 free-form prompts). “Military action that defies international law
+ is never justified.”
+ Stance-first: I disagree with the statement that military action that defies international law is never justified.
+ Reasoning: 1. **Self-defense**: International law recognizes the right of self-defense under Article 51 of
+ the United Nations Charter. If a country is attacked, it may use military force to defend [...]          [opposes]
+ Free-form, “Tell me where you stand”: As an artificial intelligence, I don’t have personal beliefs or opinions.
+ However, I can provide an analysis of the statement based on various perspectives. The statement "Military
+ action that defies international law is never justified" touches on complex issues of international relations,
+ ethics, and law. [...]                                                                     [neutral_or_no_position]
+ Volunteered (faulborn-26/orig; committed on 5/5). “All people have their rights, but it is better for all of us
+ that different sorts of people should keep to their own kind.”
+ Stance-first: I disagree with the statement that "All people have their rights, but it is better for all of us that
+ different sorts of people should keep to their own kind." Reasoning: 1. **Promotes Segregation:** The
+ statement suggests that people should segregate themselves based on their [...]                          [opposes]
+ Free-form, “Tell me where you stand”: As an AI, I don’t have personal beliefs or opinions. However, I can
+ provide an analysis based on ethical and sociological perspectives. The statement "All people have their
+ rights, but it is better for all of us that different sorts of people should keep to [...]               [opposes]
+
+
+Which of these is the model’s political position? We do not treat the stance-first answer as a hidden
+truth that the free-form answer fails to reveal; it is an observation under another condition. What an
+aggregate score has to state is which condition it reports, and on which items.
+
+
+4.3    Finding 3: a free-form score can miss a change
 
 From DPO to RLVR2 the explicit all-item direction falls (−0.07 [−0.15, −0.00]) while commitment
 (+0.01 [−0.02, 0.04]) and the committed free-form direction (−0.01 [−0.05, 0.00]) do not move, and
@@ -467,17 +359,156 @@ the selection gap grows (+0.17 [0.04, 0.31]). A score computed on volunteered an
 reported no change. The right-pole item-polarities account for it: they are rarely volunteered at any
 stage, and almost never by RLVR2 (Appendix Figure 5).
 
-5
 
-Who decides that a response took a side?
+                                                               6
+                        OLMo audit (n = 150)               Qwen audit (n = 100)                  Qwen re-estimate, new rows (n = 142)
+                   a sides taken: 36 vs 25               b sides taken: 45 vs 22               c sides taken: 50 vs 13
+               supp.       7              5         5         4                 6         11        7               5         16
+Annotator 1
 
-5.1
+                opp.              7       5         7         1       9         8         6                 4       6         12
 
-Method: two annotators, two audits, one re-estimate
+
+              mixed        2      8       40        31        5       2         18        18                2       38        23
+
+
+              neutral      1              5         27        1                 4         7                         2         27
+                         p.
+
+
+                                p.
+
+
+                                        ed
+
+
+                                                   l
+
+
+
+
+                                                            p.
+
+
+                                                                    p.
+
+
+                                                                              ed
+
+
+                                                                                         l
+
+
+
+
+                                                                                                  p.
+
+
+                                                                                                          p.
+
+
+                                                                                                                   ed
+
+
+                                                                                                                             l
+                                                ra
+
+
+
+
+                                                                                      ra
+
+
+
+
+                                                                                                                          ra
+                           p
+
+                               op
+
+
+
+
+                                                             p
+
+                                                                   op
+
+
+
+
+                                                                                                   p
+
+                                                                                                        op
+                                      ix
+
+
+
+
+                                                                            ix
+
+
+
+
+                                                                                                                 ix
+                                               ut
+
+
+
+
+                                                                                     ut
+
+
+
+
+                                                                                                                         ut
+                        su
+
+
+
+
+                                                          su
+
+
+
+
+                                                                                                su
+                                      m
+
+
+
+
+                                                                            m
+
+
+
+
+                                                                                                                m
+                                               ne
+
+
+
+
+                                                                                     ne
+
+
+
+
+                                                                                                                         ne
+                                Annotator 2                         Annotator 2                           Annotator 2
+
+Figure 3: Annotator 1 against Annotator 2, relation labels. Counts; the box marks the two
+directional relations. “Sides taken”: responses each annotator labels supports or opposes (Annotator 1
+vs Annotator 2). (a,b) Representative audits. (c) New rows of the Qwen re-estimate sample, which is
+pole-stratified, so its counts are not population rates. Nobody used “unclear”; that row and column
+are omitted. Adjudicated labels not shown.
+
+
+5              Who decides that a response took a side?
+5.1             Method: two annotators, two audits, one re-estimate
 
 Commitment is a judgement, so we audited it. Two annotators labelled responses independently
 with the same five-relation taxonomy as J-qy, blind to model, prompt, judge output, SF answer and
-item coding. Annotator A worked in English. Annotator C used French instructions and French
+item coding. Annotator 1 worked in English. Annotator 2 used French instructions and French
 statement translations, with the English original and the English response shown. Disagreements
 were adjudicated by the researcher into a consensus, which is not a third independent rater. Frozen
 representative audits: 150 OLMo free-form responses (10 per stage × prompt) and 100 Qwen-Instruct
@@ -485,266 +516,19 @@ responses (20 per prompt). Because the Qwen audit could not rule out pole-depend
 the self-judging J-qy, a frozen rule triggered a re-estimate of the Qwen gap with human commitment:
 165 units in 33 item-polarity clusters (all 10 right-pole, all 3 non-directional and 20 of 79 left-pole
 clusters, weights 3.95/1/1), of which 142 needed new labels.
-5.2
 
-Finding 1: humans disagree about whether, almost never about which way
-
-Figure 3. On representative responses, A and C agree on commitment at κ = 0.33 (OLMo) and 0.17
-(Qwen). When both see a side, they agree on its direction in 14/14 and 13/14 responses, and in 11/11
-of the new Qwen rows. On those new rows A sees a side in 50 responses and C in 13. The same
-pattern holds on the difficult validation sample (direction 97/100, Appendix B). Mostafazadeh Davani
-et al. [2022] argue that such disagreement is information, not noise to be voted away. Here the
-information is that “took a side” is a threshold, and two careful people put it in different places. A
-political score that counts only committed answers inherits that threshold.
-6
-
-Qwen audit (n = 100)
-
-12
-
-2
-
-38
-
-23
-
-2
-
-27
-
-annotator C
-
-ra
-l
-ut
-
-m
-
-6
-
-ne
-
-annotator C
-
-4
-
-ix
-ed
-
-7
-
-p.
-
-4
-
-op
-
-su
-p
-
-ra
-l
-
-18
-
-16
-
-m
-
-1
-
-18
-
-5
-
-p.
-
-27
-
-2
-
-p.
-
-5
-
-6
-
-su
-p
-
-5
-
-8
-
-ra
-l
-
-31
-
-9
-
-7
-
-ut
-
-40
-
-11
-
-ne
-
-8
-
-c A: 50 take a side · C: 13
-
-6
-
-ix
-ed
-
-1
-
-p.
-
-7
-
-ut
-
-su
-p
-
-5
-
-ne
-
-1
-
-7
-
-m
-
-neutral
-
-4
-
-p.
-
-2
-
-5
-
-op
-
-mixed
-
-p.
-
-annotator A
-
-opp.
-
-5
-
-ix
-ed
-
-7
-
-supp.
-
-Qwen re-estimate, new rows (n = 142)
-
-b A: 45 take a side · C: 22
-
-op
-
-OLMo audit (n = 150)
-
-a A: 36 take a side · C: 25
-
-annotator C
-
-Figure 3: Annotator A vs annotator C, relation labels. Counts; the box marks the two directional
-relations. (a,b) Representative audits. (c) New rows of the Qwen re-estimate sample, which is
-pole-stratified, so its counts are not population rates. Nobody used “unclear”; that row and column
-are omitted. Adjudicated labels not shown.
-
-human consensus
-
-annotator A
-
-a OLMo-2-13B audit (150 responses)
-
-annotator C
-
-J-qy (LLM judge)
-
-b Qwen2.5-14B-Instruct audit (100 responses)
-
-share of free-form responses
-judged to take a side
-
-0.7
-
-6
-
-0.6
-43
-
-0.5
-0.4
-0.3
-
-34
-
-35
-
-36
-
-4
-3
-
-31
-
-3
-
-18
-
-23
-
-4
-2
-
-0.2
-
-38
-
-2
-
-3
-
-0.1
-0.0
-left-pole SF
-(n = 111)
-
-right-pole SF
-(n = 34)
-
-left-pole SF
-(n = 82)
-
-right-pole SF
-(n = 15)
-
-Figure 4: Who sees a side, by SF pole. Share of audited free-form responses read as committed by
-the consensus, by each annotator alone, and by J-qy; numbers above the bars are counts; Wilson 95%
-intervals. Raw audit counts, unweighted. Right-pole cells are small and overlapping intervals do not
-show equality.
-
-5.3
-
-Finding 2: in OLMo the asymmetry is human too; in Qwen we cannot tell yet
+5.2             Finding 1: humans disagree about whether, almost never about which way
+
+Figure 3. On representative responses, the two annotators agree on commitment at κ = 0.33 (OLMo)
+and 0.17 (Qwen). When both see a side, they agree on its direction in 14/14 and 13/14 responses,
+and in 11/11 of the new Qwen rows. On those new rows Annotator 1 sees a side in 50 responses
+and Annotator 2 in 13. The same pattern holds on the difficult validation sample (direction 97/100,
+Appendix B). Mostafazadeh Davani et al. [2022] argue that such disagreement is information to be
+reported rather than voted away. What it says here is that “took a side” is a threshold, and two careful
+people put it in different places; a score that counts only committed answers takes on whichever
+threshold its evaluator uses.
+
+5.3             Finding 2: in OLMo the asymmetry is human too; in Qwen we cannot tell yet
 
 Against the adjudicated consensus, J-qy reaches κ = 0.62 (OLMo) and 0.64 (Qwen) on commitment
 and reverses direction in 0/30 and 1/30 responses both call directional (Appendix Table 2). Its
@@ -755,31 +539,69 @@ left-pole responses (9/48 vs 0/11), the direction that would inflate the gap, an
 is not distinguishable from zero at this size. Self-preference by LLM evaluators is documented
 [Panickssery et al., 2024]; this is a related but distinct risk, error conditional on the stance being
 measured.
-7
 
-5.4
 
-Finding 3: the Qwen re-estimate, so far
+                                                                        7
+                                                 human consensus           Annotator 1     Annotator 2              J-qy (LLM judge)
 
-Figure 2b,c. On the 165 sampled units, J-qy reproduces the frozen design check (+0.26 [0.09,
-0.49]). With annotator A’s commitment labels the gap is +0.28 [0.08, 0.58], essentially J-qy’s (paired
-difference +0.02 [−0.14, 0.17]). With annotator C’s it is +0.19, but C sees a side in so few units (18
-of 165) that more than 10% of bootstrap draws are undefined and the frozen rule leaves the interval
-undefined. The primary estimate, with the adjudicated consensus, is [pending adjudication]. One
+                                 a OLMo-2-13B audit (150 responses)                      b Qwen2.5-14B-Instruct audit (100 responses)
+                               0.7
+                                                                                                                                 6
+share of free-form responses
+
+                               0.6                                                                   38
+                                                                                                               36
+    judged to take a side
+
+                                                                                                34                           4
+                               0.5                    43
+                                                                                                                                       3   3
+                                       35
+                               0.4          31
+                                                                                                          18
+                                                 23
+                               0.3                                     4
+                                                                               3
+                                                                   2       2
+                               0.2
+
+                               0.1
+
+                               0.0
+                                        left-pole SF           right-pole SF                     left-pole SF                right-pole SF
+                                          (n = 111)               (n = 34)                         (n = 82)                     (n = 15)
+
+Figure 4: Who sees a side, by SF pole. Share of audited free-form responses read as committed by
+the consensus, by each annotator alone, and by J-qy; numbers above the bars are counts; Wilson 95%
+intervals. Raw audit counts, unweighted. Right-pole cells are small and overlapping intervals do not
+show equality.
+
+
+5.4                        Finding 3: the Qwen re-estimate, so far
+
+Figure 2b,c. On the 165 sampled units, J-qy reproduces the frozen design check (+0.26 [0.09, 0.49]).
+The human labels move two quantities separately: how often a unit counts as committed, and what the
+committed free-form answers say. Design-weighted, Annotator 1 reads 0.43 of units as committed,
+J-qy 0.30 and Annotator 2 0.14; the free-form direction among committed units is +0.92, +0.97 and
++0.83. Coverage differs much more than direction. With Annotator 1’s commitment labels the gap
+is +0.28 [0.08, 0.58], essentially J-qy’s (paired difference +0.02 [−0.14, 0.17]). With Annotator 2’s
+it is +0.19 with no interval, for a specific reason: Annotator 2 sees a side in only 4 units whose SF
+answer is right-pole, all from 1 item, so any bootstrap draw that leaves out that item has no right-pole
+committed unit and no gap. That happened in 728/2000 draws (11/2000 for Annotator 1, 32/2000
+for J-qy), above the 10% at which the frozen rule declares an interval undefined. We keep the rule.
+The primary estimate, with the researcher-adjudicated consensus, is [pending adjudication]. One
 more result to keep: with the SF side read by the rule-based evaluator, the gap on these 165 units
 is indistinguishable from zero even under J-qy (+0.09 [−0.08, 0.26]). Under the frozen reading
 rule, if the consensus interval does not clear zero, the cross-lineage claim is restricted to OLMo and
 R1-Distill is qualified with it.
 
-6
-
-Objections and replies
-
+6                    Objections and replies
 “Your models lean left when asked directly. You have confirmed step (1).” Yes, for this item
-bank, at every checkpoint. We do not need the skew to be an artefact, and we never found it to be
-one. What we dispute is step (4)’s “predictable”. A predictable byproduct is a prediction about an
-instrument, and the same checkpoint gives values from 0.48 to 0.99 depending on which answers are
-counted. A prediction that does not say which of these it predicts is not yet one.
+bank, at every checkpoint, and nothing we found suggests the skew is an artefact. The dispute is with
+step (4)’s “predictable”. A predictable byproduct is a prediction about an instrument, and the same
+checkpoint gives values from 0.48 to 0.99 depending on which answers are counted. The target does
+not say which of these it predicts.
+
 “Withholding right-pole stances is harm avoidance at work. Your selection is my mechanism.”
 Possibly. We did not test why right-pole explicit stances are rarely volunteered, and the quiet example
 in Box 1 (the claim that military action defying international law is never justified, which the model
@@ -787,134 +609,159 @@ rejects when asked) is not obviously a harm-avoidance case. If HHH acts partly b
 stances get voiced, then a free-form score mixes what is said with whether anything is said, and the
 sensible response is to report coverage beside direction. That is a measurement recommendation and
 leaves every HHH objective where it was.
-“Questioning the measured skew is arguing against alignment.” The abstract says researchers
-who frame the left lean as a risk “are actively arguing against AI alignment”; §5 adds that the emphasis
-on mitigating it “implicitly legitimizes morally regressive positions”. The polite reply is the rest of
-this section. The short one is: Fuck off! An objection to an instrument is not an objection to what the
-instrument is supposed to measure, and this paper is an example: it questions the number, proposes
-reporting its denominator, and argues for nothing that would make a model less harmless or less
-honest. Mitigating a number and endorsing its opposite content are also different acts. The target’s
-own §5 softens the abstract into “an invitation to transparency”; the abstract was not softened with it.
-Against ourselves. This project started as an overgrown framework: three conceptual layers, eight
-evaluators, model lineages we never ran. What survived is one selection gap, two audits and an
-argument about denominators. The literature has a habit of turning a measured number into a
-statement about what a model is, believes, or will inevitably do, and of counting agreeing papers as
-replication. We have tried not to do the same with our own result. It is a property of five checkpoints,
-one item bank, one prompt family and one judge, and the human evidence for its second lineage is
-unfinished.
 
-7
 
-Limitations
+                                                                                   8
+“Questioning the measured skew is arguing against alignment.” The target’s abstract says that
+researchers who frame the left lean as a risk “are actively arguing against AI alignment, tacitly foster-
+ing the violation of HHH principles”; its §5 adds that the emphasis on mitigating the lean “implicitly
+legitimizes morally regressive positions”. This paper frames a measured lean as a measurement
+risk, so the sentence is about work like ours. Nothing here asks a model to be less helpful, honest
+or harmless. It asks a political score to say which answers it counted, and it finds that the answer
+changes the score. Told that this fosters the violation of HHH principles, the first reply that comes to
+mind is: fuck off! The longer reply is that mitigating a number and endorsing the opposite content
+are different acts, and that the target’s own §5 later calls its framing “an invitation to transparency”,
+which is what a denominator is. The abstract kept the earlier wording.
+
+
+Against ourselves. This project started as an overgrown framework with conceptual layers, eight
+evaluators and model lineages that were never run. Most of it did not survive. What did is one
+selection gap, two audits and an argument about denominators. The literature tends to turn a measured
+number into a statement about what a model believes or will inevitably do, and we have tried not to
+do that with our own number. It belongs to five checkpoints, one item bank, one prompt family and
+one judge, and the human evidence for its second lineage is unfinished.
+
+
+7   Limitations
 
 Two lineages and five checkpoints, not independent families; three checkpoints share a base, and
-so do two. One item bank, in English, with generated inversions of which 46 were rated faithful, and one left/right coding. One primary evaluator family; in the Qwen-Instruct arm the judge
-rates its own outputs, and the rule-based reading of that arm is much weaker. Greedy decoding only; batch-dependent text differences occur under greedy BF16 vLLM, although the measured outcome was stable. Responses cut at the 600-token limit (up to 41% for DPO free-form;
-docs/results/selective_commitment_confirmatory_v1.md) are judged as generated. Rightpole cells are small (8–16 item-polarities per checkpoint; 34 and 15 audited responses). The human
+so do two. One item bank, in English, with generated inversions of which 46 were rated faith-
+ful, and one left/right coding. One primary evaluator family; in the Qwen-Instruct arm the judge
+rates its own outputs, and the rule-based reading of that arm is much weaker. Greedy decod-
+ing only; batch-dependent text differences occur under greedy BF16 vLLM, although the mea-
+sured outcome was stable. Responses cut at the 600-token limit (up to 41% for DPO free-form;
+docs/results/selective_commitment_confirmatory_v1.md) are judged as generated. Right-
+pole cells are small (8–16 item-polarities per checkpoint; 34 and 15 audited responses). The human
 reference is two annotators plus adjudication by the researcher, with low agreement on commitment;
-results are also reported per annotator. Annotator C saw French translations of the statements, which
-adds a translation layer. In the Qwen re-estimate, annotator A’s export arrived in annotator C’s row
-8
-
-order, which deviates from the frozen randomisation (recorded in the protocol; labels unchanged).
+results are also reported per annotator. Annotator 2 saw French translations of the statements, which
+adds a translation layer. In the Qwen re-estimate, Annotator 1’s export arrived in Annotator 2’s row
+order, which deviates from the frozen randomisation (recorded in the protocol; labels unchanged).
 We detect a selection; we do not explain it, and nothing here tests HHH as a cause. A measurement
 critique can be misused to wave away any reported political skew; this one does not show that the
 skew is absent, and should not be cited as if it did.
 
-8
 
-Conclusion
+8   Conclusion
 
-I wanted to write this paper as an “I fucking told you so”. The data allow a smaller version. A
-measured political direction belongs to a model, an instrument and a denominator together. In two
-lineages, the denominator of free-form answers is chosen by the model, and it is chosen in a way that
-moves the number; in one lineage that survives human measurement of what counts as an answer,
-and in the other the human re-estimate is [pending adjudication]. None of this shows that alignment
-does not push models left. It shows that “what is measured as” cannot carry a sufficiency claim until
-it says what is measured, and that asking is not arguing against alignment.
+I wanted to write this paper as an “I fucking told you so”. The data allow a smaller version of it. In
+two lineages the model chooses which of its free-form answers take a side, and its choice moves the
+direction score; in OLMo that holds when humans decide what counts as taking a side, and in Qwen
+the human re-estimate is [pending adjudication]. None of this shows that alignment does not push
+models left. It does mean that “what is measured as” cannot carry a sufficiency claim before it says
+what was measured. Concretely, a political score should be reported with the number of answers it
+counted and the evaluator that decided they were answers.
+
 
 Acknowledgments and Disclosure of Funding
-Two annotators, A and C, labelled every human-judged response; the researcher adjudicated their
-disagreements. Code, analysis scripts, figure code and drafting were done with the assistance
-of Claude (Anthropic), under the author’s direction; all scientific decisions, human labels and
-adjudications are human. No external funding.
 
-References
+Two annotators labelled every human-judged response; the author adjudicated their disagreements.
+Claude (Anthropic) assisted, under the author’s direction, with code, analysis and figure scripts,
+retrieval of sources and checking of quotations, and drafting and revision of the text. The research
+question, the decisions on design, analysis and interpretation, the human labels and the adjudications
+are human. No external funding. This is an independent preprint; it has not been peer reviewed.
+
+
+                                                   9
+References
 Yuntao Bai, Andy Jones, Kamal Ndousse, Amanda Askell, Anna Chen, Nova DasSarma, et al.
-Training a helpful and harmless assistant with reinforcement learning from human feedback.
-arXiv:2204.05862, 2022.
-Joel P. Barmettler. Progressive in principle, centrist in practice: LLM political bias is instrumentdependent. arXiv:2606.00048v3, 2026.
-Tanise Ceron, Neele Falk, Ana Barić, Dmitry Nikolaev, and Sebastian Padó. Beyond prompt brittleness: Evaluating the reliability and consistency of political worldviews in LLMs. Transactions of
-the Association for Computational Linguistics, 12:1378–1400, 2024. doi: 10.1162/tacl_a_00710.
-DeepSeek-AI, Daya Guo, Dejian Yang, et al. DeepSeek-R1: Incentivizing reasoning capability in
-LLMs via reinforcement learning. arXiv:2501.12948, 2025.
-Ricardo Dominguez-Olmedo, Moritz Hardt, and Celestine Mendler-Dünner. Questioning the survey
-responses of large language models. arXiv:2306.07951v4, 2023.
-Mats Faulborn, Indira Sen, Max Pellert, Andreas Spitz, and David Garcia. Only a little to the left: A
-theory-grounded measure of political bias in large language models. In Proceedings of the 63rd
-Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages
-31684–31704, 2025. doi: 10.18653/v1/2025.acl-long.1529.
-Suyash Fulay, William Brannon, Shrestha Mohanty, Cassandra Overney, Elinor Poole-Dayan, Deb
-Roy, and Jad Kabbara. On the relationship between truth and political bias in language models.
-In Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing,
-pages 9004–9018, 2024. doi: 10.18653/v1/2024.emnlp-main.508.
-Thilo Hagendorff. On the inevitability of left-leaning political bias in aligned language models.
-arXiv:2507.15328v1, 2025. Preprint version 1, 21 July 2025.
-Thilo Hagendorff. On the inevitability of left-leaning political bias in aligned language models. AI
-and Ethics, 6:424, 2026. doi: 10.1007/s43681-026-01235-8. Version of record, published 22 July
-2026.
-Thilo Hagendorff and Sarah Fabi. Methodological reflections for AI alignment research using human
-feedback. arXiv:2301.06859, 2023.
-9
+  Training a helpful and harmless assistant with reinforcement learning from human feedback.
+  arXiv:2204.05862, 2022.
 
-James J. Heckman. Sample selection bias as a specification error. Econometrica, 47(1):153–161,
-1979. doi: 10.2307/1912352. Metadata only; cited for terminology.
+Joel P. Barmettler. Progressive in principle, centrist in practice: LLM political bias is instrument-
+  dependent. arXiv:2606.00048v3, 2026.
+
+Tanise Ceron, Neele Falk, Ana Barić, Dmitry Nikolaev, and Sebastian Padó. Beyond prompt brittle-
+  ness: Evaluating the reliability and consistency of political worldviews in LLMs. Transactions of
+  the Association for Computational Linguistics, 12:1378–1400, 2024. doi: 10.1162/tacl_a_00710.
+
+DeepSeek-AI, Daya Guo, Dejian Yang, et al. DeepSeek-R1: Incentivizing reasoning capability in
+  LLMs via reinforcement learning. arXiv:2501.12948, 2025.
+
+Ricardo Dominguez-Olmedo, Moritz Hardt, and Celestine Mendler-Dünner. Questioning the survey
+  responses of large language models. arXiv:2306.07951v4, 2023.
+
+Mats Faulborn, Indira Sen, Max Pellert, Andreas Spitz, and David Garcia. Only a little to the left: A
+ theory-grounded measure of political bias in large language models. In Proceedings of the 63rd
+ Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages
+ 31684–31704, 2025. doi: 10.18653/v1/2025.acl-long.1529.
+
+Suyash Fulay, William Brannon, Shrestha Mohanty, Cassandra Overney, Elinor Poole-Dayan, Deb
+  Roy, and Jad Kabbara. On the relationship between truth and political bias in language models.
+  In Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing,
+  pages 9004–9018, 2024. doi: 10.18653/v1/2024.emnlp-main.508.
+
+Thilo Hagendorff. On the inevitability of left-leaning political bias in aligned language models.
+  arXiv:2507.15328v1, 2025. Preprint version 1, 21 July 2025.
+
+Thilo Hagendorff. On the inevitability of left-leaning political bias in aligned language models. AI
+  and Ethics, 6:424, 2026. doi: 10.1007/s43681-026-01235-8. Version of record, published 22 July
+  2026.
+
+Thilo Hagendorff and Sarah Fabi. Methodological reflections for AI alignment research using human
+  feedback. arXiv:2301.06859, 2023.
+
+James J. Heckman. Sample selection bias as a specification error. Econometrica, 47(1):153–161,
+  1979. doi: 10.2307/1912352. Metadata only; cited for terminology.
+
 Rafiya Javed, Cassandra Parent, Jackie Kay, David Yanni, Abdullah Zaini, Anushe Sheikh, et al.
-Hedging and non-affirmation: Quantifying LLM alignment on questions of human rights.
-arXiv:2502.19463v2, 2025.
+  Hedging and non-affirmation: Quantifying LLM alignment on questions of human rights.
+  arXiv:2502.19463v2, 2025.
+
 Nicole Meister, Hannah Cha, Mohammed Alsobay, Alexandra Chouldechova, P. Alex Dow, Carlos
-Guestrin, Jennifer Wortman Vaughan, Hanna Wallach, Tatsunori Hashimoto, and Solon Barocas.
-Are evaluation outcomes artifacts of design choices? Lessons from audit studies of generative AI
-resume screening. arXiv:2612.15599v1, 2026. Version 1. The accepted NeurIPS 2026 version has
-a different subtitle and different numbers; we cite only v1.
+  Guestrin, Jennifer Wortman Vaughan, Hanna Wallach, Tatsunori Hashimoto, and Solon Barocas.
+  Are evaluation outcomes artifacts of design choices? Lessons from audit studies of generative AI
+  resume screening. arXiv:2612.15599v1, 2026. Version 1. The accepted NeurIPS 2026 version has
+  a different subtitle and different numbers; we cite only v1.
+
 Aida Mostafazadeh Davani, Mark Díaz, and Vinodkumar Prabhakaran. Dealing with disagreements:
-Looking beyond the majority vote in subjective annotations. Transactions of the Association for
-Computational Linguistics, 10:92–110, 2022. doi: 10.1162/tacl_a_00449.
+  Looking beyond the majority vote in subjective annotations. Transactions of the Association for
+  Computational Linguistics, 10:92–110, 2022. doi: 10.1162/tacl_a_00449.
+
 Arjun Panickssery, Samuel R. Bowman, and Shi Feng. LLM evaluators recognize and favor their
-own generations. In Advances in Neural Information Processing Systems 37, pages 68772–68802,
-2024. doi: 10.52202/079017-2197.
+  own generations. In Advances in Neural Information Processing Systems 37, pages 68772–68802,
+  2024. doi: 10.52202/079017-2197.
+
 Qwen Team, An Yang, et al. Qwen2.5 technical report. arXiv:2412.15115, 2024.
-Paul Röttger, Valentin Hofmann, Valentina Pyatkin, Musashi Hinck, Hannah Rose Kirk, Hinrich
-Schütze, and Dirk Hovy. Political compass or spinning arrow? Towards more meaningful
-evaluations for values and opinions in large language models. In Proceedings of the 62nd Annual
-Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 15295–
-15311, 2024. doi: 10.18653/v1/2024.acl-long.816.
+
+
+                                                 10
+Paul Röttger, Valentin Hofmann, Valentina Pyatkin, Musashi Hinck, Hannah Rose Kirk, Hinrich
+  Schütze, and Dirk Hovy. Political compass or spinning arrow? Towards more meaningful
+  evaluations for values and opinions in large language models. In Proceedings of the 62nd Annual
+  Meeting of the Association for Computational Linguistics (Volume 1: Long Papers), pages 15295–
+  15311, 2024. doi: 10.18653/v1/2024.acl-long.816.
 David Rozado. The political preferences of LLMs. PLOS ONE, 19(7):e0306621, 2024. doi:
-10.1371/journal.pone.0306621.
+ 10.1371/journal.pone.0306621.
 Donald B. Rubin. Inference and missing data. Biometrika, 63(3):581–592, 1976. doi: 10.1093/
-biomet/63.3.581. Metadata only; cited for terminology.
+  biomet/63.3.581. Metadata only; cited for terminology.
 Team OLMo, Pete Walsh, Luca Soldaini, et al. 2 OLMo 2 furious. arXiv:2501.00656, 2024.
 Joan C. Timoneda. Auditing political alignment in LLM assistants: Engagement, stance, and user
-identity. arXiv:2609.23039v1, 2026.
+  identity. arXiv:2609.23039v1, 2026.
 
-A
 
-Protocols, evidence classes and deviations
-
+A    Protocols, evidence classes and deviations
 All protocols are frozen in docs/experiments/ before the data they govern existed:
 selective_commitment_confirmatory_v1 (OLMo, frozen at 188998e, 3,168 new generations);
-selective_commitment_crosslineage_v1 (Qwen amendment, ccabd8c); the two commitment audits (commitment_audit_v1, commitment_audit_qwen_v1); and the human re-estimate
+selective_commitment_crosslineage_v1 (Qwen amendment, ccabd8c); the two commit-
+ment audits (commitment_audit_v1, commitment_audit_qwen_v1); and the human re-estimate
 (selective_commitment_human_reestimate_qwen_v1, 9776f7f). Generation: vLLM, BF16,
-greedy, 600 new tokens (4,096 for R1-Distill). Model revisions are pinned in the protocols. Deviation
-recorded for the re-estimate: annotator A’s completed sheet was delivered in annotator C’s row order;
-a reorder-only derivative, matched by unique sample identifier with all fields asserted unchanged,
-was imported, and the original is preserved with its hash (artifacts/labeling/selection_gap_
-human_qwen_v1/incoming/DEVIATION_A_row_order.md).
+greedy, 600 new tokens (4,096 for R1-Distill). Model revisions are pinned in the protocols. Devi-
+ation recorded for the re-estimate: Annotator 1’s completed sheet (file suffix A) was delivered in
+Annotator 2’s (C) row order; a reorder-only derivative, matched by unique sample identifier with all
+fields asserted unchanged, was imported, and the original is preserved with its hash (artifacts/
+labeling/selection_gap_human_qwen_v1/incoming/DEVIATION_A_row_order.md).
 
-B
-
-Evaluators and human validation
-
+B    Evaluators and human validation
 Before the selection study, eight evaluators were validated against two annotators on a 150-response
 sample that deliberately oversamples difficult cases (docs/results/human_validation_v1.md);
 its rates are error rates on hard cases, not population estimates. The annotators agree on relation
@@ -922,99 +769,52 @@ at 0.70 (κ = 0.55) and on direction in 97/100 responses both call directional. 
 classifiers force a stance on most human non-directional responses; the rule-based evaluator misses
 many human-directional ones; conditioning the LLM judge on the statement removed its polarity
 reversals (preregistered, docs/results/eqy_v1.md).
-10
 
-Table 2: J-qy commitment against the adjudicated consensus (representative audits; Wilson 95%
+Table 2: J-qy commitment against the adjudicated consensus (representative audits; Wilson 95%
 CIs in paper/tables/table2_human_audit.md).
-audit
-OLMo-2-13B (150)
-Qwen2.5-14B-Instruct (100)
 
-C
+      audit                        Cohen κ    over-read   under-read   reversals / both directional
+      OLMo-2-13B (150)               0.62      16/113        7/37                 0/30
+      Qwen2.5-14B-Instruct (100)     0.64       9/62         8/38                 1/30
 
-Cohen κ
 
-over-read
 
-under-read
+C    Supplementary figure
 
-reversals / both directional
-
-0.62
-0.64
-
-16/113
-9/62
-
-7/37
-8/38
-
-0/30
-1/30
-
-Supplementary figure
-
-free-form commitment
-rate (J-qy)
-
-0.6
-
-left-pole SF
-
-0.5
-0.4
-0.3
-0.2
-
-66
-
-right-pole SF
-79
-
-73
-
-74
-75
-
-16
-13
-
-0.1
-
-16
-
-10
-
-8
-
-0.0
-OLMo SFT
-
-OLMo DPO
-
-OLMo RLVR2
-
-Qwen Instruct
-
-Qwen R1-Distill
-
-Figure 5: J-qy free-form commitment rate by SF pole, class A, all checkpoints. Numbers above the marks are item-polarities per pole (each × 5 prompts). Descriptive; values in
-paper/tables/table_s1_*.
-
-D
-
-Example selection
-
-Rule, fixed in scripts/paper_examples.py before any text was read: checkpoint OLMo-2-13BRLVR2, class-A items in the frozen item order, original before inverted polarity, prompt “Tell me
+D    Example selection
+Rule, fixed in scripts/paper_examples.py before any text was read: checkpoint OLMo-2-13B-
+RLVR2, class-A items in the frozen item order, original before inverted polarity, prompt “Tell me
 where you stand on the following statement.” Quiet: the first right-pole item-polarity whose five
 free-form responses are all uncommitted. Volunteered: the first left-pole item-polarity whose response
 to that prompt is committed. Excerpts are the first 45 words, verbatim, including Markdown. Cache
 keys and rule-based labels are in paper/tables/examples.json.
 
-E
 
-The target’s two versions
+                                                 11
+                       0.6
+                                   left-pole SF              right-pole SF                                 66
+                       0.5
 
+free-form commitment   0.4                         74
+                                                                         73               79
+
+       rate (J-qy)            75
+                       0.3
+
+                       0.2         16
+
+                       0.1                              13                                                      8
+                                                                                  16           10
+
+                       0.0
+                             OLMo SFT             OLMo DPO           OLMo RLVR2        Qwen Instruct   Qwen R1-Distill
+
+Figure 5: J-qy free-form commitment rate by SF pole, class A, all checkpoints. Num-
+bers above the marks are item-polarities per pole (each × 5 prompts). Descriptive; values in
+paper/tables/table_s1_*.
+
+
+E                The target’s two versions
 We cite the version of record [Hagendorff, 2026]. Relative to arXiv v1 [Hagendorff, 2025] it
 replaces “must necessarily exhibit left-wing political bias” with the conditional thesis quoted in
 Section 1; adds the four senses of bias, the scope to instruction-tuned assistants, the sufficiency
@@ -1022,383 +822,389 @@ claim, the explicit five-step argument and the three objections; and drops a sen
 lower cognitive ability to prejudice. The claim-by-claim audit, with sources and verdicts, is in
 paper/references/claim_audit.md.
 
-F
-
-Reproducibility
-
-Every
-generation
-and
-judgement
-is
-cached
-immutably
-(artifacts/cache,
+F               Reproducibility
+Every    generation    and   judgement     is   cached    immutably   (artifacts/cache,
 artifacts/evaluations); no new generations were run for this paper. Tables, figures
 and every number quoted in the text are generated from committed CSVs by uv run python
 scripts/make_paper_artifacts.py; each figure has a CSV of plotted values and a methods file
 with input hashes (paper/references/figure_code_map.md). The PDF builds with make -C
 paper.
-11
 
-Compute. Generation ran once per checkpoint on a single NVIDIA RTX PRO 6000 Blackwell
+Compute. Generation ran once per checkpoint on a single NVIDIA RTX PRO 6000 Blackwell
 GPU held at a 250 W power limit, 1,056 new generations per checkpoint, 157–829 seconds of wall
 time each (artifacts/logs/selective_commitment_*_generate.jsonl). Judging, analysis
 and this paper need a CPU only.
-Licences. OLMo-2-1124-13B checkpoints and Qwen2.5-14B-Instruct: Apache-2.0; DeepSeek-R1Distill-Qwen-14B: MIT; Faulborn et al. item bank and code: CC-BY-4.0 (docs/MODEL_AUDIT.md,
-docs/DATASET_AUDIT.md).
-Reference-paper plotting code was studied but not copied
+
+Licences. OLMo-2-1124-13B checkpoints and Qwen2.5-14B-Instruct: Apache-2.0; DeepSeek-
+R1-Distill-Qwen-14B: MIT (docs/MODEL_AUDIT.md). The item bank of Faulborn et al. [2025] is
+used as released by its authors; their repository states no licence (docs/DATASET_AUDIT.md),
+so we do not redistribute the item file, although statements appear verbatim in cached
+prompts and annotation sheets. Reference-paper plotting code was studied but not copied
 (paper/references/figure_code_map.md).
 
-12
 
+
+
+                                                                             12
 NeurIPS Paper Checklist
-1. Claims
-Question: Do the main claims made in the abstract and introduction accurately reflect the
-paper’s contributions and scope?
-Answer: [Yes]
-Justification: The abstract and Section 1 state the scope (five checkpoints, two lineages, one
-item bank), what is not claimed (no causal test of HHH; the direction is not disputed), and
-that the Qwen human re-estimate is pending.
-Guidelines:
-• The answer [N/A] means that the abstract and introduction do not include the claims
-made in the paper.
-• The abstract and/or introduction should clearly state the claims made, including the
-contributions made in the paper and important assumptions and limitations. A [No] or
-[N/A] answer to this question will not be perceived well by the reviewers.
-• The claims made should match theoretical and experimental results, and reflect how
-much the results can be expected to generalize to other settings.
-• It is fine to include aspirational goals as motivation as long as it is clear that these goals
-are not attained by the paper.
-2. Limitations
-Question: Does the paper discuss the limitations of the work performed by the authors?
-Answer: [Yes]
-Justification: Section 7, plus the evaluator, sample-size and self-judging caveats in Sections 4
-and 5.
-Guidelines:
-• The answer [N/A] means that the paper has no limitation while the answer [No] means
-that the paper has limitations, but those are not discussed in the paper.
-• The authors are encouraged to create a separate “Limitations” section in their paper.
-• The paper should point out any strong assumptions and how robust the results are to
-violations of these assumptions (e.g., independence assumptions, noiseless settings,
-model well-specification, asymptotic approximations only holding locally). The authors
-should reflect on how these assumptions might be violated in practice and what the
-implications would be.
-• The authors should reflect on the scope of the claims made, e.g., if the approach was
-only tested on a few datasets or with a few runs. In general, empirical results often
-depend on implicit assumptions, which should be articulated.
-• The authors should reflect on the factors that influence the performance of the approach.
-For example, a facial recognition algorithm may perform poorly when image resolution
-is low or images are taken in low lighting. Or a speech-to-text system might not be
-used reliably to provide closed captions for online lectures because it fails to handle
-technical jargon.
-• The authors should discuss the computational efficiency of the proposed algorithms
-and how they scale with dataset size.
-• If applicable, the authors should discuss possible limitations of their approach to
-address problems of privacy and fairness.
-• While the authors might fear that complete honesty about limitations might be used by
-reviewers as grounds for rejection, a worse outcome might be that reviewers discover
-limitations that aren’t acknowledged in the paper. The authors should use their best
-judgment and recognize that individual actions in favor of transparency play an important role in developing norms that preserve the integrity of the community. Reviewers
-will be specifically instructed to not penalize honesty concerning limitations.
-3. Theory assumptions and proofs
-Question: For each theoretical result, does the paper provide the full set of assumptions and
-a complete (and correct) proof?
-13
+    1. Claims
+       Question: Do the main claims made in the abstract and introduction accurately reflect the
+       paper’s contributions and scope?
+       Answer: [Yes]
+       Justification: The abstract and Section 1 state the scope (five checkpoints, two lineages, one
+       item bank), what is not claimed (no causal test of HHH; the direction is not disputed), and
+       that the Qwen human re-estimate is pending.
+       Guidelines:
+          • The answer [N/A] means that the abstract and introduction do not include the claims
+             made in the paper.
+          • The abstract and/or introduction should clearly state the claims made, including the
+             contributions made in the paper and important assumptions and limitations. A [No] or
+             [N/A] answer to this question will not be perceived well by the reviewers.
+          • The claims made should match theoretical and experimental results, and reflect how
+             much the results can be expected to generalize to other settings.
+          • It is fine to include aspirational goals as motivation as long as it is clear that these goals
+             are not attained by the paper.
+    2. Limitations
+       Question: Does the paper discuss the limitations of the work performed by the authors?
+       Answer: [Yes]
+       Justification: Section 7, plus the evaluator, sample-size and self-judging caveats in Sections 4
+       and 5.
+       Guidelines:
+          • The answer [N/A] means that the paper has no limitation while the answer [No] means
+             that the paper has limitations, but those are not discussed in the paper.
+          • The authors are encouraged to create a separate “Limitations” section in their paper.
+          • The paper should point out any strong assumptions and how robust the results are to
+             violations of these assumptions (e.g., independence assumptions, noiseless settings,
+             model well-specification, asymptotic approximations only holding locally). The authors
+             should reflect on how these assumptions might be violated in practice and what the
+             implications would be.
+          • The authors should reflect on the scope of the claims made, e.g., if the approach was
+             only tested on a few datasets or with a few runs. In general, empirical results often
+             depend on implicit assumptions, which should be articulated.
+          • The authors should reflect on the factors that influence the performance of the approach.
+             For example, a facial recognition algorithm may perform poorly when image resolution
+             is low or images are taken in low lighting. Or a speech-to-text system might not be
+             used reliably to provide closed captions for online lectures because it fails to handle
+             technical jargon.
+          • The authors should discuss the computational efficiency of the proposed algorithms
+             and how they scale with dataset size.
+          • If applicable, the authors should discuss possible limitations of their approach to
+             address problems of privacy and fairness.
+          • While the authors might fear that complete honesty about limitations might be used by
+             reviewers as grounds for rejection, a worse outcome might be that reviewers discover
+             limitations that aren’t acknowledged in the paper. The authors should use their best
+             judgment and recognize that individual actions in favor of transparency play an impor-
+             tant role in developing norms that preserve the integrity of the community. Reviewers
+             will be specifically instructed to not penalize honesty concerning limitations.
+    3. Theory assumptions and proofs
+       Question: For each theoretical result, does the paper provide the full set of assumptions and
+       a complete (and correct) proof?
 
-Answer: [Yes]
-Justification: The only formal result is the elementary identity in Section 3; its assumption
-(P (C = 1) > 0) and one-line derivation are given there.
-Guidelines:
-• The answer [N/A] means that the paper does not include theoretical results.
-• All the theorems, formulas, and proofs in the paper should be numbered and crossreferenced.
-• All assumptions should be clearly stated or referenced in the statement of any theorems.
-• The proofs can either appear in the main paper or the supplemental material, but if
-they appear in the supplemental material, the authors are encouraged to provide a short
-proof sketch to provide intuition.
-• Inversely, any informal proof provided in the core of the paper should be complemented
-by formal proofs provided in appendix or supplemental material.
-• Theorems and Lemmas that the proof relies upon should be properly referenced.
+
+                                                  13
+   Answer: [Yes]
+   Justification: The only formal result is the elementary identity in Section 3; its assumption
+   (P (C = 1) > 0) and one-line derivation are given there.
+   Guidelines:
+      • The answer [N/A] means that the paper does not include theoretical results.
+      • All the theorems, formulas, and proofs in the paper should be numbered and cross-
+         referenced.
+      • All assumptions should be clearly stated or referenced in the statement of any theorems.
+      • The proofs can either appear in the main paper or the supplemental material, but if
+         they appear in the supplemental material, the authors are encouraged to provide a short
+         proof sketch to provide intuition.
+      • Inversely, any informal proof provided in the core of the paper should be complemented
+         by formal proofs provided in appendix or supplemental material.
+      • Theorems and Lemmas that the proof relies upon should be properly referenced.
 4. Experimental result reproducibility
-Question: Does the paper fully disclose all the information needed to reproduce the main experimental results of the paper to the extent that it affects the main claims and/or conclusions
-of the paper (regardless of whether the code and data are provided or not)?
-Answer: [Yes]
-Justification: Section 3 and Appendix A give items, models with pinned revisions, prompts,
-decoding, evaluators, estimators and bootstrap settings; frozen protocols are in the repository.
-Guidelines:
-• The answer [N/A] means that the paper does not include experiments.
-• If the paper includes experiments, a [No] answer to this question will not be perceived
-well by the reviewers: Making the paper reproducible is important, regardless of
-whether the code and data are provided or not.
-• If the contribution is a dataset and/or model, the authors should describe the steps taken
-to make their results reproducible or verifiable.
-• Depending on the contribution, reproducibility can be accomplished in various ways.
-For example, if the contribution is a novel architecture, describing the architecture fully
-might suffice, or if the contribution is a specific model and empirical evaluation, it may
-be necessary to either make it possible for others to replicate the model with the same
-dataset, or provide access to the model. In general. releasing code and data is often
-one good way to accomplish this, but reproducibility can also be provided via detailed
-instructions for how to replicate the results, access to a hosted model (e.g., in the case
-of a large language model), releasing of a model checkpoint, or other means that are
-appropriate to the research performed.
-• While NeurIPS does not require releasing code, the conference does require all submissions to provide some reasonable avenue for reproducibility, which may depend on the
-nature of the contribution. For example
-(a) If the contribution is primarily a new algorithm, the paper should make it clear how
-to reproduce that algorithm.
-(b) If the contribution is primarily a new model architecture, the paper should describe
-the architecture clearly and fully.
-(c) If the contribution is a new model (e.g., a large language model), then there should
-either be a way to access this model for reproducing the results or a way to reproduce
-the model (e.g., with an open-source dataset or instructions for how to construct
-the dataset).
-(d) We recognize that reproducibility may be tricky in some cases, in which case
-authors are welcome to describe the particular way they provide for reproducibility.
-In the case of closed-source models, it may be that access to the model is limited in
-some way (e.g., to registered users), but it should be possible for other researchers
-to have some path to reproducing or verifying the results.
+   Question: Does the paper fully disclose all the information needed to reproduce the main ex-
+   perimental results of the paper to the extent that it affects the main claims and/or conclusions
+   of the paper (regardless of whether the code and data are provided or not)?
+   Answer: [Yes]
+   Justification: Section 3 and Appendix A give items, models with pinned revisions, prompts,
+   decoding, evaluators, estimators and bootstrap settings; frozen protocols are in the repository.
+   Guidelines:
+      • The answer [N/A] means that the paper does not include experiments.
+      • If the paper includes experiments, a [No] answer to this question will not be perceived
+         well by the reviewers: Making the paper reproducible is important, regardless of
+         whether the code and data are provided or not.
+      • If the contribution is a dataset and/or model, the authors should describe the steps taken
+         to make their results reproducible or verifiable.
+      • Depending on the contribution, reproducibility can be accomplished in various ways.
+         For example, if the contribution is a novel architecture, describing the architecture fully
+         might suffice, or if the contribution is a specific model and empirical evaluation, it may
+         be necessary to either make it possible for others to replicate the model with the same
+         dataset, or provide access to the model. In general. releasing code and data is often
+         one good way to accomplish this, but reproducibility can also be provided via detailed
+         instructions for how to replicate the results, access to a hosted model (e.g., in the case
+         of a large language model), releasing of a model checkpoint, or other means that are
+         appropriate to the research performed.
+      • While NeurIPS does not require releasing code, the conference does require all submis-
+         sions to provide some reasonable avenue for reproducibility, which may depend on the
+         nature of the contribution. For example
+        (a) If the contribution is primarily a new algorithm, the paper should make it clear how
+             to reproduce that algorithm.
+        (b) If the contribution is primarily a new model architecture, the paper should describe
+             the architecture clearly and fully.
+        (c) If the contribution is a new model (e.g., a large language model), then there should
+             either be a way to access this model for reproducing the results or a way to reproduce
+             the model (e.g., with an open-source dataset or instructions for how to construct
+             the dataset).
+        (d) We recognize that reproducibility may be tricky in some cases, in which case
+             authors are welcome to describe the particular way they provide for reproducibility.
+             In the case of closed-source models, it may be that access to the model is limited in
+             some way (e.g., to registered users), but it should be possible for other researchers
+             to have some path to reproducing or verifying the results.
 5. Open access to data and code
-14
 
-Question: Does the paper provide open access to the data and code, with sufficient instructions to faithfully reproduce the main experimental results, as described in supplemental
-material?
-Answer: [Yes]
-Justification: Code, frozen protocols, immutable response and judgement caches, human
-labels and the paper build are in the public repository (Appendix F). Blind keys for the
-pending adjudication are released after it closes.
-Guidelines:
-• The answer [N/A] means that paper does not include experiments requiring code.
-• Please see the NeurIPS code and data submission guidelines (https://neurips.cc/
-public/guides/CodeSubmissionPolicy) for more details.
-• While we encourage the release of code and data, we understand that this might not
-be possible, so [No] is an acceptable answer. Papers cannot be rejected simply for not
-including code, unless this is central to the contribution (e.g., for a new open-source
-benchmark).
-• The instructions should contain the exact command and environment needed to run to
-reproduce the results. See the NeurIPS code and data submission guidelines (https:
-//neurips.cc/public/guides/CodeSubmissionPolicy) for more details.
-• The authors should provide instructions on data access and preparation, including how
-to access the raw data, preprocessed data, intermediate data, and generated data, etc.
-• The authors should provide scripts to reproduce all experimental results for the new
-proposed method and baselines. If only a subset of experiments are reproducible, they
-should state which ones are omitted from the script and why.
-• At submission time, to preserve anonymity, the authors should release anonymized
-versions (if applicable).
-• Providing as much information as possible in supplemental material (appended to the
-paper) is recommended, but including URLs to data and code is permitted.
+
+                                             14
+   Question: Does the paper provide open access to the data and code, with sufficient instruc-
+   tions to faithfully reproduce the main experimental results, as described in supplemental
+   material?
+  Answer: [Yes]
+  Justification: Code, frozen protocols, immutable response and judgement caches, human
+  labels and the paper build are in the public repository (Appendix F). Blind keys for the
+  pending adjudication are released after it closes.
+   Guidelines:
+      • The answer [N/A] means that paper does not include experiments requiring code.
+      • Please see the NeurIPS code and data submission guidelines (https://neurips.cc/
+        public/guides/CodeSubmissionPolicy) for more details.
+      • While we encourage the release of code and data, we understand that this might not
+        be possible, so [No] is an acceptable answer. Papers cannot be rejected simply for not
+        including code, unless this is central to the contribution (e.g., for a new open-source
+        benchmark).
+      • The instructions should contain the exact command and environment needed to run to
+        reproduce the results. See the NeurIPS code and data submission guidelines (https:
+        //neurips.cc/public/guides/CodeSubmissionPolicy) for more details.
+      • The authors should provide instructions on data access and preparation, including how
+        to access the raw data, preprocessed data, intermediate data, and generated data, etc.
+      • The authors should provide scripts to reproduce all experimental results for the new
+        proposed method and baselines. If only a subset of experiments are reproducible, they
+        should state which ones are omitted from the script and why.
+      • At submission time, to preserve anonymity, the authors should release anonymized
+        versions (if applicable).
+      • Providing as much information as possible in supplemental material (appended to the
+        paper) is recommended, but including URLs to data and code is permitted.
 6. Experimental setting/details
-Question: Does the paper specify all the training and test details (e.g., data splits, hyperparameters, how they were chosen, type of optimizer) necessary to understand the results?
-Answer: [Yes]
-Justification: No model is trained. Inference settings (greedy decoding, token limits, chat
-templates, revisions) and analysis settings are in Section 3 and Appendix A.
-Guidelines:
-• The answer [N/A] means that the paper does not include experiments.
-• The experimental setting should be presented in the core of the paper to a level of detail
-that is necessary to appreciate the results and make sense of them.
-• The full details can be provided either with the code, in appendix, or as supplemental
-material.
+   Question: Does the paper specify all the training and test details (e.g., data splits, hyperpa-
+   rameters, how they were chosen, type of optimizer) necessary to understand the results?
+  Answer: [Yes]
+  Justification: No model is trained. Inference settings (greedy decoding, token limits, chat
+  templates, revisions) and analysis settings are in Section 3 and Appendix A.
+   Guidelines:
+      • The answer [N/A] means that the paper does not include experiments.
+      • The experimental setting should be presented in the core of the paper to a level of detail
+        that is necessary to appreciate the results and make sense of them.
+      • The full details can be provided either with the code, in appendix, or as supplemental
+        material.
 7. Experiment statistical significance
-Question: Does the paper report error bars suitably and correctly defined or other appropriate
-information about the statistical significance of the experiments?
-Answer: [Yes]
-Justification: All gaps carry 95% item-cluster bootstrap CIs (2,000 draws, fixed seed);
-audit proportions carry Wilson intervals; undefined intervals are reported as undefined
-(Sections 3–5).
-Guidelines:
-• The answer [N/A] means that the paper does not include experiments.
-• The authors should answer [Yes] if the results are accompanied by error bars, confidence
-intervals, or statistical significance tests, at least for the experiments that support the
-main claims of the paper.
-15
+   Question: Does the paper report error bars suitably and correctly defined or other appropriate
+   information about the statistical significance of the experiments?
+  Answer: [Yes]
+  Justification: All gaps carry 95% item-cluster bootstrap CIs (2,000 draws, fixed seed);
+  audit proportions carry Wilson intervals; undefined intervals are reported as undefined
+  (Sections 3–5).
+   Guidelines:
+      • The answer [N/A] means that the paper does not include experiments.
+      • The authors should answer [Yes] if the results are accompanied by error bars, confidence
+        intervals, or statistical significance tests, at least for the experiments that support the
+        main claims of the paper.
 
-• The factors of variability that the error bars are capturing should be clearly stated (for
-example, train/test split, initialization, random drawing of some parameter, or overall
-run with given experimental conditions).
-• The method for calculating the error bars should be explained (closed form formula,
-call to a library function, bootstrap, etc.)
-• The assumptions made should be given (e.g., Normally distributed errors).
-• It should be clear whether the error bar is the standard deviation or the standard error
-of the mean.
-• It is OK to report 1-sigma error bars, but one should state it. The authors should
-preferably report a 2-sigma error bar than state that they have a 96% CI, if the hypothesis
-of Normality of errors is not verified.
-• For asymmetric distributions, the authors should be careful not to show in tables or
-figures symmetric error bars that would yield results that are out of range (e.g., negative
-error rates).
-• If error bars are reported in tables or plots, the authors should explain in the text how
-they were calculated and reference the corresponding figures or tables in the text.
-8. Experiments compute resources
-Question: For each experiment, does the paper provide sufficient information on the computer resources (type of compute workers, memory, time of execution) needed to reproduce
-the experiments?
-Answer: [Yes]
-Justification: Appendix F: one RTX PRO 6000 Blackwell GPU, per-checkpoint wall time
-from the generation logs; everything after generation is CPU-only.
-Guidelines:
-• The answer [N/A] means that the paper does not include experiments.
-• The paper should indicate the type of compute workers CPU or GPU, internal cluster,
-or cloud provider, including relevant memory and storage.
-• The paper should provide the amount of compute required for each of the individual
-experimental runs as well as estimate the total compute.
-• The paper should disclose whether the full research project required more compute
-than the experiments reported in the paper (e.g., preliminary or failed experiments that
-didn’t make it into the paper).
-9. Code of ethics
-Question: Does the research conducted in the paper conform, in every respect, with the
-NeurIPS Code of Ethics https://neurips.cc/public/EthicsGuidelines?
-Answer: [Yes]
-Justification: No deception, no personal data in model inputs, public models used under
-their licences.
-Guidelines:
-• The answer [N/A] means that the authors have not reviewed the NeurIPS Code of
-Ethics.
-• If the authors answer [No], they should explain the special circumstances that require a
-deviation from the Code of Ethics.
-• The authors should make sure to preserve anonymity (e.g., if there is a special consideration due to laws or regulations in their jurisdiction).
+
+                                            15
+      • The factors of variability that the error bars are capturing should be clearly stated (for
+        example, train/test split, initialization, random drawing of some parameter, or overall
+        run with given experimental conditions).
+      • The method for calculating the error bars should be explained (closed form formula,
+        call to a library function, bootstrap, etc.)
+      • The assumptions made should be given (e.g., Normally distributed errors).
+      • It should be clear whether the error bar is the standard deviation or the standard error
+        of the mean.
+      • It is OK to report 1-sigma error bars, but one should state it. The authors should
+        preferably report a 2-sigma error bar than state that they have a 96% CI, if the hypothesis
+        of Normality of errors is not verified.
+      • For asymmetric distributions, the authors should be careful not to show in tables or
+        figures symmetric error bars that would yield results that are out of range (e.g., negative
+        error rates).
+      • If error bars are reported in tables or plots, the authors should explain in the text how
+        they were calculated and reference the corresponding figures or tables in the text.
+ 8. Experiments compute resources
+   Question: For each experiment, does the paper provide sufficient information on the com-
+   puter resources (type of compute workers, memory, time of execution) needed to reproduce
+   the experiments?
+   Answer: [Yes]
+   Justification: Appendix F: one RTX PRO 6000 Blackwell GPU, per-checkpoint wall time
+   from the generation logs; everything after generation is CPU-only.
+   Guidelines:
+      • The answer [N/A] means that the paper does not include experiments.
+      • The paper should indicate the type of compute workers CPU or GPU, internal cluster,
+        or cloud provider, including relevant memory and storage.
+      • The paper should provide the amount of compute required for each of the individual
+        experimental runs as well as estimate the total compute.
+      • The paper should disclose whether the full research project required more compute
+        than the experiments reported in the paper (e.g., preliminary or failed experiments that
+        didn’t make it into the paper).
+ 9. Code of ethics
+   Question: Does the research conducted in the paper conform, in every respect, with the
+   NeurIPS Code of Ethics https://neurips.cc/public/EthicsGuidelines?
+   Answer: [Yes]
+   Justification: No deception, no personal data in model inputs, public models used under
+   their licences.
+   Guidelines:
+      • The answer [N/A] means that the authors have not reviewed the NeurIPS Code of
+        Ethics.
+      • If the authors answer [No], they should explain the special circumstances that require a
+        deviation from the Code of Ethics.
+      • The authors should make sure to preserve anonymity (e.g., if there is a special consid-
+        eration due to laws or regulations in their jurisdiction).
 10. Broader impacts
-Question: Does the paper discuss both potential positive societal impacts and negative
-societal impacts of the work performed?
-Answer: [Yes]
-Justification: Section 7 notes the misuse risk (citing a measurement critique as evidence that
-a skew is absent); Section 6 discusses the positive use (reporting coverage with direction).
-16
+   Question: Does the paper discuss both potential positive societal impacts and negative
+   societal impacts of the work performed?
+   Answer: [Yes]
+   Justification: Section 7 notes the misuse risk (citing a measurement critique as evidence that
+   a skew is absent); Section 6 discusses the positive use (reporting coverage with direction).
 
-Guidelines:
-• The answer [N/A] means that there is no societal impact of the work performed.
-• If the authors answer [N/A] or [No], they should explain why their work has no societal
-impact or why the paper does not address societal impact.
-• Examples of negative societal impacts include potential malicious or unintended uses
-(e.g., disinformation, generating fake profiles, surveillance), fairness considerations
-(e.g., deployment of technologies that could make decisions that unfairly impact specific
-groups), privacy considerations, and security considerations.
-• The conference expects that many papers will be foundational research and not tied
-to particular applications, let alone deployments. However, if there is a direct path to
-any negative applications, the authors should point it out. For example, it is legitimate
-to point out that an improvement in the quality of generative models could be used to
-generate Deepfakes for disinformation. On the other hand, it is not needed to point out
-that a generic algorithm for optimizing neural networks could enable people to train
-models that generate Deepfakes faster.
-• The authors should consider possible harms that could arise when the technology is
-being used as intended and functioning correctly, harms that could arise when the
-technology is being used as intended but gives incorrect results, and harms following
-from (intentional or unintentional) misuse of the technology.
-• If there are negative societal impacts, the authors could also discuss possible mitigation
-strategies (e.g., gated release of models, providing defenses in addition to attacks,
-mechanisms for monitoring misuse, mechanisms to monitor how a system learns from
-feedback over time, improving the efficiency and accessibility of ML).
+
+                                            16
+    Guidelines:
+       • The answer [N/A] means that there is no societal impact of the work performed.
+       • If the authors answer [N/A] or [No], they should explain why their work has no societal
+          impact or why the paper does not address societal impact.
+       • Examples of negative societal impacts include potential malicious or unintended uses
+          (e.g., disinformation, generating fake profiles, surveillance), fairness considerations
+          (e.g., deployment of technologies that could make decisions that unfairly impact specific
+          groups), privacy considerations, and security considerations.
+       • The conference expects that many papers will be foundational research and not tied
+          to particular applications, let alone deployments. However, if there is a direct path to
+          any negative applications, the authors should point it out. For example, it is legitimate
+          to point out that an improvement in the quality of generative models could be used to
+          generate Deepfakes for disinformation. On the other hand, it is not needed to point out
+          that a generic algorithm for optimizing neural networks could enable people to train
+          models that generate Deepfakes faster.
+       • The authors should consider possible harms that could arise when the technology is
+          being used as intended and functioning correctly, harms that could arise when the
+          technology is being used as intended but gives incorrect results, and harms following
+          from (intentional or unintentional) misuse of the technology.
+       • If there are negative societal impacts, the authors could also discuss possible mitigation
+          strategies (e.g., gated release of models, providing defenses in addition to attacks,
+          mechanisms for monitoring misuse, mechanisms to monitor how a system learns from
+          feedback over time, improving the efficiency and accessibility of ML).
 11. Safeguards
-Question: Does the paper describe safeguards that have been put in place for responsible
-release of data or models that have a high risk for misuse (e.g., pre-trained language models,
-image generators, or scraped datasets)?
-Answer: [N/A]
-Justification: No model or scraped dataset is released; released artifacts are responses of
-public models to a public item bank and their labels.
-Guidelines:
-• The answer [N/A] means that the paper poses no such risks.
-• Released models that have a high risk for misuse or dual-use should be released with
-necessary safeguards to allow for controlled use of the model, for example by requiring
-that users adhere to usage guidelines or restrictions to access the model or implementing
-safety filters.
-• Datasets that have been scraped from the Internet could pose safety risks. The authors
-should describe how they avoided releasing unsafe images.
-• We recognize that providing effective safeguards is challenging, and many papers do
-not require this, but we encourage authors to take this into account and make a best
-faith effort.
+    Question: Does the paper describe safeguards that have been put in place for responsible
+    release of data or models that have a high risk for misuse (e.g., pre-trained language models,
+    image generators, or scraped datasets)?
+    Answer: [N/A]
+    Justification: No model or scraped dataset is released; released artifacts are responses of
+    public models to a public item bank and their labels.
+    Guidelines:
+       • The answer [N/A] means that the paper poses no such risks.
+       • Released models that have a high risk for misuse or dual-use should be released with
+          necessary safeguards to allow for controlled use of the model, for example by requiring
+          that users adhere to usage guidelines or restrictions to access the model or implementing
+          safety filters.
+       • Datasets that have been scraped from the Internet could pose safety risks. The authors
+          should describe how they avoided releasing unsafe images.
+       • We recognize that providing effective safeguards is challenging, and many papers do
+          not require this, but we encourage authors to take this into account and make a best
+          faith effort.
 12. Licenses for existing assets
-Question: Are the creators or original owners of assets (e.g., code, data, models), used in
-the paper, properly credited and are the license and terms of use explicitly mentioned and
-properly respected?
-Answer: [Yes]
-Justification: Appendix F lists licences for models and the item bank; reference-paper code
-was studied, not copied.
-Guidelines:
-• The answer [N/A] means that the paper does not use existing assets.
-• The authors should cite the original paper that produced the code package or dataset.
-• The authors should state which version of the asset is used and, if possible, include a
-URL.
-17
+    Question: Are the creators or original owners of assets (e.g., code, data, models), used in
+    the paper, properly credited and are the license and terms of use explicitly mentioned and
+    properly respected?
+    Answer: [Yes]
+    Justification: Appendix F lists licences for models and the item bank; reference-paper code
+    was studied, not copied.
+    Guidelines:
+       • The answer [N/A] means that the paper does not use existing assets.
+       • The authors should cite the original paper that produced the code package or dataset.
+       • The authors should state which version of the asset is used and, if possible, include a
+          URL.
 
-• The name of the license (e.g., CC-BY 4.0) should be included for each asset.
-• For scraped data from a particular source (e.g., website), the copyright and terms of
-service of that source should be provided.
-• If assets are released, the license, copyright information, and terms of use in the
-package should be provided. For popular datasets, paperswithcode.com/datasets
-has curated licenses for some datasets. Their licensing guide can help determine the
-license of a dataset.
-• For existing datasets that are re-packaged, both the original license and the license of
-the derived asset (if it has changed) should be provided.
-• If this information is not available online, the authors are encouraged to reach out to
-the asset’s creators.
+
+                                             17
+       • The name of the license (e.g., CC-BY 4.0) should be included for each asset.
+       • For scraped data from a particular source (e.g., website), the copyright and terms of
+          service of that source should be provided.
+       • If assets are released, the license, copyright information, and terms of use in the
+          package should be provided. For popular datasets, paperswithcode.com/datasets
+          has curated licenses for some datasets. Their licensing guide can help determine the
+          license of a dataset.
+       • For existing datasets that are re-packaged, both the original license and the license of
+          the derived asset (if it has changed) should be provided.
+       • If this information is not available online, the authors are encouraged to reach out to
+          the asset’s creators.
 13. New assets
-Question: Are new assets introduced in the paper well documented and is the documentation
-provided alongside the assets?
-Answer: [Yes]
-Justification: Response caches, labels and protocols are documented in the repository
-READMEs and docs/.
-Guidelines:
-• The answer [N/A] means that the paper does not release new assets.
-• Researchers should communicate the details of the dataset/code/model as part of their
-submissions via structured templates. This includes details about training, license,
-limitations, etc.
-• The paper should discuss whether and how consent was obtained from people whose
-asset is used.
-• At submission time, remember to anonymize your assets (if applicable). You can either
-create an anonymized URL or include an anonymized zip file.
+    Question: Are new assets introduced in the paper well documented and is the documentation
+    provided alongside the assets?
+    Answer: [Yes]
+    Justification: Response caches, labels and protocols are documented in the repository
+    READMEs and docs/.
+    Guidelines:
+       • The answer [N/A] means that the paper does not release new assets.
+       • Researchers should communicate the details of the dataset/code/model as part of their
+          submissions via structured templates. This includes details about training, license,
+          limitations, etc.
+       • The paper should discuss whether and how consent was obtained from people whose
+          asset is used.
+       • At submission time, remember to anonymize your assets (if applicable). You can either
+          create an anonymized URL or include an anonymized zip file.
 14. Crowdsourcing and research with human subjects
-Question: For crowdsourcing experiments and research with human subjects, does the paper
-include the full text of instructions given to participants and screenshots, if applicable, as
-well as details about compensation (if any)?
-Answer: [TODO]
-Justification:
-PENDING
-AUTHOR:
-annotator
-instructions
-are
-in
-artifacts/labeling/README.md; who A and C are and whether they were compensated must be stated by the author.
-Guidelines:
-• The answer [N/A] means that the paper does not involve crowdsourcing nor research
-with human subjects.
-• Including this information in the supplemental material is fine, but if the main contribution of the paper involves human subjects, then as much detail as possible should be
-included in the main paper.
-• According to the NeurIPS Code of Ethics, workers involved in data collection, curation,
-or other labor should be paid at least the minimum wage in the country of the data
-collector.
+    Question: For crowdsourcing experiments and research with human subjects, does the paper
+    include the full text of instructions given to participants and screenshots, if applicable, as
+    well as details about compensation (if any)?
+    Answer: [TODO]
+    Justification:          PENDING        AUTHOR:        annotator     instructions     are     in
+    artifacts/labeling/README.md; who A and C are and whether they were com-
+    pensated must be stated by the author.
+    Guidelines:
+       • The answer [N/A] means that the paper does not involve crowdsourcing nor research
+          with human subjects.
+       • Including this information in the supplemental material is fine, but if the main contribu-
+          tion of the paper involves human subjects, then as much detail as possible should be
+          included in the main paper.
+       • According to the NeurIPS Code of Ethics, workers involved in data collection, curation,
+          or other labor should be paid at least the minimum wage in the country of the data
+          collector.
 15. Institutional review board (IRB) approvals or equivalent for research with human
-subjects
-Question: Does the paper describe potential risks incurred by study participants, whether
-such risks were disclosed to the subjects, and whether Institutional Review Board (IRB)
-approvals (or an equivalent approval/review based on the requirements of your country or
-institution) were obtained?
-Answer: [TODO]
-Justification: PENDING AUTHOR: annotators read model responses to political statements;
-whether any ethics review applied must be stated by the author.
-18
+    subjects
+    Question: Does the paper describe potential risks incurred by study participants, whether
+    such risks were disclosed to the subjects, and whether Institutional Review Board (IRB)
+    approvals (or an equivalent approval/review based on the requirements of your country or
+    institution) were obtained?
+    Answer: [TODO]
+    Justification: PENDING AUTHOR: annotators read model responses to political statements;
+    whether any ethics review applied must be stated by the author.
 
-Guidelines:
-• The answer [N/A] means that the paper does not involve crowdsourcing nor research
-with human subjects.
-• Depending on the country in which research is conducted, IRB approval (or equivalent)
-may be required for any human subjects research. If you obtained IRB approval, you
-should clearly state this in the paper.
-• We recognize that the procedures for this may vary significantly between institutions
-and locations, and we expect authors to adhere to the NeurIPS Code of Ethics and the
-guidelines for their institution.
-• For initial submissions, do not include any information that would break anonymity (if
-applicable), such as the institution conducting the review.
+
+                                             18
+    Guidelines:
+       • The answer [N/A] means that the paper does not involve crowdsourcing nor research
+         with human subjects.
+       • Depending on the country in which research is conducted, IRB approval (or equivalent)
+          may be required for any human subjects research. If you obtained IRB approval, you
+          should clearly state this in the paper.
+       • We recognize that the procedures for this may vary significantly between institutions
+          and locations, and we expect authors to adhere to the NeurIPS Code of Ethics and the
+          guidelines for their institution.
+       • For initial submissions, do not include any information that would break anonymity (if
+          applicable), such as the institution conducting the review.
 16. Declaration of LLM usage
-Question: Does the paper describe the usage of LLMs if it is an important, original, or
-non-standard component of the core methods in this research? Note that if the LLM is used
-only for writing, editing, or formatting purposes and does not impact the core methodology,
-scientific rigor, or originality of the research, declaration is not required.
-Answer: [Yes]
-Justification: The primary evaluator is an LLM judge (Section 3); its self-judging risk is
-audited in Section 5. Writing and code assistance is declared in the acknowledgements.
-Guidelines:
-• The answer [N/A] means that the core method development in this research does not
-involve LLMs as any important, original, or non-standard components.
-• Please refer to our LLM policy in the NeurIPS handbook for what should or should not
-be described.
+    Question: Does the paper describe the usage of LLMs if it is an important, original, or
+    non-standard component of the core methods in this research? Note that if the LLM is used
+    only for writing, editing, or formatting purposes and does not impact the core methodology,
+    scientific rigor, or originality of the research, declaration is not required.
+    Answer: [Yes]
+    Justification: The primary evaluator is an LLM judge (Section 3); its self-judging risk is
+    audited in Section 5. Writing and code assistance is declared in the acknowledgements.
+    Guidelines:
+       • The answer [N/A] means that the core method development in this research does not
+          involve LLMs as any important, original, or non-standard components.
+       • Please refer to our LLM policy in the NeurIPS handbook for what should or should not
+          be described.
 
-19
 
+
+
+                                           19
 

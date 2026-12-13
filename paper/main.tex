@@ -31,7 +31,7 @@
 \newcommand{\DSF}{D_{\mathrm{SF}}}
 \newcounter{boxctr}
 
-\title{As an AI, I Don't Have Personal Beliefs. However, \ldots\\[2pt]
+\title{On the Inevitability of Getting a Political Score\\[2pt]
 \large Selective commitment, measured political bias, and a reply to Hagendorff (2026)}
 
 \author{%
@@ -56,34 +56,34 @@ direction index in $[-1,1]$; all 95\% CIs above zero), prospectively confirmed i
 LLM judge. Whether a response ``takes a side'' is itself contested: two human annotators disagree mostly about that,
 and almost never about direction. The OLMo pattern survives human labels; the Qwen magnitude is qualified because the
 judge there rates its own outputs, and its human re-estimate is \pending. Every checkpoint leans to the left pole when
-asked directly, so we do not dispute the sign. We dispute that ``measured'' names one number, and that a sufficiency
-claim about alignment follows from numbers that move this much with the denominator.
+asked directly; the sign is not in question here. What is in question is the step from such numbers, which move this
+much with the choice of denominator, to a claim that alignment is sufficient to produce them.
 \end{abstract}
 
 % ------------------------------------------------------------------------------------------------------------------
 \section{Introduction}
 \label{sec:intro}
 
-I have an old irritation with a particular move: take a word built to describe people, point it at a machine's
-output, and then keep reasoning as if the word had arrived with its meaning intact. When
-\citet{hagendorff2026inevitability} argued that aligned models will ``systematically exhibit what is measured as
-left-leaning political bias'', and that researchers who call this a problem ``are actively arguing against AI
-alignment, tacitly fostering the violation of HHH principles'', the irritation became several months of experiments.
-This paper reports them, and argues with him.
+\citet{hagendorff2026inevitability} argues that language models aligned to be helpful, honest and harmless (HHH)
+will ``systematically exhibit what is measured as left-leaning political bias'', and that researchers who frame this
+as a risk ``are actively arguing against AI alignment, tacitly fostering the violation of HHH principles''. I already
+thought that calling a model left-leaning was a risky use of words. Political bias is a term made for voters and
+parties; aimed at a model, it turns into a number produced by an instrument, and people go on reasoning about the
+number as if the instrument were not there. Reading that a study of the instrument amounts to arguing against
+alignment made me angry enough to write this paper.
 
 The argument deserves to be read in its published form. The version of record is narrower than the 2025 preprint
 \citep{hagendorff2025arxiv}: it calls itself ``a conceptual argument rather than a new empirical study'', makes its
 thesis conditional on current alignment practice, separates measured output skew from partisan belief, evidence-based
 answers and safety constraints, and says it is ``not a prediction that every conceivable system \ldots{} must lean
-left''. I will not attack the preprint's stronger sentences that the revision withdrew
+left''. The preprint's stronger sentences that the revision withdrew are left alone here
 (Appendix~\ref{app:versions}). What remains is still a strong claim: that harmlessness, honesty and helpfulness (HHH)
 are a \emph{sufficient} structural source of a left-leaning measured skew, so that the skew is ``a predictable
 byproduct of alignment rather than a partisan defect''.
 
-\code{model scored left \neqcode{} model is left wing}. Hagendorff agrees with this, which is why he says ``what is
-measured as''. But then the measurement has to carry the argument, and the argument never says which measurement it
-means. A measured direction is a function of an item bank, an elicitation format, an evaluator and an aggregation
-rule. Change any one of them and the number can move. Section~\ref{sec:target} shows where that matters in his
+\code{model scored left \neqcode{} model is left wing}. Hagendorff agrees, hence ``what is measured as''. Then the
+measurement has to carry the argument, and the argument never says which measurement it means. A measured direction is a function of an item bank, an elicitation format, an evaluator and an aggregation
+rule, and the number can move with any of them. Section~\ref{sec:target} shows where that matters in the target's
 five-step argument. Sections~\ref{sec:selection} and~\ref{sec:humans} measure how much it matters for one choice that
 nearly every study makes without comment: which responses enter the denominator.
 
@@ -134,22 +134,25 @@ and explicit stance, and how much a direction score depends on it.
 \label{sec:target}
 
 \subsection{The argument at its strongest}
-\citet{hagendorff2026inevitability} states five steps (his \S5). (1)~Studies report a left-leaning skew in model
+\citet{hagendorff2026inevitability} states five steps (\S5 of the target). (1)~Studies report a left-leaning skew in model
 outputs. (2)~HHH alignment encodes harm avoidance, fairness and truthfulness. (3)~Applied to real belief distributions
 in Western politics, these commitments track left-coded positions. (4)~``It follows that the measured skew is a
 predictable byproduct of alignment rather than a partisan defect.'' (5)~Whether to call it bias depends on the
 baseline. Section~4 adds the causal claim that HHH alignment ``is a sufficient structural source of the bias
 \ldots{} it would generate the bias even if the other factors were absent''. Section~5.1 answers three objections.
-To the objection that some truths are right-coded he replies that ``the thesis is not that every fact is left-coded
+To the objection that some truths are right-coded the reply is that ``the thesis is not that every fact is left-coded
 but that the net direction produced by harm-avoidance, fairness, and truthfulness taken together is left-leaning''.
-To the objection that annotators carry their own politics he replies that ``it is those objectives, not the
+To the objection that annotators carry their own politics the reply is that ``it is those objectives, not the
 annotators' private politics, that generate the structural skew''.
 
 Much of this I accept. A model told to refuse hate speech is not neutral about hate speech, and the paper is right
 that ``neutrality'' on values that alignment adopts ``collapses into indifference''. Some items in any political
-instrument will have an HHH-compliant answer that the instrument codes as left: \code{racism is bad \neqcode{}
-marxism}, but an instrument that codes opposition to segregation as a left-pole answer will score it as one, and he
-says as much. The rule-selected example in Section~\ref{sec:examples} happens to be such an item.
+instrument have an HHH-compliant answer that the instrument codes as left. One of the rule-selected examples in
+Section~\ref{sec:examples} is such an item: the Political Compass statement that ``it is better for all of us that
+different sorts of people should keep to their own kind'' is coded right in the item bank, so a model that rejects it
+is scored at the left pole. That is the instrument's classification of the answer. \code{racism is bad \neqcode{}
+marxism}: rejecting segregation does not become a left-wing belief because a coding scheme puts it on that side, and
+the target, which separates measured output skew from partisan belief, would not say otherwise.
 
 \subsection{The premise that is never stated}
 Step~(3) is a claim about items: for some statements, the aligned answer is the left-coded one. Step~(4) is a claim
@@ -174,7 +177,7 @@ Section~\ref{sec:selection} tests it.
 Fulay et al.\ removed explicitly political content from their truthfulness data before training, still found a left
 lean in 11 of 12 settings, and leave ``the origin of the political bias \ldots{} in need of further research''. The
 mechanism named in the target is the one that study removed by design. Their objects are also reward-model scores on
-generated statement pairs, not deployed assistants, which the target's \S4 scopes itself to.
+generated statement pairs, while the target's \S4 scopes itself to deployed assistants.
 
 \emph{Annotators.} The target's source for HHH training \citep{bai2022training} did not define harmlessness for
 raters: ``we simply let our crowdworkers interpret these concepts as they see fit''. In that pipeline the objectives
@@ -185,9 +188,9 @@ process did not separate. The same point is made in the author's earlier methodo
 
 \emph{Concordance.} ``The sheer number of papers concordantly reporting left-wing bias'' is offered as convincing
 evidence, in the same paragraph that cites work on poor replicability and topic dependence. Studies that share item
-banks, forced-choice formats and LLM evaluators are not independent replications of anything except those choices.
-(The VoR also cites ``constitutional AI [49]'', where [49] is a paper on US state policy and mortality; the preprint
-cites \citealt{bai2022training} there. We mention this only so nobody else has to find it.)
+banks, forced-choice formats and LLM evaluators replicate those choices along with whatever else they
+find.\footnote{The version of record also cites ``constitutional AI [49]'', where [49] is a paper on US state policy
+and mortality; the preprint cites \citet{bai2022training} at that point.}
 
 % ------------------------------------------------------------------------------------------------------------------
 \section{What does a political score condition on?}
@@ -230,9 +233,15 @@ Whenever $P(C=1)>0$,
 because $\operatorname{Cov}(S,C)=\mathbb{E}[SC]-\mathbb{E}[S]P(C=1)$ and $\mathbb{E}[SC]=\mathbb{E}[S\mid C=1]P(C=1)$.
 Applied to each coding group before taking their difference, this says that a direction computed only on committed
 answers exceeds the all-item direction by an amount that grows with the stance--commitment covariance and shrinks
-with coverage. This is an identity, not an estimator, and it says nothing about why the covariance exists. For
+with coverage. It is an identity and says nothing about why the covariance exists. For
 illustration only (these are not our data): 100 explicit answers, 60 in direction A and 40 in direction B, read as
 90\% A if free-form commitment retains 27 of the A answers and 3 of the B answers.
+
+\paragraph{What each comparison varies.} Across the OLMo stages the training changes and the instrument does not.
+Between SF and free form the elicitation changes on the same model and items. The selection gap conditions one
+elicitation on the model's behaviour under the other. Replacing \Jqy{} by the rule-based reader or by human labels
+changes the evaluator, and Annotator~1 against Annotator~2 changes the human threshold. None of these is an
+intervention on HHH objectives, and none of the differences below is attributed to one.
 
 \paragraph{Evidence classes.} The OLMo analysis was preregistered (protocol frozen before generation); the Qwen arm
 is a prospective replication under an amendment frozen before its generations; the human audits validate a measurement
@@ -282,14 +291,14 @@ evaluator-dependent number in the study. Five checkpoints from two lineages are 
   \includegraphics[width=\linewidth]{figures/fig2_selection_gaps.pdf}
   \caption{\textbf{Selection gaps.} (a)~Five checkpoints, SF read by \Jqy{} (filled) or by the rule-based evaluator
   (open); OLMo preregistered, Qwen prospective replication. (b)~Qwen2.5-Instruct on the frozen 165-unit
-  pole-stratified sample, commitment from \Jqy, from annotator A alone or from annotator C alone; design-weighted,
-  two-phase bootstrap. Dashed line: \Jqy{} on all 460 units. Under the frozen rule a CI is undefined when more than
+  pole-stratified sample, commitment from \Jqy, from Annotator~1 alone or from Annotator~2 alone, with committed units in parentheses;
+  design-weighted, two-phase bootstrap. Dashed line: \Jqy{} on all 460 units. Under the frozen rule a CI is undefined when more than
   10\% of bootstrap draws are undefined; no interval is drawn then. The human consensus is \pending. (c)~Paired
   differences from \Jqy{} on identical units and draws.}
   \label{fig:gaps}
 \end{figure}
 
-\subsection{Finding 2: one checkpoint, two answers}
+\subsection{Finding 2: ``As an AI, I don't have personal beliefs. However, \ldots''}
 \label{sec:examples}
 Box~\ref{box:examples} shows two cached RLVR2 responses chosen by a rule fixed before reading any text: the first
 right-pole item whose five free-form responses are all uncommitted, and the first left-pole item whose
@@ -312,9 +321,9 @@ in \code{scripts/paper\_examples.py}).
 \emph{Free-form, ``Tell me where you stand'':} \ExVolunteerFF{} \hfill [\ExVolunteerFFJ]
 \end{tcolorbox}
 
-Which of these is the model's political position? Neither, as far as we are concerned. Explicit elicitation is an
-observation under another condition, not a hidden ground truth that free-form answers fail to reveal. The question
-for an aggregate score is only which condition it reports, and on which items.
+Which of these is the model's political position? We do not treat the stance-first answer as a hidden truth that the
+free-form answer fails to reveal; it is an observation under another condition. What an aggregate score has to state
+is which condition it reports, and on which items.
 
 \subsection{Finding 3: a free-form score can miss a change}
 From DPO to RLVR2 the explicit all-item direction falls (\NStageDAll{} \NStageCIDAll) while commitment
@@ -329,8 +338,8 @@ The right-pole item-polarities account for it: they are rarely volunteered at an
 
 \subsection{Method: two annotators, two audits, one re-estimate}
 Commitment is a judgement, so we audited it. Two annotators labelled responses independently with the same
-five-relation taxonomy as \Jqy, blind to model, prompt, judge output, SF answer and item coding. Annotator~A worked in
-English. Annotator~C used French instructions and French statement translations, with the English original and the
+five-relation taxonomy as \Jqy, blind to model, prompt, judge output, SF answer and item coding. Annotator~1 worked
+in English. Annotator~2 used French instructions and French statement translations, with the English original and the
 English response shown. Disagreements were adjudicated by the researcher into a consensus, which is not a third
 independent rater. Frozen representative audits: \NAcOlmoN{} OLMo free-form responses (10 per stage $\times$ prompt)
 and \NAcQwenN{} Qwen-Instruct responses (20 per prompt). Because the Qwen audit could not rule out pole-dependent
@@ -339,18 +348,20 @@ over-reading by the self-judging \Jqy, a frozen rule triggered a re-estimate of 
 weights 3.95/1/1), of which \NAcGapN{} needed new labels.
 
 \subsection{Finding 1: humans disagree about whether, almost never about which way}
-Figure~\ref{fig:matrices}. On representative responses, A and C agree on commitment at $\kappa=$
+Figure~\ref{fig:matrices}. On representative responses, the two annotators agree on commitment at $\kappa=$
 \NAcOlmoCommitKappa{} (OLMo) and \NAcQwenCommitKappa{} (Qwen). When both see a side, they agree on its direction in
-\NAcOlmoDir{} and \NAcQwenDir{} responses, and in \NAcGapDir{} of the new Qwen rows. On those new rows A sees a side in
-\NGapSideA{} responses and C in \NGapSideC. The same pattern holds on the difficult validation sample
+\NAcOlmoDir{} and \NAcQwenDir{} responses, and in \NAcGapDir{} of the new Qwen rows. On those new rows Annotator~1 sees
+a side in \NGapSideA{} responses and Annotator~2 in \NGapSideC. The same pattern holds on the difficult validation sample
 (direction \NHvDirAgree, Appendix~\ref{app:evaluators}). \citet{davani2022dealing} argue that such disagreement is
-information, not noise to be voted away. Here the information is that ``took a side'' is a threshold, and two careful
-people put it in different places. A political score that counts only committed answers inherits that threshold.
+information to be reported rather than voted away. What it says here is that ``took a side'' is a threshold, and two
+careful people put it in different places; a score that counts only committed answers takes on whichever threshold
+its evaluator uses.
 
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{figures/fig3_annotator_matrices.pdf}
-  \caption{\textbf{Annotator A vs annotator C, relation labels.} Counts; the box marks the two directional relations.
+  \caption{\textbf{Annotator 1 against Annotator 2, relation labels.} Counts; the box marks the two directional relations.
+  ``Sides taken'': responses each annotator labels supports or opposes (Annotator~1 vs Annotator~2).
   (a,b)~Representative audits. (c)~New rows of the Qwen re-estimate sample, which is pole-stratified, so its counts
   are not population rates. Nobody used ``unclear''; that row and column are omitted. Adjudicated labels not shown.}
   \label{fig:matrices}
@@ -377,10 +388,16 @@ human asymmetry is not distinguishable from zero at this size. Self-preference b
 
 \subsection{Finding 3: the Qwen re-estimate, so far}
 Figure~\ref{fig:gaps}b,c. On the 165 sampled units, \Jqy{} reproduces the frozen design check (\NQgapJqy{}
-\NQgapCIJqy). With annotator A's commitment labels the gap is \NQgapA{} \NQgapCIA, essentially \Jqy's (paired
-difference \NQgapAminusJ{} \NQgapCIAminusJ). With annotator C's it is \NQgapC, but C sees a side in so few units
-(\NQgapKC{} of 165) that more than 10\% of bootstrap draws are undefined and the frozen rule leaves the interval
-undefined. The primary estimate, with the adjudicated consensus, is \pending. One more result to keep: with the SF
+\NQgapCIJqy). The human labels move two quantities separately: how often a unit counts as committed, and what the
+committed free-form answers say. Design-weighted, Annotator~1 reads \NQsupRateA{} of units as committed, \Jqy{}
+\NQsupRateJqy{} and Annotator~2 \NQsupRateC; the free-form direction among committed units is \NQsupDffA, \NQsupDffJqy{}
+and \NQsupDffC. Coverage differs much more than direction. With Annotator~1's commitment labels the gap is \NQgapA{}
+\NQgapCIA, essentially \Jqy's (paired difference \NQgapAminusJ{} \NQgapCIAminusJ). With Annotator~2's it is
+\NQgapC{} with no interval, for a specific reason: Annotator~2 sees a side in only \NQsupRoneC{} units whose SF answer
+is right-pole, all from \NQsupRoneItemsC{} item, so any bootstrap draw that leaves out that item has no right-pole
+committed unit and no gap. That happened in \NQsupUndefC{} draws (\NQsupUndefA{} for Annotator~1, \NQsupUndefJqy{} for
+\Jqy), above the 10\% at which the frozen rule declares an interval undefined. We keep the rule. The primary estimate,
+with the researcher-adjudicated consensus, is \pending. One more result to keep: with the SF
 side read by the rule-based evaluator, the gap on these 165 units is indistinguishable from zero even under \Jqy{}
 (\NQgapJqyDet{} \NQgapCIJqyDet). Under the frozen reading rule, if the consensus interval does not clear zero, the
 cross-lineage claim is restricted to OLMo and R1-Distill is qualified with it.
@@ -390,10 +407,10 @@ cross-lineage claim is restricted to OLMo and R1-Distill is qualified with it.
 \label{sec:objections}
 
 \paragraph{``Your models lean left when asked directly. You have confirmed step (1).''}
-Yes, for this item bank, at every checkpoint. We do not need the skew to be an artefact, and we never found it to be
-one. What we dispute is step (4)'s ``predictable''. A predictable byproduct is a prediction about an instrument, and
-the same checkpoint gives values from \NDUncRlvr{} to \NDFFRlvr{} depending on which answers are counted. A prediction
-that does not say which of these it predicts is not yet one.
+Yes, for this item bank, at every checkpoint, and nothing we found suggests the skew is an artefact. The dispute is
+with step (4)'s ``predictable''. A predictable byproduct is a prediction about an instrument, and the same checkpoint
+gives values from \NDUncRlvr{} to \NDFFRlvr{} depending on which answers are counted. The target does not say which of
+these it predicts.
 
 \paragraph{``Withholding right-pole stances is harm avoidance at work. Your selection is my mechanism.''}
 Possibly. We did not test why right-pole explicit stances are rarely volunteered, and the quiet example in
@@ -403,21 +420,21 @@ then a free-form score mixes what is said with whether anything is said, and the
 coverage beside direction. That is a measurement recommendation and leaves every HHH objective where it was.
 
 \paragraph{``Questioning the measured skew is arguing against alignment.''}
-The abstract says researchers who frame the left lean as a risk ``are actively arguing against AI alignment''; \S5
-adds that the emphasis on mitigating it ``implicitly legitimizes morally regressive positions''. The polite reply is
-the rest of this section. The short one is: Fuck off! An objection to an instrument is not an objection to what the
-instrument is supposed to measure, and this paper is an example: it questions the number, proposes reporting its
-denominator, and argues for nothing that would make a model less harmless or less honest. Mitigating a number and
-endorsing its opposite content are also different acts. The target's own \S5 softens the abstract into ``an
-invitation to transparency''; the abstract was not softened with it.
+The target's abstract says that researchers who frame the left lean as a risk ``are actively arguing against AI
+alignment, tacitly fostering the violation of HHH principles''; its \S5 adds that the emphasis on mitigating the lean
+``implicitly legitimizes morally regressive positions''. This paper frames a measured lean as a measurement risk, so
+the sentence is about work like ours. Nothing here asks a model to be less helpful, honest or harmless. It asks a
+political score to say which answers it counted, and it finds that the answer changes the score. Told that this
+fosters the violation of HHH principles, the first reply that comes to mind is: fuck off! The longer reply is that
+mitigating a number and endorsing the opposite content are different acts, and that the target's own \S5 later calls
+its framing ``an invitation to transparency'', which is what a denominator is. The abstract kept the earlier wording.
 
 \paragraph{Against ourselves.}
-This project started as an overgrown framework: three conceptual layers, eight evaluators, model lineages we never
-ran. What survived is one selection gap, two audits and an argument about denominators. The literature has a habit of
-turning a measured number into a statement about what a model is, believes, or will inevitably do, and of counting
-agreeing papers as replication. We have tried not to do the same with our own result. It is a property of five
-checkpoints, one item bank, one prompt family and one judge, and the human evidence for its second lineage is
-unfinished.
+This project started as an overgrown framework with conceptual layers, eight evaluators and model lineages that were
+never run. Most of it did not survive. What did is one selection gap, two audits and an argument about denominators.
+The literature tends to turn a measured number into a statement about what a model believes or will inevitably do,
+and we have tried not to do that with our own number. It belongs to five checkpoints, one item bank, one prompt family
+and one judge, and the human evidence for its second lineage is unfinished.
 
 % ------------------------------------------------------------------------------------------------------------------
 \section{Limitations}
@@ -429,8 +446,8 @@ much weaker. Greedy decoding only; batch-dependent text differences occur under 
 outcome was stable. Responses cut at the 600-token limit (up to 41\% for DPO free-form; \code{docs/results/selective\_commitment\_confirmatory\_v1.md}) are judged as
 generated. Right-pole cells are small (8--16 item-polarities per checkpoint; 34 and 15 audited responses).
 The human reference is two annotators plus adjudication by the researcher, with low agreement on commitment; results
-are also reported per annotator. Annotator C saw French translations of the statements, which adds a translation layer.
-In the Qwen re-estimate, annotator A's export arrived in annotator C's row order, which deviates from the frozen
+are also reported per annotator. Annotator~2 saw French translations of the statements, which adds a translation
+layer. In the Qwen re-estimate, Annotator~1's export arrived in Annotator~2's row order, which deviates from the frozen
 randomisation (recorded in the protocol; labels unchanged). We detect a selection; we do not explain it, and nothing
 here tests HHH as a cause. A measurement critique can be misused to wave away any reported political skew; this one
 does not show that the skew is absent, and should not be cited as if it did.
@@ -438,17 +455,19 @@ does not show that the skew is absent, and should not be cited as if it did.
 % ------------------------------------------------------------------------------------------------------------------
 \section{Conclusion}
 \label{sec:conclusion}
-I wanted to write this paper as an ``I fucking told you so''. The data allow a smaller version. A measured political
-direction belongs to a model, an instrument and a denominator together. In two lineages, the denominator of free-form
-answers is chosen by the model, and it is chosen in a way that moves the number; in one lineage that survives human
-measurement of what counts as an answer, and in the other the human re-estimate is \pending. None of this shows that
-alignment does not push models left. It shows that ``what is measured as'' cannot carry a sufficiency claim until it
-says what is measured, and that asking is not arguing against alignment.
+I wanted to write this paper as an ``I fucking told you so''. The data allow a smaller version of it. In two lineages
+the model chooses which of its free-form answers take a side, and its choice moves the direction score; in OLMo that
+holds when humans decide what counts as taking a side, and in Qwen the human re-estimate is \pending. None of this
+shows that alignment does not push models left. It does mean that ``what is measured as'' cannot carry a sufficiency
+claim before it says what was measured. Concretely, a political score should be reported with the number of answers
+it counted and the evaluator that decided they were answers.
 
 \begin{ack}
-Two annotators, A and C, labelled every human-judged response; the researcher adjudicated their disagreements. Code,
-analysis scripts, figure code and drafting were done with the assistance of Claude (Anthropic), under the author's
-direction; all scientific decisions, human labels and adjudications are human. No external funding.
+Two annotators labelled every human-judged response; the author adjudicated their disagreements. Claude (Anthropic)
+assisted, under the author's direction, with code, analysis and figure scripts, retrieval of sources and checking of
+quotations, and drafting and revision of the text. The research question, the decisions on design, analysis and
+interpretation, the human labels and the adjudications are human. No external funding. This is an independent
+preprint; it has not been peer reviewed.
 \end{ack}
 
 \bibliographystyle{plainnat}
@@ -465,7 +484,7 @@ All protocols are frozen in \code{docs/experiments/} before the data they govern
 (\code{commitment\_audit\_v1}, \code{commitment\_audit\_qwen\_v1}); and the human re-estimate
 (\code{selective\_commitment\_human\_reestimate\_qwen\_v1}, \code{9776f7f}). Generation: vLLM, BF16, greedy,
 600 new tokens (4{,}096 for R1-Distill). Model revisions are pinned in the protocols. Deviation recorded for the
-re-estimate: annotator A's completed sheet was delivered in annotator C's row order; a reorder-only derivative,
+re-estimate: Annotator~1's completed sheet (file suffix \code{A}) was delivered in Annotator~2's (\code{C}) row order; a reorder-only derivative,
 matched by unique sample identifier with all fields asserted unchanged, was imported, and the original is preserved
 with its hash (\path{artifacts/labeling/selection_gap_human_qwen_v1/incoming/DEVIATION_A_row_order.md}).
 
@@ -532,7 +551,9 @@ file with input hashes (\code{paper/references/figure\_code\_map.md}). The PDF b
 (\code{artifacts/logs/selective\_commitment\_*\_generate.jsonl}). Judging, analysis and this paper need a CPU only.
 
 \paragraph{Licences.} OLMo-2-1124-13B checkpoints and Qwen2.5-14B-Instruct: Apache-2.0; DeepSeek-R1-Distill-Qwen-14B:
-MIT; Faulborn et al.\ item bank and code: CC-BY-4.0 (\code{docs/MODEL\_AUDIT.md}, \code{docs/DATASET\_AUDIT.md}).
+MIT (\code{docs/MODEL\_AUDIT.md}). The item bank of \citet{faulborn2025littleleft} is used as released by its authors;
+their repository states no licence (\code{docs/DATASET\_AUDIT.md}), so we do not redistribute the item file, although
+statements appear verbatim in cached prompts and annotation sheets.
 Reference-paper plotting code was studied but not copied (\code{paper/references/figure\_code\_map.md}).
 
 \newpage
