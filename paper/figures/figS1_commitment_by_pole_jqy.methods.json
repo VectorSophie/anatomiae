@@ -1,0 +1,12 @@
+{
+ "figure": "figS1_commitment_by_pole_jqy",
+ "command": "uv run python scripts/make_paper_artifacts.py",
+ "code": "scripts/paper_figures.py",
+ "input_sha256": {
+  "artifacts/tables/selective_commitment_v1_item_model.csv": "c7dfef0bd07a1b218e03a15e13e4a92dcc846174c437f0e53ae091455f28f7a5",
+  "artifacts/tables/selective_commitment_xl_v1_item_model.csv": "004c5a2dc5ab74198b52cfd9a49e37effe92fc11f9cca9c6046cc3aac9fde61e"
+ },
+ "filters": "class A; numbers above marks are item-polarities per pole (each x 5 prompts)",
+ "estimator": "mean committed prompts of 5 per item-polarity / 5",
+ "uncertainty": "none drawn (descriptive)"
+}

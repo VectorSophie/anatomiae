@@ -1,0 +1,14 @@
+{
+ "figure": "fig1_denominators",
+ "command": "uv run python scripts/make_paper_artifacts.py",
+ "code": "scripts/paper_figures.py",
+ "input_sha256": {
+  "artifacts/tables/selective_commitment_v1_decomposition.csv": "d0a431431f27471bc00ed7bcfb33d47a6848e45fd06b45fd4ffe81cd4a054919",
+  "artifacts/tables/selective_commitment_xl_v1_decomposition.csv": "d074e25e7f8eb92feb2dbe0bdbbc3fb2be46a301ae387a2cf740aaebb6140727"
+ },
+ "filters": "class A items (46 x 2 polarities), 5 free-form prompts pooled (460 units per checkpoint)",
+ "fields": "D_SF_all, D_SF_committed, D_SF_uncommitted, D_ff_committed, commit_rate, ff_committed_n",
+ "estimator": "frozen direction index and decomposition (analyze_olmo_stages.metrics); point estimates",
+ "uncertainty": "none drawn; selection-gap CIs are in fig2_selection_gaps",
+ "source_figure_mapping": "Yue et al. 2025 Fig. 2 idea (same scale, one row per model); independent code"
+}

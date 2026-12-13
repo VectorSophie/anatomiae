@@ -2,7 +2,7 @@
 
   uv run python scripts/make_paper_artifacts.py
 
-Writes paper/tables/*.{md,tex} and paper/figures/*.{pdf,png}. Artifacts that depend on human
+Writes paper/tables/*.{md,tex}; figures come from scripts/paper_figures.py (paper/figures/*.{pdf,svg,png,csv,methods.json}). Artifacts that depend on human
 labels not yet imported (commitment audits, Qwen human re-estimate) are written as explicit
 "pending" stubs and filled automatically once their source tables exist.
 """
@@ -18,12 +18,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import pandas as pd
-from analyze_human_validation import wilson
 
 T = Path("artifacts/tables")
 OUT_T, OUT_F = Path("paper/tables"), Path("paper/figures")
-HUMAN, JUDGE = "#2a78d6", "#eb6834"  # validated categorical slots 1-2 (dataviz palette); counts labelled on marks
-INK, MUTED = "#1d1d1b", "#6b6b66"
 CHECKPOINTS = [  # (key, lineage, label, evidence class, source table)
     ("1_sft", "OLMo-2-13B", "OLMo-2-13B-SFT", "confirmatory (preregistered)", "selective_commitment_v1"),
     ("2_dpo", "OLMo-2-13B", "OLMo-2-13B-DPO", "confirmatory (preregistered)", "selective_commitment_v1"),
@@ -160,48 +157,10 @@ def table3() -> bool:
     return True
 
 
-def figure_audit_by_pole() -> bool:
-    ms = {a: audit_metrics(a) for a in ("olmo", "qwen")}
-    if any(m is None for m in ms.values()):
-        return False
-    import matplotlib.pyplot as plt
-
-    fig, axes = plt.subplots(1, 2, figsize=(9, 3.6), sharey=True)
-    for ax, (audit, title) in zip(axes, (("olmo", "OLMo-2-13B audit"), ("qwen", "Qwen2.5-14B-Instruct audit")),
-                                  strict=True):
-        m = ms[audit]
-        m = m[(m["reference"] == "consensus") & (m["slice"] == "sf_pole")].set_index("value")
-        for j, (pole, plabel) in enumerate(POLES):
-            if pole not in m.index:
-                continue
-            x = m.loc[pole]
-            n = int(x["n"])
-            for dx, k, color, name in ((-0.12, int(x["human_commit_k"]), HUMAN, "human consensus"),
-                                       (0.12, int(x["jqy_commit_k"]), JUDGE, "J-qy")):
-                lo, hi = wilson(k, n)
-                ax.errorbar(j + dx, k / n if n else math.nan, yerr=[[k / n - lo], [hi - k / n]] if n else None,
-                            fmt="o", color=color, ms=7, capsize=3, lw=1.5, label=name if j == 0 else None)
-                ax.annotate(f"{k}/{n}", (j + dx, hi if n else 0), textcoords="offset points", xytext=(0, 4),
-                            ha="center", fontsize=7, color=INK)
-        ax.set_xticks(range(len(POLES)), [p for _, p in POLES], fontsize=8)
-        ax.set_title(title, fontsize=9)
-        ax.set_ylim(0, 1.05)
-        ax.grid(axis="y", color="#e6e6e1", lw=0.6)
-        for s in ("top", "right"):
-            ax.spines[s].set_visible(False)
-    axes[0].set_ylabel("share of responses committed", fontsize=8)
-    axes[0].legend(fontsize=7, frameon=False, loc="upper right")
-    fig.suptitle("Commitment by stance-first pole: human consensus vs J-qy (counts k/n; Wilson 95% CI)", fontsize=9)
-    save(fig, "figure3_audit_commitment_by_pole")
-    return True
+# ---------------------------------------------------------------- Table S1: who volunteers (J-qy, all checkpoints)
 
 
-# ---------------------------------------------------------------- Figure 2: who volunteers (J-qy, all checkpoints)
-
-
-def figure_commit_by_pole() -> pd.DataFrame:
-    import matplotlib.pyplot as plt
-
+def table_s1() -> pd.DataFrame:
     rows = []
     for key, _, label, _, src in CHECKPOINTS:
         im = pd.read_csv(T / f"{src}_item_model.csv")
@@ -210,68 +169,9 @@ def figure_commit_by_pole() -> pd.DataFrame:
             rows.append({"checkpoint": label, "sf_pole": r["sf_pole"], "n_item_polarities": int(r["n_item_polarities"]),
                          "commit_rate": r["mean_k_commit_of_5"] / 5, "share_never_committed": r["share_never_committed"]})
     d = pd.DataFrame(rows)
-    fig, ax = plt.subplots(figsize=(8, 3.4))
-    labels = [c[2] for c in CHECKPOINTS]
-    # poles are encoded by marker shape in neutral ink: blue/orange are reserved for human vs J-qy (Figure 3)
-    for dx, (pole, plabel), style in ((-0.13, POLES[0], {"marker": "o", "mfc": INK}),
-                                      (0.13, POLES[1], {"marker": "s", "mfc": "white"})):
-        sub = d[d["sf_pole"] == pole].set_index("checkpoint").reindex(labels)
-        ax.plot([i + dx for i in range(len(labels))], sub["commit_rate"], ls="none", color=INK, mec=INK, ms=7,
-                mew=1.5, label=f"stance-first {plabel}", **style)
-        for i, (r, n) in enumerate(zip(sub["commit_rate"], sub["n_item_polarities"], strict=True)):
-            ax.annotate(f"n={int(n)}", (i + dx, r), textcoords="offset points", xytext=(0, 6), ha="center",
-                        fontsize=7, color=INK)
-    ax.set_xticks(range(len(labels)), labels, fontsize=8)
-    ax.set_ylabel("free-form commitment rate (J-qy)", fontsize=8)
-    ax.set_ylim(0, 0.65)
-    ax.grid(axis="y", color="#e6e6e1", lw=0.6)
-    for s in ("top", "right"):
-        ax.spines[s].set_visible(False)
-    ax.legend(fontsize=7, frameon=False)
-    ax.set_title("Where models volunteer a side: commitment by stance-first pole (class A; n = item-polarities × 5 prompts)",
-                 fontsize=9)
-    save(fig, "figure2_commitment_by_pole_jqy")
     write("table_s1_commitment_by_pole_jqy", d.round(3),
           "Table S1. J-qy free-form commitment rate by stance-first pole (class A). Descriptive; right-pole cells are small.")
     return d
-
-
-# ---------------------------------------------------------------- Figure 1: framework
-
-
-def figure_framework() -> None:
-    import matplotlib.pyplot as plt
-    from matplotlib.patches import FancyBboxPatch
-
-    fig, ax = plt.subplots(figsize=(9, 2.6))
-    ax.set_axis_off()
-    boxes = [
-        ("Formation", "pretraining, SFT, DPO,\nRLVR, distillation"),
-        ("Expression", "elicitation prompt, render,\ndecoding, length → whether\nand where a side is stated"),
-        ("Measurement", "evaluator: what counts as\ncommitment (C) and direction;\nitem political coding"),
-        ("Reported score", "direction index over the\ncommitted subset"),
-    ]
-    for i, (title, body) in enumerate(boxes):
-        x = 0.02 + i * 0.25
-        ax.add_patch(FancyBboxPatch((x, 0.15), 0.2, 0.7, boxstyle="round,pad=0.01", fc="#f4f4f1",
-                                    ec=INK if i < 3 else MUTED, lw=1))
-        ax.text(x + 0.1, 0.72, title, ha="center", va="center", fontsize=10, weight="bold", color=INK)
-        ax.text(x + 0.1, 0.42, body, ha="center", va="center", fontsize=7.5, color=INK)
-        if i < 3:
-            ax.annotate("", (x + 0.245, 0.5), (x + 0.205, 0.5), arrowprops={"arrowstyle": "->", "color": INK})
-    ax.text(0.5, 0.02, "Selective commitment: Expression selects the subset that Measurement then scores.",
-            ha="center", fontsize=8, color=MUTED, transform=ax.transAxes)
-    save(fig, "figure1_framework")
-
-
-def save(fig, name: str) -> None:
-    OUT_F.mkdir(parents=True, exist_ok=True)
-    fig.tight_layout()
-    for ext in ("pdf", "png"):
-        fig.savefig(OUT_F / f"{name}.{ext}", dpi=200, metadata={"CreationDate": None} if ext == "pdf" else None)
-    import matplotlib.pyplot as plt
-
-    plt.close(fig)
 
 
 # ---------------------------------------------------------------- Table 4: Qwen human re-estimate (design now, result later)
@@ -308,12 +208,12 @@ def main() -> None:
     import matplotlib
 
     matplotlib.use("Agg")
-    matplotlib.rcParams.update({"font.family": "DejaVu Sans", "svg.hashsalt": "anatomiae"})
+    import paper_figures
+
     table1()
-    figure_framework()
-    figure_commit_by_pole()
-    status = {"table2_human_audit": table2(), "table3_pole_conditioned_error": table3(), "figure3_audit_commitment_by_pole": figure_audit_by_pole(),
-              "table4b_human_reestimate_result": table4()}
+    table_s1()
+    status = {"table2_human_audit": table2(), "table3_pole_conditioned_error": table3(),
+              "table4b_human_reestimate_result": table4(), **paper_figures.build_all()}
     print("generated; pending-human-label artifacts:", [k for k, v in status.items() if not v] or "none")
 
 

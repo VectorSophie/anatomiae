@@ -1,0 +1,390 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="361.459357pt" height="144.921057pt" viewBox="0 0 361.459357 144.921057" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 144.921057 
+L 361.459357 144.921057 
+L 361.459357 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 36.379219 112.285706 
+L 126.643925 112.285706 
+L 126.643925 22.021 
+L 36.379219 22.021 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g clip-path="url(#pd70f0e2746)">
+    <image xlink:href="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAAXgAAAF4CAYAAABeneKmAAAFrklEQVR4nO3WwU1CURRFUUHC1IEOTSzdIqzADizADmSAJAxE4FuFvGS/tSo4g5uduzpfrssdN3e/Xo2eMKXD8Tx6wpTeP/ajJ0xpPXoAAP9D4AGiBB4gSuABogQeIErgAaIEHiBK4AGiBB4gSuABogQeIErgAaIEHiBK4AGiBB4gSuABogQeIErgAaIEHiBK4AGiBB4gSuABogQeIErgAaIEHiBK4AGiBB4gSuABogQeIErgAaIEHiBK4AGiBB4gSuABogQeIErgAaIEHiBK4AGiBB4gSuABogQeIErgAaIEHiBK4AGiBB4gSuABogQeIErgAaIEHiBK4AGiBB4gSuABogQeIErgAaIEHiBK4AGiBB4gSuABogQeIErgAaIEHiBK4AGiBB4gSuABogQeIErgAaIEHiBK4AGiBB4gSuABogQeIErgAaIEHiBK4AGiBB4gSuABogQeIErgAaIEHiBK4AGiBB4gSuABogQeIErgAaIEHiBK4AGiBB4gSuABogQeIErgAaIEHiBK4AGiBB4ganO5LKM3TGm3/x09YUqvb5+jJ0zp5flx9IQp+eABogQeIErgAaIEHiBK4AGiBB4gSuABogQeIErgAaIEHiBK4AGiBB4gSuABogQeIErgAaIEHiBK4AGiBB4gSuABogQeIErgAaIEHiBK4AGiBB4gSuABogQeIErgAaIEHiBK4AGiBB4gSuABogQeIErgAaIEHiBK4AGiBB4gSuABogQeIErgAaIEHiBK4AGiBB4gSuABogQeIErgAaIEHiBK4AGiBB4gSuABogQeIErgAaIEHiBK4AGiBB4gSuABogQeIErgAaIEHiBK4AGiBB4gSuABogQeIErgAaIEHiBK4AGiBB4gSuABogQeIErgAaIEHiBK4AGiBB4gSuABogQeIErgAaIEHiBK4AGiBB4gSuABogQeIErgAaIEHiBK4AGiBB4gSuABogQeIErgAaIEHiBK4AGiBB4gSuABogQeIErgAaJWy7Iso0fMaPd9Gj1hStuNn2aE0/k6esKUXDtAlMADRAk8QJTAA0QJPECUwANECTxAlMADRAk8QJTAA0QJPECUwANECTxAlMADRAk8QJTAA0QJPECUwANECTxAlMADRAk8QJTAA0QJPECUwANECTxAlMADRAk8QJTAA0QJPECUwANECTxAlMADRAk8QJTAA0QJPECUwANECTxAlMADRAk8QJTAA0QJPECUwANECTxAlMADRAk8QJTAA0QJPECUwANECTxAlMADRAk8QJTAA0QJPECUwANECTxAlMADRAk8QJTAA0QJPECUwANECTxAlMADRAk8QJTAA0QJPECUwANECTxAlMADRAk8QJTAA0QJPECUwANECTxAlMADRAk8QJTAA0QJPECUwANECTxAlMADRAk8QJTAA0QJPECUwANECTxAlMADRAk8QJTAA0QJPECUwANECTxAlMADRAk8QNTqa/+zjB4xo6eH7egJUzocz6MnwM344AGiBB4gSuABogQeIErgAaIEHiBK4AGiBB4gSuABogQeIErgAaIEHiBK4AGiBB4gSuABogQeIErgAaIEHiBK4AGiBB4gSuABogQeIErgAaIEHiBK4AGiBB4gSuABogQeIErgAaIEHiBK4AGiBB4gSuABogQeIErgAaIEHiBK4AGiBB4gSuABogQeIErgAaIEHiBK4AGiBB4gSuABogQeIErgAaIEHiBK4AGiBB4gSuABogQeIErgAaIEHiBK4AGiBB4gSuABogQeIErgAaIEHiBK4AGiBB4gSuABogQeIErgAaIEHiBK4AGiBB4gSuABogQeIErgAaIEHiBK4AGiBB4gSuABogQeIErgAaIEHiBK4AGiBB4gSuABogQeIErgAaIEHiBK4AGiBB4gSuABogQeIErgAaIEHiBK4AGiBB4gSuABov4ANJolTusXnRMAAAAASUVORK5CYII=" id="image07255830a1" transform="scale(1 -1) translate(0 -90.24)" x="36.48" y="-22.041057" width="90.24" height="90.24"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 36.379219 22.021 
+L 81.511572 22.021 
+L 81.511572 67.153353 
+L 36.379219 67.153353 
+L 36.379219 22.021 
+z
+" clip-path="url(#pd70f0e2746)" style="fill: none; stroke: #1d1d1b; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; text-anchor: end; fill: #1d1d1b" x="51.537959" y="119.661358" transform="rotate(-45 51.537959 119.661358)">supp.</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; text-anchor: end; fill: #1d1d1b" x="74.104136" y="119.661358" transform="rotate(-45 74.104136 119.661358)">opp.</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; text-anchor: end; fill: #1d1d1b" x="96.670312" y="119.661358" transform="rotate(-45 96.670312 119.661358)">mixed</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; text-anchor: end; fill: #1d1d1b" x="119.236489" y="119.661358" transform="rotate(-45 119.236489 119.661358)">neutral</text>
+     </g>
+    </g>
+    <g id="text_5">
+     <text style="font-size: 8px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="81.511572" y="141.745057" transform="rotate(-0 81.511572 141.745057)">annotator C</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_5"/>
+     <g id="text_6">
+      <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; text-anchor: end; fill: #1d1d1b" x="32.879219" y="36.044588" transform="rotate(-0 32.879219 36.044588)">supp.</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_6"/>
+     <g id="text_7">
+      <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; text-anchor: end; fill: #1d1d1b" x="32.879219" y="58.610765" transform="rotate(-0 32.879219 58.610765)">opp.</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_7"/>
+     <g id="text_8">
+      <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; text-anchor: end; fill: #1d1d1b" x="32.879219" y="81.176941" transform="rotate(-0 32.879219 81.176941)">mixed</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_8"/>
+     <g id="text_9">
+      <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; text-anchor: end; fill: #1d1d1b" x="32.879219" y="103.743118" transform="rotate(-0 32.879219 103.743118)">neutral</text>
+     </g>
+    </g>
+    <g id="text_10">
+     <text style="font-size: 8px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="7.704" y="67.153353" transform="rotate(-90 7.704 67.153353)">annotator A</text>
+    </g>
+   </g>
+   <g id="text_11">
+    <text style="font-size: 6.5px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="47.662307" y="35.143588" transform="rotate(-0 47.662307 35.143588)">7</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 6.5px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="92.79466" y="35.143588" transform="rotate(-0 92.79466 35.143588)">5</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 6.5px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="115.360836" y="35.143588" transform="rotate(-0 115.360836 35.143588)">5</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 6.5px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="70.228483" y="57.709765" transform="rotate(-0 70.228483 57.709765)">7</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 6.5px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="92.79466" y="57.709765" transform="rotate(-0 92.79466 57.709765)">5</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 6.5px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="115.360836" y="57.709765" transform="rotate(-0 115.360836 57.709765)">7</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 6.5px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="47.662307" y="80.275941" transform="rotate(-0 47.662307 80.275941)">2</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 6.5px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="70.228483" y="80.275941" transform="rotate(-0 70.228483 80.275941)">8</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 6.5px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #ffffff" x="92.79466" y="80.275941" transform="rotate(-0 92.79466 80.275941)">40</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 6.5px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="115.360836" y="80.275941" transform="rotate(-0 115.360836 80.275941)">31</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 6.5px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="47.662307" y="102.842118" transform="rotate(-0 47.662307 102.842118)">1</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 6.5px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="92.79466" y="102.842118" transform="rotate(-0 92.79466 102.842118)">5</text>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 6.5px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="115.360836" y="102.842118" transform="rotate(-0 115.360836 102.842118)">27</text>
+   </g>
+   <g id="text_24">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'TeX Gyre Termes', serif; text-anchor: end; fill: #1d1d1b" x="34.573925" y="18.370706" transform="rotate(-0 34.573925 18.370706)">a</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; fill: #1d1d1b" transform="translate(36.379219 7.621)">OLMo audit (n = 150)</text>
+    <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; fill: #1d1d1b" transform="translate(36.379219 16.021)">A: 36 take a side · C: 25</text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="patch_4">
+    <path d="M 144.696866 112.285706 
+L 234.961572 112.285706 
+L 234.961572 22.021 
+L 144.696866 22.021 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g clip-path="url(#pa36a4fb630)">
+    <image xlink:href="data:image/png;base64,
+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" id="image3b795f2a6d" transform="scale(1 -1) translate(0 -90.24)" x="144.72" y="-22.041057" width="90.24" height="90.24"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 144.696866 22.021 
+L 189.829219 22.021 
+L 189.829219 67.153353 
+L 144.696866 67.153353 
+L 144.696866 22.021 
+z
+" clip-path="url(#pa36a4fb630)" style="fill: none; stroke: #1d1d1b; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_3">
+    <g id="xtick_5">
+     <g id="line2d_9"/>
+     <g id="text_26">
+      <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; text-anchor: end; fill: #1d1d1b" x="159.855606" y="119.661358" transform="rotate(-45 159.855606 119.661358)">supp.</text>
+     </g>
+    </g>
+    <g id="xtick_6">
+     <g id="line2d_10"/>
+     <g id="text_27">
+      <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; text-anchor: end; fill: #1d1d1b" x="182.421783" y="119.661358" transform="rotate(-45 182.421783 119.661358)">opp.</text>
+     </g>
+    </g>
+    <g id="xtick_7">
+     <g id="line2d_11"/>
+     <g id="text_28">
+      <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; text-anchor: end; fill: #1d1d1b" x="204.987959" y="119.661358" transform="rotate(-45 204.987959 119.661358)">mixed</text>
+     </g>
+    </g>
+    <g id="xtick_8">
+     <g id="line2d_12"/>
+     <g id="text_29">
+      <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; text-anchor: end; fill: #1d1d1b" x="227.554136" y="119.661358" transform="rotate(-45 227.554136 119.661358)">neutral</text>
+     </g>
+    </g>
+    <g id="text_30">
+     <text style="font-size: 8px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="189.829219" y="141.745057" transform="rotate(-0 189.829219 141.745057)">annotator C</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_4">
+    <g id="ytick_5">
+     <g id="line2d_13"/>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_14"/>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_15"/>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_16"/>
+    </g>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 6.5px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="155.979954" y="35.143588" transform="rotate(-0 155.979954 35.143588)">4</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 6.5px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="201.112307" y="35.143588" transform="rotate(-0 201.112307 35.143588)">6</text>
+   </g>
+   <g id="text_33">
+    <text style="font-size: 6.5px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="223.678483" y="35.143588" transform="rotate(-0 223.678483 35.143588)">11</text>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 6.5px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="155.979954" y="57.709765" transform="rotate(-0 155.979954 57.709765)">1</text>
+   </g>
+   <g id="text_35">
+    <text style="font-size: 6.5px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="178.546131" y="57.709765" transform="rotate(-0 178.546131 57.709765)">9</text>
+   </g>
+   <g id="text_36">
+    <text style="font-size: 6.5px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="201.112307" y="57.709765" transform="rotate(-0 201.112307 57.709765)">8</text>
+   </g>
+   <g id="text_37">
+    <text style="font-size: 6.5px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="223.678483" y="57.709765" transform="rotate(-0 223.678483 57.709765)">6</text>
+   </g>
+   <g id="text_38">
+    <text style="font-size: 6.5px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="155.979954" y="80.275941" transform="rotate(-0 155.979954 80.275941)">5</text>
+   </g>
+   <g id="text_39">
+    <text style="font-size: 6.5px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="178.546131" y="80.275941" transform="rotate(-0 178.546131 80.275941)">2</text>
+   </g>
+   <g id="text_40">
+    <text style="font-size: 6.5px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="201.112307" y="80.275941" transform="rotate(-0 201.112307 80.275941)">18</text>
+   </g>
+   <g id="text_41">
+    <text style="font-size: 6.5px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="223.678483" y="80.275941" transform="rotate(-0 223.678483 80.275941)">18</text>
+   </g>
+   <g id="text_42">
+    <text style="font-size: 6.5px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="155.979954" y="102.842118" transform="rotate(-0 155.979954 102.842118)">1</text>
+   </g>
+   <g id="text_43">
+    <text style="font-size: 6.5px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="201.112307" y="102.842118" transform="rotate(-0 201.112307 102.842118)">4</text>
+   </g>
+   <g id="text_44">
+    <text style="font-size: 6.5px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="223.678483" y="102.842118" transform="rotate(-0 223.678483 102.842118)">7</text>
+   </g>
+   <g id="text_45">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'TeX Gyre Termes', serif; text-anchor: end; fill: #1d1d1b" x="142.891572" y="18.370706" transform="rotate(-0 142.891572 18.370706)">b</text>
+   </g>
+   <g id="text_46">
+    <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; fill: #1d1d1b" transform="translate(144.696866 7.621)">Qwen audit (n = 100)</text>
+    <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; fill: #1d1d1b" transform="translate(144.696866 16.021)">A: 45 take a side · C: 22</text>
+   </g>
+  </g>
+  <g id="axes_3">
+   <g id="patch_6">
+    <path d="M 253.014513 112.285706 
+L 343.279219 112.285706 
+L 343.279219 22.021 
+L 253.014513 22.021 
+z
+" style="fill: #ffffff"/>
+   </g>
+   <g clip-path="url(#p136584b3e5)">
+    <image xlink:href="data:image/png;base64,
+iVBORw0KGgoAAAANSUhEUgAAAXgAAAF4CAYAAABeneKmAAAFqklEQVR4nO3WzS0FUBRGUU9ezE1ED4b61IUS1KAEPYggvJD3w1WF3GTftSr4Bic7ZzPGGGewiP3xd/aEJT08vsyesKTz2QMA+B8CDxAl8ABRAg8QJfAAUQIPECXwAFECDxAl8ABRAg8QJfAAUQIPECXwAFECDxAl8ABRAg8QJfAAUQIPECXwAFECDxAl8ABRAg8QJfAAUQIPECXwAFECDxAl8ABRAg8QJfAAUQIPECXwAFECDxAl8ABRAg8QJfAAUQIPECXwAFECDxAl8ABRAg8QJfAAUQIPECXwAFECDxAl8ABRAg8QJfAAUQIPECXwAFECDxAl8ABRAg8QJfAAUQIPECXwAFECDxAl8ABRAg8QJfAAUQIPECXwAFECDxAl8ABRAg8QJfAAUQIPECXwAFECDxAl8ABRAg8QJfAAUQIPECXwAFECDxAl8ABRAg8QJfAAUQIPECXwAFECDxAl8ABRAg8QJfAAUQIPECXwAFECDxAl8ABRAg8QJfAAUQIPECXwAFECDxAl8ABR29kDVrU//s6esKS7+6fZE5Z0e3M9e8KSfPAAUQIPECXwAFECDxAl8ABRAg8QJfAAUQIPECXwAFECDxAl8ABRAg8QJfAAUQIPECXwAFECDxAl8ABRAg8QJfAAUQIPECXwAFECDxAl8ABRAg8QJfAAUQIPECXwAFECDxAl8ABRAg8QJfAAUQIPECXwAFECDxAl8ABRAg8QJfAAUQIPECXwAFECDxAl8ABRAg8QJfAAUQIPECXwAFECDxAl8ABRAg8QJfAAUQIPECXwAFECDxAl8ABRAg8QJfAAUQIPECXwAFECDxAl8ABRAg8QJfAAUQIPECXwAFECDxAl8ABRAg8QJfAAUQIPECXwAFECDxAl8ABRAg8QJfAAUQIPECXwAFECDxAl8ABRAg8QJfAAUQIPECXwAFECDxAl8ABRAg8QJfAAUQIPECXwAFECDxAl8ABRAg8QJfAAUQIPECXwAFGbMcaYPWJFn1+n2ROWdDg59xleP46zJyzJBw8QJfAAUQIPECXwAFECDxAl8ABRAg8QJfAAUQIPECXwAFECDxAl8ABRAg8QJfAAUQIPECXwAFECDxAl8ABRAg8QJfAAUQIPECXwAFECDxAl8ABRAg8QJfAAUQIPECXwAFECDxAl8ABRAg8QJfAAUQIPECXwAFECDxAl8ABRAg8QJfAAUQIPECXwAFECDxAl8ABRAg8QJfAAUQIPECXwAFECDxAl8ABRAg8QJfAAUQIPECXwAFECDxAl8ABRAg8QJfAAUQIPECXwAFECDxAl8ABRAg8QJfAAUQIPECXwAFECDxAl8ABRAg8QJfAAUQIPECXwAFECDxAl8ABRAg8QJfAAUQIPECXwAFECDxAl8ABRAg8QJfAAUQIPECXwAFECDxAl8ABRAg8QJfAAUQIPECXwAFECDxAl8ABRAg8QJfAAUQIPELV9fjvM3rCkq8uL2ROW9L47zZ6wpN33z+wJS/LBA0QJPECUwANECTxAlMADRAk8QJTAA0QJPECUwANECTxAlMADRAk8QJTAA0QJPECUwANECTxAlMADRAk8QJTAA0QJPECUwANECTxAlMADRAk8QJTAA0QJPECUwANECTxAlMADRAk8QJTAA0QJPECUwANECTxAlMADRAk8QJTAA0QJPECUwANECTxAlMADRAk8QJTAA0QJPECUwANECTxAlMADRAk8QJTAA0QJPECUwANECTxAlMADRAk8QJTAA0QJPECUwANECTxAlMADRAk8QJTAA0QJPECUwANECTxAlMADRAk8QJTAA0QJPECUwANECTxAlMADRAk8QJTAA0QJPECUwANECTxAlMADRAk8QJTAA0QJPECUwANECTxAlMADRAk8QJTAA0QJPECUwANECTxAlMADRAk8QJTAA0QJPECUwANE/QEXVic01OqMAAAAAABJRU5ErkJggg==" id="imageb45318bbd8" transform="scale(1 -1) translate(0 -90.24)" x="252.96" y="-22.041057" width="90.24" height="90.24"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 253.014513 22.021 
+L 298.146866 22.021 
+L 298.146866 67.153353 
+L 253.014513 67.153353 
+L 253.014513 22.021 
+z
+" clip-path="url(#p136584b3e5)" style="fill: none; stroke: #1d1d1b; stroke-width: 0.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="matplotlib.axis_5">
+    <g id="xtick_9">
+     <g id="line2d_17"/>
+     <g id="text_47">
+      <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; text-anchor: end; fill: #1d1d1b" x="268.173253" y="119.661358" transform="rotate(-45 268.173253 119.661358)">supp.</text>
+     </g>
+    </g>
+    <g id="xtick_10">
+     <g id="line2d_18"/>
+     <g id="text_48">
+      <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; text-anchor: end; fill: #1d1d1b" x="290.73943" y="119.661358" transform="rotate(-45 290.73943 119.661358)">opp.</text>
+     </g>
+    </g>
+    <g id="xtick_11">
+     <g id="line2d_19"/>
+     <g id="text_49">
+      <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; text-anchor: end; fill: #1d1d1b" x="313.305606" y="119.661358" transform="rotate(-45 313.305606 119.661358)">mixed</text>
+     </g>
+    </g>
+    <g id="xtick_12">
+     <g id="line2d_20"/>
+     <g id="text_50">
+      <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; text-anchor: end; fill: #1d1d1b" x="335.871783" y="119.661358" transform="rotate(-45 335.871783 119.661358)">neutral</text>
+     </g>
+    </g>
+    <g id="text_51">
+     <text style="font-size: 8px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="298.146866" y="141.745057" transform="rotate(-0 298.146866 141.745057)">annotator C</text>
+    </g>
+   </g>
+   <g id="matplotlib.axis_6">
+    <g id="ytick_9">
+     <g id="line2d_21"/>
+    </g>
+    <g id="ytick_10">
+     <g id="line2d_22"/>
+    </g>
+    <g id="ytick_11">
+     <g id="line2d_23"/>
+    </g>
+    <g id="ytick_12">
+     <g id="line2d_24"/>
+    </g>
+   </g>
+   <g id="text_52">
+    <text style="font-size: 6.5px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="264.297601" y="35.143588" transform="rotate(-0 264.297601 35.143588)">7</text>
+   </g>
+   <g id="text_53">
+    <text style="font-size: 6.5px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="309.429954" y="35.143588" transform="rotate(-0 309.429954 35.143588)">5</text>
+   </g>
+   <g id="text_54">
+    <text style="font-size: 6.5px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="331.996131" y="35.143588" transform="rotate(-0 331.996131 35.143588)">16</text>
+   </g>
+   <g id="text_55">
+    <text style="font-size: 6.5px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="286.863778" y="57.709765" transform="rotate(-0 286.863778 57.709765)">4</text>
+   </g>
+   <g id="text_56">
+    <text style="font-size: 6.5px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="309.429954" y="57.709765" transform="rotate(-0 309.429954 57.709765)">6</text>
+   </g>
+   <g id="text_57">
+    <text style="font-size: 6.5px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="331.996131" y="57.709765" transform="rotate(-0 331.996131 57.709765)">12</text>
+   </g>
+   <g id="text_58">
+    <text style="font-size: 6.5px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="286.863778" y="80.275941" transform="rotate(-0 286.863778 80.275941)">2</text>
+   </g>
+   <g id="text_59">
+    <text style="font-size: 6.5px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #ffffff" x="309.429954" y="80.275941" transform="rotate(-0 309.429954 80.275941)">38</text>
+   </g>
+   <g id="text_60">
+    <text style="font-size: 6.5px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="331.996131" y="80.275941" transform="rotate(-0 331.996131 80.275941)">23</text>
+   </g>
+   <g id="text_61">
+    <text style="font-size: 6.5px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="309.429954" y="102.842118" transform="rotate(-0 309.429954 102.842118)">2</text>
+   </g>
+   <g id="text_62">
+    <text style="font-size: 6.5px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="331.996131" y="102.842118" transform="rotate(-0 331.996131 102.842118)">27</text>
+   </g>
+   <g id="text_63">
+    <text style="font-weight: 700; font-size: 9px; font-family: 'TeX Gyre Termes', serif; text-anchor: end; fill: #1d1d1b" x="251.209219" y="18.370706" transform="rotate(-0 251.209219 18.370706)">c</text>
+   </g>
+   <g id="text_64">
+    <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; fill: #1d1d1b" transform="translate(253.014513 7.621)">Qwen re-estimate, new rows (n = 142)</text>
+    <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; fill: #1d1d1b" transform="translate(253.014513 16.021)">A: 50 take a side · C: 13</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pd70f0e2746">
+   <rect x="36.379219" y="22.021" width="90.264706" height="90.264706"/>
+  </clipPath>
+  <clipPath id="pa36a4fb630">
+   <rect x="144.696866" y="22.021" width="90.264706" height="90.264706"/>
+  </clipPath>
+  <clipPath id="p136584b3e5">
+   <rect x="253.014513" y="22.021" width="90.264706" height="90.264706"/>
+  </clipPath>
+ </defs>
+</svg>
