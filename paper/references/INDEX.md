@@ -1,4 +1,4 @@
-# Reference inventory (2026-12-13)
+# Reference inventory (2026-12-14)
 
 PDFs are local and gitignored (`pdf/`); re-download with `fetch_sources.sh`. SHA-256 prefixes are of the
 local copies. Status: **READ_FULL** (whole text read), **READ_PARTIAL** (sections named), **ABSTRACT** (abstract and
@@ -13,7 +13,7 @@ cited unless it is also scientifically relevant.
 |---|---|---|---|---|---|
 | Hagendorff, *On the inevitability of left-leaning political bias in aligned language models*, AI and Ethics 6:424 (2026), DOI 10.1007/s43681-026-01235-8 | version of record, Springer PDF `43681_2026_Article_1235.pdf` via Univ. Stuttgart OPUS (hdl 11682/19144); CC BY 4.0. springer.com returned a bot challenge | d8c69cd97dc9c0ca | READ_FULL | S | 8 pp. Cited version. |
 | Hagendorff, arXiv:2507.15328v1 (21 Jul 2025) | arXiv | fc9b2f045c4c55f8 | READ_FULL | S | Only arXiv version. Differences in `claim_audit.md` §0. |
-| Hagendorff & Danks, AI and Ethics 3:553–566 (2023), DOI 10.1007/s43681-022-00188-y | — | — | MISSING (requested) | S? | Open access, but link.springer.com redirects automated clients to a sign-in endpoint (2026-12-13); no repository copy (OpenAlex). The target cites it as [30] only for the concession that "a lack of ground truth for morality exists"; the paper does not characterise it beyond that. |
+| Hagendorff & Danks, AI and Ethics 3:553–566 (2023), DOI 10.1007/s43681-022-00188-y | `pdf/hagendorff_danks_2023_aiethics.pdf` (sha256 fbba40d7…) | `txt/hagendorff_danks_2023_aiethics.txt` | READ (full; §3.1–3.2 closely) | S2.3 | Open access, CC BY 4.0 (Crossref licence record). Acquired 2026-12-14 with a plain `curl` of the publisher PDF link listed in its Crossref record (no browser emulation); 14 pages, official Springer typeset version. The earlier note calling it unobtainable was wrong: the 2026-12-13 failure was Springer's bot redirect, not a paywall. Cited in §2.3: §3.2 says selecting training examples and crowdworkers imports prescriptive considerations and that debiasing measures "impose other unseen data biases". The target cites it as [30] only for "a lack of ground truth for morality exists". |
 | Hagendorff & Fabi, arXiv:2301.06859v1 | arXiv | a340988e86121ba8 | READ_FULL | S | §2.2 on trainer demographics used in claim audit. |
 | Hagendorff, *Mapping the ethics of generative AI*, Minds & Machines 34:39 (2024) | VoR via Stuttgart OPUS | 869fbe4d466b7b0f | ABSTRACT | — | Not relevant to the argument; not cited. |
 

@@ -8,6 +8,7 @@ hagendorff_2025_arxiv_2507.15328v1.pdf https://arxiv.org/pdf/2507.15328v1
 hagendorff_2026_aiethics_vor.pdf https://elib.uni-stuttgart.de/server/api/core/bitstreams/48680498-9e79-45da-ac6d-3604a7094059/content
 hagendorff_fabi_2023_arxiv_2301.06859v1.pdf https://arxiv.org/pdf/2301.06859v1
 hagendorff_2024_mindsmachines.pdf https://elib.uni-stuttgart.de/server/api/core/bitstreams/f50d34a9-9930-499f-b0f1-49e78b06dd7d/content
+hagendorff_danks_2023_aiethics.pdf https://link.springer.com/content/pdf/10.1007/s43681-022-00188-y.pdf
 evaldesign_2026_arxiv_2612.15599v1.pdf https://arxiv.org/pdf/2612.15599v1
 yue_2025_arxiv_2504.13837v5.pdf https://arxiv.org/pdf/2504.13837v5
 jiang_2025_hivemind_arxiv_2510.22954v2.pdf https://arxiv.org/pdf/2510.22954v2
