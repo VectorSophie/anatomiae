@@ -171,6 +171,8 @@ def test_analyze_pipeline_runs_once_followup_labels_exist(real_units, tmp_path, 
     if not (REPO / g.KEY).exists() or not (REPO / g.AUDIT_ROOT / "labels_consensus.csv").exists():
         pytest.skip("local key or Qwen audit consensus not present")
     pytest.importorskip("tabulate")
+    real = REPO / g.ROOT / "labels_consensus.csv"
+    before = real.read_bytes() if real.exists() else None
     root = tmp_path / "qwen_gap"
     root.mkdir()
     for a in "AC":
@@ -190,7 +192,8 @@ def test_analyze_pipeline_runs_once_followup_labels_exist(real_units, tmp_path, 
     census = pd.read_csv(tmp_path / "out" / "sg_design_check_census.csv").iloc[0]
     assert census["selection_gap"] == pytest.approx(0.3158, abs=1e-3)
     assert "human_consensus_minus_jqy_same_units" in prim.index
-    assert not (REPO / g.ROOT / "labels_consensus.csv").exists()  # nothing written to the real follow-up dir
+    # nothing written to the real follow-up dir (the real consensus, once imported, stays byte-identical)
+    assert (real.read_bytes() if real.exists() else None) == before
 
 
 def test_support_undefined_share_is_the_share_of_draws_missing_the_only_right_coded_committed_item():
