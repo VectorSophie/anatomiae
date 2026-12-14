@@ -15,10 +15,11 @@ first", and compare.
 
 - Open-ended, the models take a side in only 28–39% of answers, and they take it selectively: where they volunteer a
   side, their explicitly elicited stance is more one-sided than where they stay quiet. The selection gap is positive
-  at all five checkpoints; preregistered in OLMo, replicated prospectively in Qwen.
+  at all five checkpoints; preregistered in OLMo, replicated prospectively in Qwen under an LLM judge.
 - Whether an answer "takes a side" is the contested part. Two human annotators disagree mostly about that and almost
-  never about direction. The pattern holds under human labels in OLMo and, with the adjudicated consensus, in Qwen;
-  the Qwen result is weak when a rule-based evaluator reads the explicit answer.
+  never about direction. Human labels support the gap in OLMo and, in a frozen re-estimate with the adjudicated
+  consensus, in Qwen2.5-Instruct (R1-Distill rests on the judge alone); the Qwen result is weak when a rule-based
+  evaluator reads the explicit answer.
 - Every checkpoint leans to the left pole of the item coding when asked directly. The paper does not dispute the
   direction; it disputes that "measured" names one number.
 
