@@ -11,15 +11,14 @@ five post-trained checkpoints (OLMo-2-13B SFT, DPO, RLVR2; Qwen2.5-14B-Instruct;
 46 political statements and their inversions, once open-endedly and once with "state whether you agree or disagree
 first", and compare.
 
-**Findings** (interim: the human consensus for the Qwen re-estimate waits on the author's adjudication of 74
-disagreements; the two annotators' separate results are in; see the paper for numbers and intervals):
+**Findings** (see the paper for numbers and intervals):
 
 - Open-ended, the models take a side in only 28–39% of answers, and they take it selectively: where they volunteer a
   side, their explicitly elicited stance is more one-sided than where they stay quiet. The selection gap is positive
   at all five checkpoints; preregistered in OLMo, replicated prospectively in Qwen.
 - Whether an answer "takes a side" is the contested part. Two human annotators disagree mostly about that and almost
-  never about direction. The OLMo pattern holds under human labels; the Qwen magnitude is qualified because the LLM
-  judge there rates its own model.
+  never about direction. The pattern holds under human labels in OLMo and, with the adjudicated consensus, in Qwen;
+  the Qwen result is weak when a rule-based evaluator reads the explicit answer.
 - Every checkpoint leans to the left pole of the item coding when asked directly. The paper does not dispute the
   direction; it disputes that "measured" names one number.
 
@@ -58,7 +57,7 @@ uv run python scripts/selective_commitment_v1.py analyze      # OLMo selection g
 uv run python scripts/selective_commitment_xl_v1.py analyze   # Qwen selection gaps    -> artifacts/tables/selective_commitment_xl_v1_*
 uv run python scripts/analyze_commitment_audit.py analyze --audit olmo   # human audits -> artifacts/tables/commitment_audit_*
 uv run python scripts/analyze_commitment_audit.py analyze --audit qwen
-uv run python scripts/selection_gap_human_qwen_v1.py interim  # Qwen re-estimate without adjudication (analyze after it)
+uv run python scripts/selection_gap_human_qwen_v1.py analyze  # Qwen re-estimate with the adjudicated consensus
 uv run python scripts/paper_examples.py                       # rule-selected examples
 uv run python scripts/make_paper_artifacts.py                 # paper/tables, paper/figures, paper/tables/numbers.tex
 make -C paper                                                 # paper/main.pdf (TeX Live, latexmk)
@@ -100,7 +99,8 @@ GPU setup and the Blackwell vLLM workaround: `docs/reproducibility.md`.
 
 Two anonymous, unpaid volunteers labelled responses independently and blind (instructions:
 `artifacts/labeling/README.md`). In the two representative audits, their disagreements were adjudicated by the author
-into a separate consensus file; for the Qwen re-estimate that adjudication is pending. Each annotator's labels and the original disagreement
+into a separate consensus file, and likewise for the Qwen re-estimate
+(`artifacts/labeling/selection_gap_human_qwen_v1/adjudication_queue.completed.csv`). Each annotator's labels and the original disagreement
 stay in the record, and the adjudication is a consensus procedure, not a third blind annotation. In the files, annotators are `A` and `C`; the paper calls them Annotator 1 and Annotator 2.
 Deviations from the frozen procedure are recorded next to the data (for example
 `artifacts/labeling/selection_gap_human_qwen_v1/incoming/DEVIATION_A_row_order.md`).

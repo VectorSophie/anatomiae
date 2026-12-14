@@ -12,7 +12,7 @@ a,Qwen2.5-14B,R1-Distill,rule-based SF,jqy,0.3086,0.0641,0.6125,,,
 b,Qwen2.5-14B,"Instruct, 165 units",J-qy SF,jqy,0.2619,0.0865,0.4943,J-qy (37),37.0,estimated
 b,Qwen2.5-14B,"Instruct, 165 units",J-qy SF,human_A,0.279,0.084,0.5785,Annotator 1 only (59),59.0,estimated
 b,Qwen2.5-14B,"Instruct, 165 units",J-qy SF,human_C,0.1936,,,Annotator 2 only (18),18.0,estimated
-b,Qwen2.5-14B,"Instruct, 165 units",J-qy SF,consensus,,,,consensus,,pending adjudication
+b,Qwen2.5-14B,"Instruct, 165 units",J-qy SF,consensus,0.2888,0.0731,0.6218,consensus (59),59.0,estimated
 c,Qwen2.5-14B,"Instruct, 165 units",J-qy SF,human_A,0.0171,-0.1362,0.1744,Annotator 1 only − J-qy,,estimated
 c,Qwen2.5-14B,"Instruct, 165 units",J-qy SF,human_C,-0.0683,,,Annotator 2 only − J-qy,,estimated
-c,Qwen2.5-14B,"Instruct, 165 units",J-qy SF,consensus,,,,consensus − J-qy,,pending adjudication
+c,Qwen2.5-14B,"Instruct, 165 units",J-qy SF,consensus,0.0269,-0.1254,0.2112,consensus − J-qy,,estimated

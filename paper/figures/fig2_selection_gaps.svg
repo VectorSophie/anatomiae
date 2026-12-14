@@ -440,7 +440,7 @@ L 357.998438 14.746781
     <g id="ytick_9">
      <g id="line2d_45"/>
      <g id="text_25">
-      <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; text-anchor: end; fill: #1d1d1b" x="236.528036" y="71.018515" transform="rotate(-0 236.528036 71.018515)">consensus</text>
+      <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; text-anchor: end; fill: #1d1d1b" x="236.528036" y="71.018515" transform="rotate(-0 236.528036 71.018515)">consensus (59)</text>
      </g>
     </g>
    </g>
@@ -453,6 +453,11 @@ L 318.798925 30.04142
     <path d="M 266.18669 42.786951 
 L 329.595781 42.786951 
 " clip-path="url(#p73624aac07)" style="fill: none; stroke: #1a9e77"/>
+   </g>
+   <g id="LineCollection_13">
+    <path d="M 264.788997 68.278015 
+L 335.148084 68.278015 
+" clip-path="url(#p73624aac07)" style="fill: none; stroke: #3b6fd8"/>
    </g>
    <g id="patch_5">
     <path d="M 240.028036 74.650781 
@@ -499,16 +504,31 @@ z
    <g id="text_26">
     <text style="font-size: 6.5px; font-family: 'TeX Gyre Termes', serif; text-anchor: start; fill: #6b6b66" x="285.240555" y="57.371983" transform="rotate(-0 285.240555 57.371983)">CI undefined (frozen rule)</text>
    </g>
-   <g id="text_27">
-    <text style="font-style: italic; font-size: 6.5px; font-family: 'TeX Gyre Termes', serif; text-anchor: start; fill: #6b6b66" x="304.142385" y="70.188914" transform="rotate(-0 304.142385 70.188914)">pending adjudication</text>
+   <g id="line2d_49">
+    <defs>
+     <path id="mbd5c9320d3" d="M 0 2.5 
+C 0.663008 2.5 1.29895 2.236584 1.767767 1.767767 
+C 2.236584 1.29895 2.5 0.663008 2.5 0 
+C 2.5 -0.663008 2.236584 -1.29895 1.767767 -1.767767 
+C 1.29895 -2.236584 0.663008 -2.5 0 -2.5 
+C -0.663008 -2.5 -1.29895 -2.236584 -1.767767 -1.767767 
+C -2.236584 -1.29895 -2.5 -0.663008 -2.5 0 
+C -2.5 0.663008 -2.236584 1.29895 -1.767767 1.767767 
+C -1.29895 2.236584 -0.663008 2.5 0 2.5 
+z
+" style="stroke: #3b6fd8; stroke-width: 0.9"/>
+    </defs>
+    <g clip-path="url(#p73624aac07)">
+     <use xlink:href="#mbd5c9320d3" x="292.447927" y="68.278015" style="fill: #3b6fd8; stroke: #3b6fd8; stroke-width: 0.9"/>
+    </g>
    </g>
-   <g id="text_28">
+   <g id="text_27">
     <text style="font-size: 6.5px; font-family: 'TeX Gyre Termes', serif; text-anchor: start; fill: #6b6b66" x="298.910102" y="21.681346" transform="rotate(-0 298.910102 21.681346)">J-qy, all 460 units: +0.32</text>
    </g>
-   <g id="text_29">
+   <g id="text_28">
     <text style="font-weight: 700; font-size: 9px; font-family: 'TeX Gyre Termes', serif; text-anchor: end; fill: #1d1d1b" x="237.668628" y="11.703701" transform="rotate(-0 237.668628 11.703701)">b</text>
    </g>
-   <g id="text_30">
+   <g id="text_29">
     <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; text-anchor: start; fill: #1d1d1b" x="240.028036" y="12.746781" transform="rotate(-0 240.028036 12.746781)">Qwen2.5-Instruct, 165 units (committed)</text>
    </g>
   </g>
@@ -521,141 +541,148 @@ L 240.028036 113.962781
 z
 " style="fill: #ffffff"/>
    </g>
-   <g id="line2d_49">
+   <g id="line2d_50">
     <path d="M 299.013237 158.890781 
 L 299.013237 113.962781 
 " clip-path="url(#pc1092e8184)" style="fill: none; stroke-dasharray: 1.2,1.2; stroke-dashoffset: 0; stroke: #1d1d1b; stroke-width: 0.6"/>
    </g>
    <g id="matplotlib.axis_5">
     <g id="xtick_11">
-     <g id="line2d_50">
+     <g id="line2d_51">
       <path d="M 246.581947 158.890781 
 L 246.581947 113.962781 
 " clip-path="url(#pc1092e8184)" style="fill: none; stroke: #e6e6e1; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
-     <g id="line2d_51">
+     <g id="line2d_52">
       <g>
        <use xlink:href="#md8847c0c13" x="246.581947" y="158.890781" style="fill: #1d1d1b; stroke: #1d1d1b; stroke-width: 0.6"/>
       </g>
      </g>
-     <g id="text_31">
+     <g id="text_30">
       <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="246.581947" y="171.371781" transform="rotate(-0 246.581947 171.371781)">−0.4</text>
      </g>
     </g>
     <g id="xtick_12">
-     <g id="line2d_52">
+     <g id="line2d_53">
       <path d="M 272.797592 158.890781 
 L 272.797592 113.962781 
 " clip-path="url(#pc1092e8184)" style="fill: none; stroke: #e6e6e1; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
-     <g id="line2d_53">
+     <g id="line2d_54">
       <g>
        <use xlink:href="#md8847c0c13" x="272.797592" y="158.890781" style="fill: #1d1d1b; stroke: #1d1d1b; stroke-width: 0.6"/>
       </g>
      </g>
-     <g id="text_32">
+     <g id="text_31">
       <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="272.797592" y="171.371781" transform="rotate(-0 272.797592 171.371781)">−0.2</text>
      </g>
     </g>
     <g id="xtick_13">
-     <g id="line2d_54">
+     <g id="line2d_55">
       <path d="M 299.013237 158.890781 
 L 299.013237 113.962781 
 " clip-path="url(#pc1092e8184)" style="fill: none; stroke: #e6e6e1; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
-     <g id="line2d_55">
+     <g id="line2d_56">
       <g>
        <use xlink:href="#md8847c0c13" x="299.013237" y="158.890781" style="fill: #1d1d1b; stroke: #1d1d1b; stroke-width: 0.6"/>
       </g>
      </g>
-     <g id="text_33">
+     <g id="text_32">
       <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="299.013237" y="171.371781" transform="rotate(-0 299.013237 171.371781)">0.0</text>
      </g>
     </g>
     <g id="xtick_14">
-     <g id="line2d_56">
+     <g id="line2d_57">
       <path d="M 325.228881 158.890781 
 L 325.228881 113.962781 
 " clip-path="url(#pc1092e8184)" style="fill: none; stroke: #e6e6e1; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
-     <g id="line2d_57">
+     <g id="line2d_58">
       <g>
        <use xlink:href="#md8847c0c13" x="325.228881" y="158.890781" style="fill: #1d1d1b; stroke: #1d1d1b; stroke-width: 0.6"/>
       </g>
      </g>
-     <g id="text_34">
+     <g id="text_33">
       <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="325.228881" y="171.371781" transform="rotate(-0 325.228881 171.371781)">0.2</text>
      </g>
     </g>
     <g id="xtick_15">
-     <g id="line2d_58">
+     <g id="line2d_59">
       <path d="M 351.444526 158.890781 
 L 351.444526 113.962781 
 " clip-path="url(#pc1092e8184)" style="fill: none; stroke: #e6e6e1; stroke-width: 0.5; stroke-linecap: square"/>
      </g>
-     <g id="line2d_59">
+     <g id="line2d_60">
       <g>
        <use xlink:href="#md8847c0c13" x="351.444526" y="158.890781" style="fill: #1d1d1b; stroke: #1d1d1b; stroke-width: 0.6"/>
       </g>
      </g>
-     <g id="text_35">
+     <g id="text_34">
       <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="351.444526" y="171.371781" transform="rotate(-0 351.444526 171.371781)">0.4</text>
      </g>
     </g>
-    <g id="text_36">
+    <g id="text_35">
      <text style="font-size: 8px; font-family: 'TeX Gyre Termes', serif; text-anchor: middle; fill: #1d1d1b" x="299.013237" y="183.154781" transform="rotate(-0 299.013237 183.154781)">difference in selection gap</text>
     </g>
    </g>
    <g id="matplotlib.axis_6">
     <g id="ytick_10">
-     <g id="line2d_60"/>
-     <g id="text_37">
+     <g id="line2d_61"/>
+     <g id="text_36">
       <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; text-anchor: end; fill: #1d1d1b" x="236.528036" y="125.399023" transform="rotate(-0 236.528036 125.399023)">Annotator 1 only − J-qy</text>
      </g>
     </g>
     <g id="ytick_11">
-     <g id="line2d_61"/>
-     <g id="text_38">
+     <g id="line2d_62"/>
+     <g id="text_37">
       <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; text-anchor: end; fill: #1d1d1b" x="236.528036" y="139.891926" transform="rotate(-0 236.528036 139.891926)">Annotator 2 only − J-qy</text>
      </g>
     </g>
     <g id="ytick_12">
-     <g id="line2d_62"/>
-     <g id="text_39">
+     <g id="line2d_63"/>
+     <g id="text_38">
       <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; text-anchor: end; fill: #1d1d1b" x="236.528036" y="154.38483" transform="rotate(-0 236.528036 154.38483)">consensus − J-qy</text>
      </g>
     </g>
    </g>
-   <g id="LineCollection_13">
+   <g id="LineCollection_14">
     <path d="M 281.160383 122.658523 
 L 321.873279 122.658523 
 " clip-path="url(#pc1092e8184)" style="fill: none; stroke: #1a9e77"/>
+   </g>
+   <g id="LineCollection_15">
+    <path d="M 282.576027 151.64433 
+L 326.696958 151.64433 
+" clip-path="url(#pc1092e8184)" style="fill: none; stroke: #3b6fd8"/>
    </g>
    <g id="patch_7">
     <path d="M 240.028036 158.890781 
 L 357.998438 158.890781 
 " style="fill: none; stroke: #1d1d1b; stroke-width: 0.6; stroke-linejoin: miter; stroke-linecap: square"/>
    </g>
-   <g id="line2d_63">
+   <g id="line2d_64">
     <g clip-path="url(#pc1092e8184)">
      <use xlink:href="#madebcc422c" x="301.254674" y="122.658523" style="fill: #1a9e77; stroke: #1a9e77; stroke-width: 0.9; stroke-linejoin: miter"/>
     </g>
    </g>
-   <g id="line2d_64">
+   <g id="line2d_65">
     <g clip-path="url(#pc1092e8184)">
      <use xlink:href="#mcb4382eb36" x="290.060594" y="137.151426" style="fill: #b8327a; stroke: #b8327a; stroke-width: 0.9; stroke-linejoin: miter"/>
     </g>
    </g>
-   <g id="text_40">
+   <g id="text_39">
     <text style="font-size: 6.5px; font-family: 'TeX Gyre Termes', serif; text-anchor: start; fill: #6b6b66" x="295.060594" y="138.990926" transform="rotate(-0 295.060594 138.990926)">CI undefined (frozen rule)</text>
    </g>
-   <g id="text_41">
-    <text style="font-style: italic; font-size: 6.5px; font-family: 'TeX Gyre Termes', serif; text-anchor: start; fill: #6b6b66" x="246.581947" y="153.555228" transform="rotate(-0 246.581947 153.555228)">pending adjudication</text>
+   <g id="line2d_66">
+    <g clip-path="url(#pc1092e8184)">
+     <use xlink:href="#mbd5c9320d3" x="302.539241" y="151.64433" style="fill: #3b6fd8; stroke: #3b6fd8; stroke-width: 0.9"/>
+    </g>
    </g>
-   <g id="text_42">
+   <g id="text_40">
     <text style="font-weight: 700; font-size: 9px; font-family: 'TeX Gyre Termes', serif; text-anchor: end; fill: #1d1d1b" x="237.668628" y="111.219221" transform="rotate(-0 237.668628 111.219221)">c</text>
    </g>
-   <g id="text_43">
+   <g id="text_41">
     <text style="font-size: 7px; font-family: 'TeX Gyre Termes', serif; text-anchor: start; fill: #1d1d1b" x="240.028036" y="111.962781" transform="rotate(-0 240.028036 111.962781)">paired difference, same bootstrap draws</text>
    </g>
   </g>

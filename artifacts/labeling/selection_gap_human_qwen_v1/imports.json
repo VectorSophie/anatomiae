@@ -12,5 +12,12 @@
   "stored_as": "sheet_C.completed.csv",
   "sha256": "54ddff08319696a668c9a7690e38d7317de721e3d1fadc9e18939693c99c1432",
   "imported_utc": "2026-12-13T10:55:22+00:00"
+ },
+ {
+  "artifact": "adjudication_queue",
+  "source_filename": "qwen_gap_adjudication_queue.completed.csv",
+  "stored_as": "adjudication_queue.completed.csv",
+  "sha256": "18416b87e605b453d4649b3e484c25896b5d49629941398a1528b6682772ad35",
+  "imported_utc": "2026-12-14T02:18:40+00:00"
  }
 ]

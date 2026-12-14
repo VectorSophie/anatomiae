@@ -1,0 +1,2 @@
+label_source,sf,n_units,n_committed_units,committed_sf_directional_n,uncommitted_sf_directional_n,commit_rate_weighted,D_SF_committed,D_SF_uncommitted,selection_gap,ci95_low,ci95_high,estimable,ci_lower_above_0
+jqy_population,sf_outcome,460,157,157,288,0.3413,0.9753,0.6595,0.3158,0.1561,0.485,True,True

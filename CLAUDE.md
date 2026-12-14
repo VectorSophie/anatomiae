@@ -23,9 +23,7 @@ On the maintainer workstation use physical GPU 1 only, through the shared queue,
 `CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=1` and `bash scripts/gpu_preflight.sh` first. Tensor parallel size
 1. Known Blackwell/vLLM workaround: `VLLM_ATTENTION_BACKEND=FLASHINFER`. No new GPU experiments are planned.
 
-## Open
+## Status
 
-The Qwen human re-estimate waits on the researcher's blind adjudication
-(`artifacts/labeling/standalone/adjudication_qwen_gap.html`). Then: `analyze_commitment_audit.py import-adjudication
---audit qwen_gap <file>`, `consensus --audit qwen_gap`, `selection_gap_human_qwen_v1.py analyze`,
-`make_paper_artifacts.py`, `make -C paper`.
+All human labels and adjudications are in (Qwen re-estimate adjudication imported 2026-12-14). The paper is final;
+no new GPU experiments or labels are planned.

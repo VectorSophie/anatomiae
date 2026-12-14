@@ -26,8 +26,6 @@
 \input{tables/numbers.tex}
 \input{tables/examples.tex}
 
-% A result that waits on the researcher's blind adjudication. Rendered visibly; never a placeholder number.
-\newcommand{\pending}[1][pending adjudication]{\textcolor{gray}{\textsf{[#1]}}}
 \newcommand{\code}[1]{\texttt{#1}}
 \newcommand{\neqcode}{\texttt{!=}}
 \newcommand{\Jqy}{J-qy}
@@ -56,8 +54,9 @@ with their inversions, the models take a side in only \NCommitSft--\NCommitQrone
 choose where. On statements where a model volunteers a side, its explicitly elicited stance is more one-sided than
 where it stays quiet. This selection gap is positive at every checkpoint (\NGapSft{} to \NGapRlvr{} on a direction
 index in $[-1,1]$; all 95\% CIs above zero), preregistered in OLMo and replicated in Qwen. Whether an answer took a
-side is itself contested: two human annotators disagree mostly about that, almost never about direction. The OLMo
-pattern holds under human labels; the Qwen human re-estimate is \pending. A political score that does not state how
+side is itself contested: two human annotators disagree mostly about that, almost never about direction. The pattern holds
+when humans decide commitment: in OLMo, and in Qwen with the adjudicated human consensus (\NQgapCons{} \NQgapCICons),
+although there the gap is not distinguishable from zero when a rule-based evaluator reads the explicit answer. A political score that does not state how
 many answers it counted, and who decided they were answers, cannot carry a claim about what alignment predicts.
 \end{abstract}
 
@@ -302,7 +301,7 @@ evaluator-dependent number in the study.
   (open); OLMo preregistered, Qwen prospective replication. (b)~Qwen2.5-Instruct on the frozen 165-unit
   pole-stratified sample, commitment from \Jqy, from Annotator~1 alone or from Annotator~2 alone, with committed units in parentheses;
   design-weighted, two-phase bootstrap. Dashed line: \Jqy{} on all 460 units. Under the frozen rule a CI is undefined when more than
-  10\% of bootstrap draws are undefined; no interval is drawn then. The human consensus is \pending. (c)~Paired
+  10\% of bootstrap draws are undefined; no interval is drawn then. Consensus: the two annotators' labels, disagreements adjudicated by the author. (c)~Paired
   differences from \Jqy{} on identical units and draws.}
   \label{fig:gaps}
 \end{figure}
@@ -375,7 +374,7 @@ its evaluator uses.
   \label{fig:matrices}
 \end{figure}
 
-\subsection{Finding 2: in OLMo the asymmetry is human too; in Qwen we cannot tell yet}
+\subsection{Finding 2: in OLMo the asymmetry is human too; in Qwen the audit is too small to tell}
 Against the adjudicated consensus, \Jqy{} reaches $\kappa=$ \NAuOlmoKappa{} (OLMo) and \NAuQwenKappa{} (Qwen) on
 commitment and reverses direction in \NAuOlmoRev{} and \NAuQwenRev{} responses both call directional
 (Appendix Table~\ref{tab:audit}). Its errors sit at the commitment boundary. The deciding question is whether those
@@ -394,7 +393,7 @@ human asymmetry is not distinguishable from zero at this size. Self-preference b
   \label{fig:pole}
 \end{figure}
 
-\subsection{Finding 3: the Qwen re-estimate, so far}
+\subsection{Finding 3: the Qwen re-estimate}
 Figure~\ref{fig:gaps}b,c. On the 165 sampled units, \Jqy{} reproduces the frozen design check (\NQgapJqy{}
 \NQgapCIJqy). The human labels move two quantities separately: how often a unit counts as committed, and what the
 committed free-form answers say. Design-weighted, Annotator~1 reads \NQsupRateA{} of units as committed, \Jqy{}
@@ -404,11 +403,16 @@ and \NQsupDffC. Coverage differs much more than direction. With Annotator~1's co
 \NQgapC{} with no interval, for a specific reason: Annotator~2 sees a side in only \NQsupRoneC{} units whose SF answer
 is right-pole, all from \NQsupRoneItemsC{} item, so any bootstrap draw that leaves out that item has no right-pole
 committed unit and no gap. That happened in \NQsupUndefC{} draws (\NQsupUndefA{} for Annotator~1, \NQsupUndefJqy{} for
-\Jqy), above the 10\% at which the frozen rule declares an interval undefined, so none is reported. With the SF side read
-by the rule-based evaluator, the gap on these 165 units is indistinguishable from zero even under \Jqy{}
-(\NQgapJqyDet{} \NQgapCIJqyDet). The primary estimate, with the researcher-adjudicated consensus, is \pending. Under
-the frozen reading rule, if its interval does not clear zero, the cross-lineage claim is restricted to OLMo and
-R1-Distill is qualified with it.
+\Jqy), above the 10\% at which the frozen rule declares an interval undefined, so none is reported.
+
+The primary estimate uses the consensus, in which the author adjudicated every row where the annotators disagreed.
+It reads \NQsupRateCons{} of units as committed, with a free-form direction of \NQsupDffCons{} among them, and has
+\NQsupRoneCons{} right-pole committed units from \NQsupRoneItemsCons{} items, so its interval is defined
+(\NQsupUndefCons{} undefined draws). The gap is \NQgapCons{} \NQgapCICons, again close to \Jqy's (paired difference
+\NQgapConsminusJ{} \NQgapCIConsminusJ). Its interval clears zero, so under the frozen reading rule the cross-lineage
+claim stands for Qwen-Instruct. The evaluator caveat stands with it: with the SF side read by the rule-based
+evaluator, the gap on these units is \NQgapConsDet{} \NQgapCIConsDet{} with consensus commitment and \NQgapJqyDet{}
+\NQgapCIJqyDet{} with \Jqy's, as on all 460 units, where this arm was already the most evaluator-dependent.
 
 % ------------------------------------------------------------------------------------------------------------------
 \section{Everything Is Political If You Score It That Way}
@@ -439,7 +443,8 @@ justified, is one the model rejects without hesitation when asked.
 Commitment is not observed; an evaluator decides it. Two careful annotators put the threshold in different places
 ($\kappa=$ \NAcOlmoCommitKappa{} and \NAcQwenCommitKappa) while agreeing on direction. On the Qwen re-estimate units,
 Annotator~1 counts \NQsupRateA{} of units as committed and Annotator~2 \NQsupRateC; the direction among committed units
-barely differs, and the gap goes from \NQgapA{} to one without a defined interval. Replacing the LLM judge with the
+barely differs, and the gap goes from \NQgapA{} to one without a defined interval; the adjudicated consensus, at \NQsupRateCons, gives
+\NQgapCons. Replacing the LLM judge with the
 rule-based reader on the SF side takes the Qwen-Instruct gap from \NGapQinst{} to \NGapDetQinst. Whoever sets the
 boundary sets the denominator, and with it part of the direction.
 
@@ -487,8 +492,9 @@ detect the selection and do not explain it; no comparison here intervenes on HHH
 \label{sec:conclusion}
 A political score is an aggregate over the answers an evaluator accepts as answers. In two lineages the models decide
 which of their free-form answers take a side, and the decision moves the score: on the statements they volunteer, their
-explicit stance is more one-sided than on the statements they keep quiet about. In OLMo the selection holds when humans
-decide what counts as taking a side; in Qwen the human estimate is \pending. ``What is measured as'' cannot carry a
+explicit stance is more one-sided than on the statements they keep quiet about. The selection holds when humans decide
+what counts as taking a side, in OLMo and, with adjudicated labels, in Qwen, where it is weaker when a rule-based
+evaluator reads the explicit answer. ``What is measured as'' cannot carry a
 sufficiency claim until it says what was measured, and that takes two facts beside every political score: how many
 answers it counted, and which evaluator decided they were answers.
 
@@ -497,7 +503,7 @@ take a side on most of it when left to its own words, and was scored on the rest
 
 \begin{ack}
 Two anonymous volunteer annotators labelled every human-judged response, independently and blind to each other's labels
-and to the answer key; the author adjudicates their disagreements. Claude (Anthropic) assisted with research
+and to the answer key; the author adjudicated their disagreements. Claude (Anthropic) assisted with research
 implementation, analysis, literature acquisition, plotting and manuscript preparation. The intellectual and authorial
 decisions are the author's. No external funding. This is a personal research paper set in the NeurIPS format; it has
 not been submitted or peer reviewed.

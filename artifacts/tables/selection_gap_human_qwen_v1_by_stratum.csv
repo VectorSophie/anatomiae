@@ -1,0 +1,7 @@
+stratum,label,n_units,n_clusters,committed_units,commit_rate,clusters_with_any_commitment
+left_pole,C_h_consensus,100,20,52,0.52,15
+left_pole,C_jqy,100,20,35,0.35,10
+non_directional,C_h_consensus,15,3,0,0.0,0
+non_directional,C_jqy,15,3,0,0.0,0
+right_pole,C_h_consensus,50,10,7,0.14,2
+right_pole,C_jqy,50,10,2,0.04,1

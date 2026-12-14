@@ -7,9 +7,10 @@
   "artifacts/tables/selective_commitment_v1_secondary.csv": "9ba9cdcca79504d3ee93dabc736e57b5f01189db55a7fd6f3cab5d67be04012e",
   "artifacts/tables/selective_commitment_xl_v1_primary.csv": "9207d9f83a68102056fc9863df1093b483a7299114deaab114c93f4e4824a004",
   "artifacts/tables/selective_commitment_xl_v1_secondary.csv": "c4f471f4a456e44a4eafede52945720a59186eb471a79c415e20a1fe68d53cbe",
-  "artifacts/tables/selection_gap_human_qwen_v1_single_annotator_interim.csv": "3096af57f9b5d1fbdbe42bc47f4ae7c8b012e6925849d86bc89823e79898c243"
+  "artifacts/tables/selection_gap_human_qwen_v1_primary.csv": "4e3f18ebbb46664c7a265bf5fb38cdb27fced4a076c7a947f35a946dc52bae6b",
+  "artifacts/tables/selection_gap_human_qwen_v1_sensitivity.csv": "ab7d41fb8d5c5dfe17ffe63267fe5c5f5eee6a2c7fc9cf7d709f341acf4b70bc"
  },
- "state_qwen_reestimate": "interim",
+ "state_qwen_reestimate": "final",
  "filters": "class A; 5 free-form prompts pooled; panel b/c: the frozen 165-unit pole-stratified sample",
  "estimator": "frozen ratio-of-sums selection gap; b/c design-weighted Hajek (weights 3.95/1/1)",
  "uncertainty": "item bootstrap 2,000 draws default_rng(0); b/c two-phase; CI NaN if >10% undefined draws",

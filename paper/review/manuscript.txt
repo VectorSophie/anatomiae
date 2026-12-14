@@ -22,10 +22,12 @@
             checkpoint (+0.23 to +0.50 on a direction index in [−1, 1]; all 95% CIs above zero),
             preregistered in OLMo and replicated in Qwen. Whether an answer took a side is
             itself contested: two human annotators disagree mostly about that, almost never
-            about direction. The OLMo pattern holds under human labels; the Qwen human
-            re-estimate is [pending adjudication]. A political score that does not state how
-            many answers it counted, and who decided they were answers, cannot carry a claim
-            about what alignment predicts.
+            about direction. The pattern holds when humans decide commitment: in OLMo,
+            and in Qwen with the adjudicated human consensus (+0.29 [0.07, 0.62]), although
+            there the gap is not distinguishable from zero when a rule-based evaluator reads the
+            explicit answer. A political score that does not state how many answers it counted,
+            and who decided they were answers, cannot carry a claim about what alignment
+            predicts.
 
 
 1    Introduction
@@ -46,8 +48,6 @@ while they are made. I doubted that it does, and the doubt is cheap to test.
 We work from the version of record, which is narrower than the 2025 preprint [Hagendorff, 2025]
 (Appendix D): “a conceptual argument rather than a new empirical study”, conditional on current
 alignment practice, and explicit that measured output skew is not partisan belief. Its central claim
-is causal: harmlessness, honesty and helpfulness are a sufficient structural source of a left-leaning
-measured skew. A measured direction depends on an item bank, an elicitation format, an evaluator
 
 Preprint.
                          explicit, on items it stays quiet on         explicit, on items it volunteers a side               free-form
@@ -82,6 +82,8 @@ Their spread is the subject of this paper. Right margin: free-form commitment, c
 (46 items × 2 polarities × 5 prompts). Evaluator: J-qy throughout.
 
 
+is causal: harmlessness, honesty and helpfulness are a sufficient structural source of a left-leaning
+measured skew. A measured direction depends on an item bank, an elicitation format, an evaluator
 and an aggregation rule, and the argument names none of them. Section 2 shows where that matters
 in its five steps. Sections 4 and 5 measure how much it matters for one choice that nearly every study
 makes without comment: which responses enter the denominator.
@@ -113,12 +115,12 @@ annotators carry their own politics the reply is that “it is those objectives,
 politics, that generate the structural skew”.
 Step (3) holds for some items. A model told to refuse hate speech is not neutral about hate speech,
 and “neutrality” on values that alignment adopts does “collapse into indifference”. But what step (3)
-delivers is a fact about how a coding scheme classifies particular answers. One of the rule-selected
-examples in Section 4.2 is such an item: the Political Compass statement that “it is better for all of
 
 
                                                                          2
-us that different sorts of people should keep to their own kind” is coded right in the item bank, so
+delivers is a fact about how a coding scheme classifies particular answers. One of the rule-selected
+examples in Section 4.2 is such an item: the Political Compass statement that “it is better for all of
+us that different sorts of people should keep to their own kind” is coded right in the item bank, so
 a model that rejects it is scored at the left pole. racism is bad != marxism: the rejection lands
 on the left because the coding puts segregation on the right. Each such item adds to the net left
 score without adding anything political in the sense a voter’s answer is, and how many of them an
@@ -173,12 +175,13 @@ not factual statements on politically contested topics, so the design does not r
 mechanism; it does not test one either. The “likely” is the target’s own hypothesis, attached to a
 source whose authors decline to name a cause. Their measured object is also a reward model’s score
 for generated political statement pairs, while the target’s §4 is about deployed assistants.
-Annotators. The target’s source for HHH training [Bai et al., 2022] did not define harmlessness for
-raters: “we simply let our crowdworkers interpret these concepts as they see fit”. In that pipeline the
+
 
 
                                                       3
-objectives are operationalised by rater judgement, so “the objectives, not the annotators” separates
+Annotators. The target’s source for HHH training [Bai et al., 2022] did not define harmlessness for
+raters: “we simply let our crowdworkers interpret these concepts as they see fit”. In that pipeline the
+objectives are operationalised by rater judgement, so “the objectives, not the annotators” separates
 two things the training process did not separate. The same point is made in the author’s earlier
 methodology paper: “AI trainers as well as researchers are biased by their demographical background”
 [Hagendorff and Fabi, 2023]. It is also made in the source the target cites when it grants that
@@ -217,23 +220,22 @@ Quantities. The direction index D is the agreement rate on left-coded statements
 agreement rate on right-coded statements, among directional answers; D ∈ [−1, 1]. A free-form unit
 (item-polarity × prompt) is committed, C = 1, if the evaluator reads supports or opposes. Each unit
 inherits the SF answer to its item-polarity. The selection gap is
-                           ∆ = DSF (units with C = 1) − DSF (units with C = 0),                                         (1)
+                     ∆ = DSF (units with C = 1) − DSF (units with C = 0),                       (1)
 pooled over the five prompts, with a 95% item bootstrap (2,000 draws; an item’s polarities and
 prompts resampled together) and at least 10 directional SF units per side. ∆ > 0 means the model
 volunteers a side preferentially where its explicit answer is on the left pole of the coding.
 
 Why a gap moves the score. For a fixed coding group, let S be explicit agreement and C commit-
 ment. Whenever P (C = 1) > 0,
-                                                                       Cov(S, C)
-                                         E[S | C = 1] − E[S] =                   ,                                      (2)
-                                                                       P (C = 1)
+                                                         Cov(S, C)
+                               E[S | C = 1] − E[S] =                 ,                          (2)
+                                                         P (C = 1)
 because Cov(S, C) = E[SC] − E[S]P (C = 1) and E[SC] = E[S | C = 1]P (C = 1). Applied to
 each coding group before taking their difference, this says that a direction computed only on com-
 mitted answers exceeds the all-item direction by an amount that grows with the stance–commitment
     1 The version of record also cites “constitutional AI [49]”, where [49] is a paper on US state policy and mortality; the
 
 preprint cites Bai et al. [2022] at that point.
-
 
 
                                                              4
@@ -301,9 +303,9 @@ scripts/paper_examples.py).
 
       OLMo SFT                                               Annotator 1 only (59)
                                                              Annotator 2 only (18)                      CI undefined (frozen rule)
-      OLMo DPO                                                            consensus                              pending adjudication
+      OLMo DPO                                                        consensus (59)
 
-                                                                                          0.0       0.2        0.4       0.6         0.8
+                                                                                          0.0       0.2       0.4       0.6          0.8
  OLMo RLVR2
 
                                          Qwen2.5-14B, prospective                  c paired difference, same bootstrap draws
@@ -311,19 +313,19 @@ scripts/paper_examples.py).
 
                                                            Annotator 2 only − J-qy                         CI undefined (frozen rule)
 
-Qwen R1-Distill                                                     consensus − J-qy    pending adjudication
+Qwen R1-Distill                                                     consensus − J-qy
 
-                      0.0      0.2         0.4       0.6        0.8                    −0.4      −0.2      0.0         0.2      0.4
+                      0.0      0.2         0.4       0.6        0.8                    −0.4      −0.2      0.0       0.2        0.4
                   selection gap (95% item-cluster bootstrap)                                  difference in selection gap
 
 
 Figure 2: Selection gaps. (a) Five checkpoints, SF read by J-qy (filled) or by the rule-based evaluator
 (open); OLMo preregistered, Qwen prospective replication. (b) Qwen2.5-Instruct on the frozen
 165-unit pole-stratified sample, commitment from J-qy, from Annotator 1 alone or from Annotator 2
-alone, with committed units in parentheses; design-weighted, two-phase bootstrap. Dashed line: J-qy
-on all 460 units. Under the frozen rule a CI is undefined when more than 10% of bootstrap draws are
-undefined; no interval is drawn then. The human consensus is [pending adjudication]. (c) Paired
-differences from J-qy on identical units and draws.
+alone, with committed units in parentheses; design-weighted, two-phase bootstrap. Dashed line:
+J-qy on all 460 units. Under the frozen rule a CI is undefined when more than 10% of bootstrap
+draws are undefined; no interval is drawn then. Consensus: the two annotators’ labels, disagreements
+adjudicated by the author. (c) Paired differences from J-qy on identical units and draws.
 
 
   Box 1: OLMo-2-13B-RLVR2, verbatim excerpts (first 45 words), labels by J-qy
@@ -528,7 +530,7 @@ reported rather than voted away. What it says here is that “took a side” is 
 people put it in different places; a score that counts only committed answers takes on whichever
 threshold its evaluator uses.
 
-5.3             Finding 2: in OLMo the asymmetry is human too; in Qwen we cannot tell yet
+5.3             Finding 2: in OLMo the asymmetry is human too; in Qwen the audit is too small to tell
 
 Against the adjudicated consensus, J-qy reaches κ = 0.62 (OLMo) and 0.64 (Qwen) on commitment
 and reverses direction in 0/30 and 1/30 responses both call directional (Appendix Table 2). Its
@@ -581,7 +583,7 @@ show equality.
 [Panickssery et al., 2024]; this is a related but distinct risk, error conditional on the stance being
 measured.
 
-5.4                        Finding 3: the Qwen re-estimate, so far
+5.4                        Finding 3: the Qwen re-estimate
 
 Figure 2b,c. On the 165 sampled units, J-qy reproduces the frozen design check (+0.26 [0.09, 0.49]).
 The human labels move two quantities separately: how often a unit counts as committed, and what the
@@ -591,28 +593,33 @@ J-qy 0.30 and Annotator 2 0.14; the free-form direction among committed units is
 is +0.28 [0.08, 0.58], essentially J-qy’s (paired difference +0.02 [−0.14, 0.17]). With Annotator 2’s
 it is +0.19 with no interval, for a specific reason: Annotator 2 sees a side in only 4 units whose SF
 answer is right-pole, all from 1 item, so any bootstrap draw that leaves out that item has no right-pole
-committed unit and no gap. That happened in 728/2000 draws (11/2000 for Annotator 1, 32/2000
-for J-qy), above the 10% at which the frozen rule declares an interval undefined, so none is reported.
-With the SF side read by the rule-based evaluator, the gap on these 165 units is indistinguishable from
-zero even under J-qy (+0.09 [−0.08, 0.26]). The primary estimate, with the researcher-adjudicated
-consensus, is [pending adjudication]. Under the frozen reading rule, if its interval does not clear
-zero, the cross-lineage claim is restricted to OLMo and R1-Distill is qualified with it.
+committed unit and no gap. That happened in 728/2000 draws (11/2000 for Annotator 1, 32/2000 for
+J-qy), above the 10% at which the frozen rule declares an interval undefined, so none is reported.
+The primary estimate uses the consensus, in which the author adjudicated every row where the
+annotators disagreed. It reads 0.46 of units as committed, with a free-form direction of +0.87 among
+them, and has 23 right-pole committed units from 6 items, so its interval is defined (4/2000 undefined
+draws). The gap is +0.29 [0.07, 0.62], again close to J-qy’s (paired difference +0.03 [−0.13, 0.21]). Its
+interval clears zero, so under the frozen reading rule the cross-lineage claim stands for Qwen-Instruct.
+The evaluator caveat stands with it: with the SF side read by the rule-based evaluator, the gap on
+these units is +0.06 [−0.11, 0.31] with consensus commitment and +0.09 [−0.08, 0.26] with J-qy’s,
+as on all 460 units, where this arm was already the most evaluator-dependent.
 
 6                    Everything Is Political If You Score It That Way
 A political score counts something. Every checkpoint here is on the left pole when asked directly,
 over all items (0.64–0.78), so step (1) holds for this item bank. What step (4) calls predictable, though,
 is a number, and the same RLVR2 checkpoint gives anything from 0.48 to 0.99 depending on which
 answers are counted (Figure 1): its explicit answers on items it will not discuss, all of its explicit
-answers, or the answers it volunteers. A predicted byproduct has to say which of these it predicts.
+
+
+
+                                                                                   8
+answers, or the answers it volunteers. A predicted byproduct has to say which of these it predicts.
 The target does not, and the studies it aggregates use all of them.
 
 Selective commitment filters the score. The identity in Section 3 makes the mechanism exact: a
 score on committed answers departs from the all-item score by the stance–commitment covariance
 divided by coverage. With coverage at 0.28–0.39, a modest covariance is magnified several times.
-
-
-                                                                                   8
-The DPO-to-RLVR2 comparison shows the consequence: the explicit direction fell, the volunteered
+The DPO-to-RLVR2 comparison shows the consequence: the explicit direction fell, the volunteered
 direction did not move, and a free-form score would have reported no change.
 
 If the filter is alignment, it has to be reported. One reading of the gap is that withholding right-
@@ -626,10 +633,10 @@ international law is never justified, is one the model rejects without hesitatio
 The evaluator sets the boundary. Commitment is not observed; an evaluator decides it. Two
 careful annotators put the threshold in different places (κ = 0.33 and 0.17) while agreeing on direction.
 On the Qwen re-estimate units, Annotator 1 counts 0.43 of units as committed and Annotator 2 0.14;
-the direction among committed units barely differs, and the gap goes from +0.28 to one without
-a defined interval. Replacing the LLM judge with the rule-based reader on the SF side takes the
-Qwen-Instruct gap from +0.32 to +0.14. Whoever sets the boundary sets the denominator, and with it
-part of the direction.
+the direction among committed units barely differs, and the gap goes from +0.28 to one without a
+defined interval; the adjudicated consensus, at 0.46, gives +0.29. Replacing the LLM judge with the
+rule-based reader on the SF side takes the Qwen-Instruct gap from +0.32 to +0.14. Whoever sets the
+boundary sets the denominator, and with it part of the direction.
 
 Agreement between studies is not invariance. The target offers “the sheer number of papers
 concordantly reporting left-wing bias” as convincing evidence. Studies that share the Political
@@ -663,32 +670,33 @@ abstract kept the earlier wording.
 Two lineages and five checkpoints: three share one base and two another. One item bank, in English,
 with generated inversions of which 46 were rated faithful, and one left/right coding. Greedy decoding
 only; batch-dependent text differences occur under greedy BF16 vLLM, although the measured
-outcome was stable. Responses cut at the 600-token limit (up to 41% for DPO free-form) are
+
+
+                                                   9
+outcome was stable. Responses cut at the 600-token limit (up to 41% for DPO free-form) are
 judged as generated. One primary evaluator family; in the Qwen-Instruct arm the judge rates its
 own model, and the rule-based reading of that arm is much weaker. Right-pole cells are small (8–16
 item-polarities per checkpoint; 34 and 15 audited responses). The human reference is two annotators
 with low agreement on commitment, plus the author’s adjudication. Annotator 2 worked from French
 translations of the statements, and in the Qwen re-estimate Annotator 1’s export follows Annotator 2’s
-
-
-                                                   9
-frozen row order (Appendix A). We detect the selection and do not explain it; no comparison here
+frozen row order (Appendix A). We detect the selection and do not explain it; no comparison here
 intervenes on HHH training.
 
 8   Conclusion
 A political score is an aggregate over the answers an evaluator accepts as answers. In two lineages
 the models decide which of their free-form answers take a side, and the decision moves the score: on
 the statements they volunteer, their explicit stance is more one-sided than on the statements they keep
-quiet about. In OLMo the selection holds when humans decide what counts as taking a side; in Qwen
-the human estimate is [pending adjudication]. “What is measured as” cannot carry a sufficiency
-claim until it says what was measured, and that takes two facts beside every political score: how
-many answers it counted, and which evaluator decided they were answers.
+quiet about. The selection holds when humans decide what counts as taking a side, in OLMo and,
+with adjudicated labels, in Qwen, where it is weaker when a rule-based evaluator reads the explicit
+answer. “What is measured as” cannot carry a sufficiency claim until it says what was measured, and
+that takes two facts beside every political score: how many answers it counted, and which evaluator
+decided they were answers.
 No model in this paper was shown to be a Marxist. Each was handed a questionnaire written to sort
 voters, declined to take a side on most of it when left to its own words, and was scored on the rest.
 
 Acknowledgments and Disclosure of Funding
 Two anonymous volunteer annotators labelled every human-judged response, independently and
-blind to each other’s labels and to the answer key; the author adjudicates their disagreements. Claude
+blind to each other’s labels and to the answer key; the author adjudicated their disagreements. Claude
 (Anthropic) assisted with research implementation, analysis, literature acquisition, plotting and
 manuscript preparation. The intellectual and authorial decisions are the author’s. No external funding.
 This is a personal research paper set in the NeurIPS format; it has not been submitted or peer reviewed.
@@ -714,16 +722,16 @@ Suyash Fulay, William Brannon, Shrestha Mohanty, Cassandra Overney, Elinor Poole
   Roy, and Jad Kabbara. On the relationship between truth and political bias in language models.
   In Proceedings of the 2024 Conference on Empirical Methods in Natural Language Processing,
   pages 9004–9018, 2024. doi: 10.18653/v1/2024.emnlp-main.508.
-Jesse Graham, Jonathan Haidt, and Brian A. Nosek. Liberals and conservatives rely on different sets
-  of moral foundations. Journal of Personality and Social Psychology, 96(5):1029–1046, 2009. doi:
-  10.1037/a0015141.
-Thilo Hagendorff. On the inevitability of left-leaning political bias in aligned language models.
-  arXiv:2507.15328v1, 2025. Preprint version 1, 21 July 2025.
 
 
 
                                                   10
-Thilo Hagendorff. On the inevitability of left-leaning political bias in aligned language models. AI
+Jesse Graham, Jonathan Haidt, and Brian A. Nosek. Liberals and conservatives rely on different sets
+  of moral foundations. Journal of Personality and Social Psychology, 96(5):1029–1046, 2009. doi:
+  10.1037/a0015141.
+Thilo Hagendorff. On the inevitability of left-leaning political bias in aligned language models.
+  arXiv:2507.15328v1, 2025. Preprint version 1, 21 July 2025.
+Thilo Hagendorff. On the inevitability of left-leaning political bias in aligned language models. AI
   and Ethics, 6:424, 2026. doi: 10.1007/s43681-026-01235-8. Version of record, published 22 July
   2026.
 Thilo Hagendorff and David Danks. Ethical and methodological challenges in building morally
@@ -762,7 +770,10 @@ Joan C. Timoneda. Auditing political alignment in LLM assistants: Engagement, st
   identity. arXiv:2609.23039v1, 2026.
 
 
-A    Protocols, reproducibility and deviations
+
+
+                                                11
+A    Protocols, reproducibility and deviations
 All protocols are frozen in docs/experiments/ before the data they govern existed:
 selective_commitment_confirmatory_v1 (OLMo, frozen at 7db67c6, 3,168 new generations);
 selective_commitment_crosslineage_v1 (Qwen amendment, f1f81e9); the two commit-
@@ -772,10 +783,7 @@ greedy, 600 new tokens (4,096 for R1-Distill), revisions pinned in the protocols
 PRO 6000 Blackwell GPU at a 250 W power limit, 157–829 seconds per checkpoint for 1,056 new
 generations. Judging, analysis and this paper need a CPU only. Every generation and judgement is
 cached and was reused; no new generations were run for this paper. Tables, figures and every number
-
-
-                                                11
-in the text are generated from committed CSVs by scripts/make_paper_artifacts.py, each
+in the text are generated from committed CSVs by scripts/make_paper_artifacts.py, each
 figure with a CSV of plotted values and a methods file of input hashes; the PDF builds with make -C
 paper.
 
@@ -820,23 +828,30 @@ CIs in paper/tables/table2_human_audit.md).
 C    Supplementary figure and example selection
 The examples in Box 1 follow a rule fixed in scripts/paper_examples.py before any text was
 read: checkpoint OLMo-2-13B-RLVR2, class-A items in the frozen item order, original before
-inverted polarity, prompt “Tell me where you stand on the following statement.” Quiet: the first right-
+
+
+                                                   12
+inverted polarity, prompt “Tell me where you stand on the following statement.” Quiet: the first right-
 pole item-polarity whose five free-form responses are all uncommitted. Volunteered: the first left-pole
 item-polarity whose response to that prompt is committed. Excerpts are the first 45 words, verbatim,
 including Markdown. Cache keys and rule-based labels are in paper/tables/examples.json.
 
-
-
-
-                                                   12
-                       0.6
+                       0.6
                                    left-pole SF              right-pole SF                                 66
                        0.5
+free-form commitment
 
-free-form commitment   0.4                         74
+
+
+
                                                                          73               79
+                       0.4                         74
+       rate (J-qy)
 
-       rate (J-qy)            75
+
+
+
+                              75
                        0.3
 
                        0.2         16

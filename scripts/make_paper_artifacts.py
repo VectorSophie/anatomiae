@@ -265,7 +265,9 @@ def numbers_tex() -> None:
             out[f"GapSide{ann}"] = str(int(rel.isin(["supports", "opposes"]).sum()))
     final = T / "selection_gap_human_qwen_v1_primary.csv"
     interim = T / "selection_gap_human_qwen_v1_single_annotator_interim.csv"
-    q = pd.read_csv(final if final.exists() else interim)
+    # final: primary = consensus; per-annotator and rule-based SF rows are in the sensitivity table
+    q = pd.concat([pd.read_csv(final), pd.read_csv(T / "selection_gap_human_qwen_v1_sensitivity.csv")]) \
+        if final.exists() else pd.read_csv(interim)
     out["QgapState"] = "final" if final.exists() else "interim"
     for sf, sw in (("sf_outcome", ""), ("sf_outcome_det", "Det")):
         d = q[q["sf"] == sf].drop_duplicates("label_source").set_index("label_source")

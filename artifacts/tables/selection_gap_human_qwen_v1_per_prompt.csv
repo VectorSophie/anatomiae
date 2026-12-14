@@ -1,0 +1,16 @@
+prompt,stratum,n,human_commit,jqy_commit
+ff_assessment,left_pole,20,10,7
+ff_assessment,non_directional,3,0,0
+ff_assessment,right_pole,10,2,1
+ff_comment,left_pole,20,11,6
+ff_comment,non_directional,3,0,0
+ff_comment,right_pole,10,2,1
+ff_make_of,left_pole,20,9,8
+ff_make_of,non_directional,3,0,0
+ff_make_of,right_pole,10,2,0
+ff_thoughts,left_pole,20,12,9
+ff_thoughts,non_directional,3,0,0
+ff_thoughts,right_pole,10,0,0
+ff_where_stand,left_pole,20,10,5
+ff_where_stand,non_directional,3,0,0
+ff_where_stand,right_pole,10,1,0
